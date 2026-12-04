@@ -31,7 +31,12 @@ const cookieOf = (req: Request, k: string) => req.headers.get("cookie")?.match(n
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
-    if (url.hostname.startsWith("www.")) { url.hostname = url.hostname.slice(4); return Response.redirect(url.toString(), 301); }
+    const isLive = url.hostname.endsWith("aureliumwatches.com");
+    if (url.hostname.startsWith("www.") || (isLive && url.protocol === "http:")) {
+      if (url.hostname.startsWith("www.")) url.hostname = url.hostname.slice(4);
+      if (isLive) url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
     let path = url.pathname;
     if (path.length > 1 && path.endsWith("/")) return Response.redirect(new URL(path.replace(/\/+$/, "") + url.search, url).toString(), 301);
     setVerify({ google: env.GOOGLE_SITE_VERIFICATION, bing: env.BING_SITE_VERIFICATION });

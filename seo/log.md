@@ -2,6 +2,10 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-05 — Daily site check
+- Checks: `npm run check` passes; local + live crawl of all 45 sitemap URLs (200, one h1, unique titles ≤ 65, descriptions 110–160, canonical, og tags, JSON-LD parses, Product only with offers, img alt, internal links/assets, no mixed content); robots.txt and sitemap valid; /bag, /thanks, /terms, /privacy noindex as intended; www → apex single 301; HSTS, nosniff, X-Frame-Options present; TLS valid to 2027-01-03.
+- Fix: plain http:// requests were served 200 (no redirect to HTTPS), and http://www went to http://apex. The Worker now 301s http:// and www to https://aureliumwatches.com in one hop.
+
 ## 2026-12-04 — New guide: Rolex Submariner buying guide
 - Added /guides/rolex-submariner-buying-guide — "Rolex Submariner Buying Guide: Which Pre-Owned Reference to Buy" (main keyword: rolex submariner buying guide; ~1,070 words). Compares 16610, 116610LN, 126610LN and the no-date 14060/114060/124060, plus a 7-point pre-owned inspection checklist (reference/serial/parts, bezel, dial and lume, polishing, bracelet stretch, service and pressure test, box and papers). Links: /watch/rolex-submariner-date-126610ln-2023, /brands/rolex, /pre-owned, /authenticity, /guides/how-to-tell-if-a-rolex-is-real, /guides/box-and-papers-explained, /contact, /canada.
 - Search Console: SC not available via connector this run — keyword research only.
