@@ -4,6 +4,7 @@ Every SEO change goes here (newest first): date, what changed, why.
 
 ## 2026-12-05 — Daily site check
 - Checks: `npm run check` passes; local + live crawl of all 45 sitemap URLs (200, one h1, unique titles ≤ 65, descriptions 110–160, canonical, og tags, JSON-LD parses, Product only with offers, img alt, internal links/assets, no mixed content); robots.txt and sitemap valid; /bag, /thanks, /terms, /privacy noindex as intended; www → apex single 301; HSTS, nosniff, X-Frame-Options present; TLS valid to 2027-01-03.
+- IndexNow: full sitemap submitted 2026-12-05 (45 URLs, HTTP 200).
 - Fix: plain http:// requests were served 200 (no redirect to HTTPS), and http://www went to http://apex. The Worker now 301s http:// and www to https://aureliumwatches.com in one hop.
 
 ## 2026-12-04 — New guide: Rolex Submariner buying guide
