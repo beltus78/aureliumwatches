@@ -2,6 +2,13 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-04 — New guide: Rolex Submariner buying guide
+- Added /guides/rolex-submariner-buying-guide — "Rolex Submariner Buying Guide: Which Pre-Owned Reference to Buy" (main keyword: rolex submariner buying guide; ~1,070 words). Compares 16610, 116610LN, 126610LN and the no-date 14060/114060/124060, plus a 7-point pre-owned inspection checklist (reference/serial/parts, bezel, dial and lume, polishing, bracelet stretch, service and pressure test, box and papers). Links: /watch/rolex-submariner-date-126610ln-2023, /brands/rolex, /pre-owned, /authenticity, /guides/how-to-tell-if-a-rolex-is-real, /guides/box-and-papers-explained, /contact, /canada.
+- Search Console: SC not available via connector this run — keyword research only.
+- Competitor findings: top-ranking Submariner buying guides are mostly reference histories with dated price ranges; few give a practical inspection checklist (bezel action, polishing, bracelet stretch, service/pressure test, mixed-generation parts) or cover Canada/crypto buyers. This guide targets that gap without prices.
+- Product gaps: only one Submariner listing (126610LN, sample). Real listings/photos of a 124060, 116610LN or 16610 would match this guide's intent.
+- Ideas next: Omega Speedmaster Moonwatch buying guide; Rolex Datejust 41 vs 36; Patek Aquanaut / AP Royal Oak buying guides; "is a pre-owned Rolex worth it" (pre-owned vs new); buying watches wholesale as a dealer.
+
 ## 2026-11-25 — Live + indexing
 - aureliumwatches.com and www connected to the Worker (www → apex 301). Nameservers moved to Cloudflare.
 - Search Console: sc-domain:aureliumwatches.com verified by DNS TXT (beltusngwese@gmail.com); /sitemap.xml submitted — Success, 44 pages discovered.
