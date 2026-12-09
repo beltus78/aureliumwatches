@@ -7,7 +7,7 @@ Checkout by crypto (BTC, ETH, USDT, USDC) or bank wire/ACH; wholesale and contac
 
 ## How an order works
 1. Buyer adds watches to the bag (stored in their browser) and checks out: name, email, phone, US/Canada street address, payment method.
-2. The order is saved in D1 (`orders`) and two emails go out: one to `sales@`, one to the buyer **with the payment details** from `src/payments.ts`. Payment details never appear on the website.
+2. The order is saved in D1 (`orders`) and two emails go out: one to `info@`, one to the buyer **with the payment details** from `src/payments.ts`. Payment details never appear on the website.
 3. The watch is reserved for 48 hours (`PROMISES.holdHours`). BTC/ETH buyers are told to wait for your email with the exact coin amount.
 
 ## Before launch — fill in
@@ -25,7 +25,7 @@ Checkout by crypto (BTC, ETH, USDT, USDC) or bank wire/ACH; wholesale and contac
 2. Database: done — D1 `aureliumwatches` (id `99470737-5be7-4418-9db6-2fcef63bf9ac`, Eastern North America) exists with migration 0001 applied.
 3. Done — Worker `aureliumwatches` builds from `beltus78/aureliumwatches`, branch `main` (deploy command `npx wrangler deploy`). Every push to main publishes.
 4. Done — custom domains `aureliumwatches.com` and `www.aureliumwatches.com` (www redirects to the apex). Search Console verified, sitemap submitted.
-5. Email: Email Service → Email Sending → onboard `aureliumwatches.com` so order emails go out from orders@. Set up an inbox for sales@ (e.g. Zoho Mail Free, like Liquidation Auction Center).
+5. Email: Email Service → Email Sending → onboard `aureliumwatches.com` so order emails go out from info@. Set up an inbox for info@ (e.g. Zoho Mail Free, like Liquidation Auction Center).
 
 ## See orders and requests
 Cloudflare dashboard → D1 → `aureliumwatches` → Console:

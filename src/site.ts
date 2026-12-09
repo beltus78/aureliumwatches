@@ -6,7 +6,7 @@ export const SITE = {
   company: "[Legal company name, e.g. Aurelium Watches LLC]",
   address1: "[Street address]",
   address2: "[City, State ZIP]",
-  email: "sales@aureliumwatches.com",
+  email: "info@aureliumwatches.com",
   phone: "[+1 000 000 0000]",
   whatsapp: "[+1 000 000 0000]",
   hours: "Monday–Saturday, 9 AM–7 PM Eastern",

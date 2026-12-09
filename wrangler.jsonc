@@ -9,8 +9,8 @@
   ],
   "send_email": [{ "name": "EMAIL" }],
   "vars": {
-    "SALES_EMAIL": "sales@aureliumwatches.com",
-    "EMAIL_FROM": "Aurelium Watches <orders@aureliumwatches.com>"
+    "SALES_EMAIL": "info@aureliumwatches.com",
+    "EMAIL_FROM": "Aurelium Watches <info@aureliumwatches.com>"
   },
   "observability": { "enabled": true }
 }
