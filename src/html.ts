@@ -53,7 +53,7 @@ export function layout(pg: Page) {
   const orgLd = { "@context": "https://schema.org", "@type": "Store", "@id": `${SITE.url}/#store`, name: SITE.name, url: SITE.url, logo: `${SITE.url}/favicon.svg`, image: `${SITE.url}/og-default.jpg`, email: SITE.email,
     ...(phone ? { telephone: phone } : {}), ...(addr.length ? { address: { "@type": "PostalAddress", streetAddress: addr[0], addressLocality: addr[1] ?? "", addressCountry: "US" } } : {}),
     areaServed: [{ "@type": "Country", name: "United States" }, { "@type": "Country", name: "Canada" }], currenciesAccepted: "USD", paymentAccepted: "Cryptocurrency, Bank wire" };
-  return `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  return `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script async src="https://www.googletagmanager.com/gtag/js?id=G-JE2GC089YD"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JE2GC089YD');</script>
 <title>${esc(title)}</title><meta name="description" content="${esc(d)}">
 ${pg.noindex ? `<meta name="robots" content="noindex,follow">` : `<link rel="canonical" href="${url}">`}
 <meta property="og:site_name" content="${SITE.name}"><meta property="og:type" content="${pg.ogType ?? "website"}"><meta property="og:title" content="${esc(title)}">
