@@ -2,6 +2,12 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-09 — Product titles, H1s and image alt text (audit items 7 and 11, approved by Beltus)
+- /watch/<slug> titles now lead with condition + brand + model + reference + "for Sale", e.g. "Pre-Owned Rolex Submariner Date 126610LN (2023) for Sale" (productTitle in src/catalog.ts). Over 65 chars it drops "for Sale", then the year, then trailing model words; brand and reference always stay. All 16 titles 48–65 chars.
+- Product H1 is now brand + model + reference ("Rolex Submariner Date 126610LN"), was model only.
+- Watch images on cards, the home hero and product pages have descriptive alt text (imgAlt), e.g. "Pre-owned Rolex Submariner Date 126610LN (2023), illustration". "illustration" drops automatically once real photos are added to PHOTOS. Was alt="" on 148 card images.
+- No URL, price, schema or company detail changes. Checked locally: all 45 sitemap URLs 200, 0 empty alt attributes.
+
 ## 2026-12-05 — Daily site check
 - Checks: `npm run check` passes; local + live crawl of all 45 sitemap URLs (200, one h1, unique titles ≤ 65, descriptions 110–160, canonical, og tags, JSON-LD parses, Product only with offers, img alt, internal links/assets, no mixed content); robots.txt and sitemap valid; /bag, /thanks, /terms, /privacy noindex as intended; www → apex single 301; HSTS, nosniff, X-Frame-Options present; TLS valid to 2027-01-03.
 - IndexNow: full sitemap submitted 2026-12-05 (45 URLs, HTTP 200).

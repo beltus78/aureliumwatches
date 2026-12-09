@@ -1,4 +1,4 @@
-import { BRANDS, BY_SLUG, WATCHES, brandSlug, condLabel, img, watchName, watchTitle, type Watch } from "./catalog";
+import { BRANDS, BY_SLUG, WATCHES, brandSlug, condLabel, img, imgAlt, productTitle, watchName, watchTitle, type Watch } from "./catalog";
 import { FAQ, POLICIES, md } from "./content";
 import { GUIDES, GUIDE_BY_SLUG } from "./guides";
 import { card, crumbLd, crumbs, esc, holdNote, type Page } from "./html";
@@ -31,7 +31,7 @@ function story() {
 ${i === 0 ? `<h1 class="h-hero">${title(h)}</h1>` : `<h2 class="h-hero">${title(h)}</h2>`}<p class="lead">${esc(p)}</p>
 ${cta ? `<p class="links">${i === 0 ? `<a class="btn btn-gold" href="/watches">Shop the collection</a><a class="btn btn-line" href="/wholesale">Wholesale for dealers</a>` : `<a class="btn btn-gold" href="/pre-owned">Pre-owned</a><a class="btn btn-line" href="/new">New watches</a>`}</p>` : ""}</div>`).join("")}</div>
 <div class="story-visual"><div class="hero-watch" aria-hidden="true">${watchSvg(hero.look, "hero", { animated: true })}</div>
-${flyPool.map((pair, i) => pair.map((slug, j) => { const w = BY_SLUG.get(slug)!, s = spots[j]!; return `<div class="fly-pos" style="left:${s.x}%;top:${s.y}%;width:${s.w}%"><a class="fly" data-fly="${i}" href="/watch/${w.slug}" tabindex="-1"><img src="${img(w)}" alt="" width="400" height="560" loading="${i === 0 ? "eager" : "lazy"}"><i>${esc(w.brand)}</i></a></div>`; }).join("")).join("")}
+${flyPool.map((pair, i) => pair.map((slug, j) => { const w = BY_SLUG.get(slug)!, s = spots[j]!; return `<div class="fly-pos" style="left:${s.x}%;top:${s.y}%;width:${s.w}%"><a class="fly" data-fly="${i}" href="/watch/${w.slug}" tabindex="-1"><img src="${img(w)}" alt="${esc(imgAlt(w))}" width="400" height="560" loading="${i === 0 ? "eager" : "lazy"}"><i>${esc(w.brand)}</i></a></div>`; }).join("")).join("")}
 </div></div><p class="story-hint" aria-hidden="true">Scroll</p></div></section>`;
 }
 
@@ -136,13 +136,13 @@ export function watch(cur: Cur, slug: string): Out | null {
   };
   return {
     path: `/watch/${w.slug}`, ogType: "product", image: img(w).endsWith(".svg") ? undefined : `${SITE.url}${img(w)}`,
-    title: `${watchTitle(w)} — ${condLabel(w)}`,
+    title: productTitle(w),
     description: `${condLabel(w)} ${watchName(w)} ref. ${w.ref}${w.cond === "preowned" ? `, ${w.year}, ${w.grade?.toLowerCase()} condition` : ""}, ${w.set.toLowerCase()}. ${w.caseMm} mm ${w.material}. Authenticated, free insured shipping US & Canada.`,
     jsonLd: [crumbLd(crumb), productLd],
     scriptData: { product: w.slug },
     body: `<section class="pdp"><div class="wrap">${crumbs(crumb)}<div class="pdp-in">
-<div class="pdp-media" data-reveal="zoom"><div class="pdp-img"><img src="${img(w)}" alt="${esc(watchTitle(w))}" width="400" height="560" fetchpriority="high"></div>${img(w).endsWith(".svg") ? `<p class="small muted">Illustration. Ask for real photos or a live video of this exact watch.</p>` : ""}</div>
-<div class="pdp-info"><p class="kicker"><a href="/brands/${bs}">${esc(w.brand)}</a> · ${condLabel(w)}</p><h1 class="h1 pdp-h">${esc(w.model)}</h1><p class="pdp-ref">Ref. ${esc(w.ref)} · ${w.cond === "new" ? "New" : w.year} · ${esc(w.set)}</p>
+<div class="pdp-media" data-reveal="zoom"><div class="pdp-img"><img src="${img(w)}" alt="${esc(imgAlt(w))}" width="400" height="560" fetchpriority="high"></div>${img(w).endsWith(".svg") ? `<p class="small muted">Illustration. Ask for real photos or a live video of this exact watch.</p>` : ""}</div>
+<div class="pdp-info"><p class="kicker"><a href="/brands/${bs}">${esc(w.brand)}</a> · ${condLabel(w)}</p><h1 class="h1 pdp-h">${esc(`${watchName(w)} ${w.ref}`)}</h1><p class="pdp-ref">Ref. ${esc(w.ref)} · ${w.cond === "new" ? "New" : w.year} · ${esc(w.set)}</p>
 <p class="pdp-price">${money(w.price)}${cur === "CAD" ? ` <small>${money(w.price, "CAD")}</small>` : ""}</p>
 ${w.sold ? `<p class="sold-note">This watch has been sold. <a href="/contact">Ask us to find another →</a></p>` : `<div class="pdp-cta"><button class="btn btn-gold" type="button" data-add="${w.slug}" data-go="1">Buy now</button><button class="btn btn-line" type="button" data-add="${w.slug}">Add to bag</button></div>`}
 <p class="pdp-ask">${wa ? `<a href="https://wa.me/${wa.replace(/\D/g, "")}?text=${encodeURIComponent(ask)}">Ask on WhatsApp</a> · ` : ""}<a href="mailto:${SITE.email}?subject=${encodeURIComponent(watchTitle(w))}&amp;body=${encodeURIComponent(ask)}">Ask by email</a> · <a href="/contact">Request a live video</a></p>

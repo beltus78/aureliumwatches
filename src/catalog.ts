@@ -106,3 +106,18 @@ export const condLabel = (w: Watch) => (w.cond === "new" ? "New" : "Pre-owned");
 /** Image URLs: real photos if present (public/photos/<slug>-1.webp), else the generated illustration. */
 export const PHOTOS: Record<string, number> = {}; // e.g. { "rolex-submariner-date-126610ln-2023": 4 }
 export const img = (w: Watch, i = 1) => (PHOTOS[w.slug] ? `/photos/${w.slug}-${i}.webp` : `/img/w/${w.slug}.svg`);
+/** Product page <title>, e.g. "Pre-Owned Rolex Submariner Date 126610LN (2023) for Sale". Brand and reference always stay;
+ *  if it's over 65 chars, "for Sale", then the year, then trailing model words are dropped. */
+export const productTitle = (w: Watch) => {
+  const c = w.cond === "new" ? "New" : "Pre-Owned", y = w.cond === "preowned" ? ` (${w.year})` : "";
+  const words = w.model.replace(/,/g, "").split(/\s+/);
+  for (let n = words.length; n >= 1; n--) {
+    if (n < words.length && /^(Co-Axial|Master|Chronometer|de)$/.test(words[n - 1]!)) continue; // don't end on a half phrase
+    const base = `${c} ${w.brand} ${n === words.length ? w.model : words.slice(0, n).join(" ")} ${w.ref}`;
+    const t = [`${base}${y} for Sale`, `${base}${y}`, base].find((x) => x.length <= 65);
+    if (t) return t;
+  }
+  return `${w.brand} ${words[0]} ${w.ref}`;
+};
+/** Descriptive alt text for watch images (says "illustration" until real photos are added). */
+export const imgAlt = (w: Watch) => `${condLabel(w)} ${watchTitle(w)}${PHOTOS[w.slug] ? "" : ", illustration"}`;
