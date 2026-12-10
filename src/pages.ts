@@ -261,6 +261,13 @@ export function canada(cur: Cur): Out {
 ## Customs, duty and GST/HST
 Every parcel goes with a commercial invoice showing the true value and the country of manufacture. GST or HST, and any duty that applies, is collected by the carrier at delivery. Read our guide: [buying a luxury watch from the US in Canada](/guides/buying-a-luxury-watch-from-the-us-in-canada).
 
+### Who pays duty and tax, and how much?
+You do, as the importer. The courier clears the watch through the Canada Border Services Agency (CBSA), pays the duty and tax at the border and collects them from you, together with its brokerage fee, before or at delivery.
+- **Duty:** the 2026 Canadian tariff lists a 5% Most-Favoured-Nation rate on wrist watches. CUSMA removes duty only on goods that originate in Canada, the US or Mexico, so a Swiss-made watch shipped from the US is not duty-free just because it ships from the US.
+- **Sales tax:** 5% GST everywhere, or HST in Ontario (13%), Nova Scotia (14%), New Brunswick, Newfoundland and Labrador and Prince Edward Island (15%). British Columbia, Manitoba, Saskatchewan and Quebec add their own provincial tax.
+
+See every province in [watch import duty and sales tax by province](/guides/canada-watch-import-duty-and-sales-tax-by-province). CBSA has the final word on classification and rates.
+
 ## Paying from Canada
 Pay with Bitcoin, Ethereum, USDT, USDC, or an international bank wire in US dollars. See [how to pay](/how-to-pay).
 
