@@ -355,7 +355,7 @@ Some patterns worth knowing:
 Dealers buying for resale do not normally pay sales tax on stock, provided they give the seller a valid resale certificate for their state. Our [wholesale](/wholesale) form asks for your resale certificate number for this reason.
 
 ## State guides
-We have detailed pages for the largest watch markets: [California](/guides/buying-a-luxury-watch-in-california), [Texas](/guides/buying-a-luxury-watch-in-texas), [Florida](/guides/buying-a-luxury-watch-in-florida) (where the county surtax stops at the first $5,000 of a single item), [New York](/guides/buying-a-luxury-watch-in-new-york), [New Jersey](/guides/buying-a-luxury-watch-in-new-jersey), [Illinois](/guides/buying-a-luxury-watch-in-illinois) and the [no-sales-tax states](/guides/buying-a-watch-in-states-with-no-sales-tax).
+We have detailed pages for the largest watch markets: [California](/guides/buying-a-luxury-watch-in-california), [Texas](/guides/buying-a-luxury-watch-in-texas), [Florida](/guides/buying-a-luxury-watch-in-florida) (where the county surtax stops at the first $5,000 of a single item), [New York](/guides/buying-a-luxury-watch-in-new-york), [New Jersey](/guides/buying-a-luxury-watch-in-new-jersey), [Illinois](/guides/buying-a-luxury-watch-in-illinois), [Georgia](/guides/buying-a-luxury-watch-in-georgia), [Arizona](/guides/buying-a-luxury-watch-in-arizona), [Nevada](/guides/buying-a-luxury-watch-in-nevada), [Washington](/guides/buying-a-luxury-watch-in-washington-state), [Massachusetts](/guides/buying-a-luxury-watch-in-massachusetts), [Pennsylvania](/guides/buying-a-luxury-watch-in-pennsylvania) and the [no-sales-tax states](/guides/buying-a-watch-in-states-with-no-sales-tax).
 
 ## Practical tips
 - Keep the invoice and your payment record (wire confirmation or crypto transaction hash). Your accountant will need both if you report use tax.
@@ -1091,6 +1091,225 @@ Browse [pre-owned](/pre-owned) and [new](/new) watches, or start with our [Rolex
       ["Which states have no sales tax on watches?", "Delaware, Oregon, Montana and New Hampshire have no general sales tax. Alaska has no statewide tax, but many local governments charge one."],
       ["Can I avoid sales tax by buying a Rolex in Delaware or Oregon?", "Only if you live there. If you take the watch home to a state with sales tax, that state generally expects you to pay use tax."],
       ["Does Alaska charge sales tax on online purchases?", "There is no state tax, but many Alaska cities and boroughs charge local sales tax, and some apply it to remote sellers. Anchorage does not have one."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-georgia",
+    title: "Buying a Luxury Watch Online in Georgia: Tax and Delivery",
+    description: "Georgia buyers in Atlanta, Savannah and Augusta: the 4% state tax, county taxes that changed in 2026, use tax on online orders, insured delivery and payment.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch atlanta",
+    body: `Atlanta has become one of the South's strongest watch markets, with collectors in Buckhead, Alpharetta, Sandy Springs and Marietta, and further afield in Savannah, Augusta and Athens. Georgia's tax is mostly a county matter, which makes your address important. We sell online only; we have no Georgia showroom.
+
+## Georgia sales and use tax
+- **State rate: 4%**, one of the lower state rates.
+- **County and local taxes** do most of the work. Local rates can reach 5%, and the 2026 average combined rate is about 7.6% (Tax Foundation, July 2026).
+- **2026 changes:** many counties raised their rate by up to one percentage point in 2026 under Georgia's Floating Local Option Sales Tax. If you last checked your county's rate a year ago, check again.
+- The rate is set by the delivery address.
+
+If an online seller does not collect Georgia tax, the Georgia Department of Revenue expects you to report **use tax** at your county's rate. See our [sales tax by state guide](/guides/sales-tax-on-watches-bought-online-by-state). This is general information, not tax advice.
+
+## Delivery in Georgia
+FedEx Priority Overnight, insured for its full value until an adult signs for it at your address, in plain packaging with no watch branding. In summer, do not leave a delivered parcel outside or a watch in a hot car. See [shipping & insurance](/shipping).
+
+## Paying
+Crypto (BTC, ETH, USDT, USDC) or bank wire / ACH in US dollars. See [how to pay](/how-to-pay).
+
+## Choosing a watch
+Atlanta buyers often start with a Rolex steel sports model. Our [Rolex waitlist guide](/guides/rolex-waitlist-how-to-get-a-rolex-without-waiting) explains how to get one without waiting, and [is a pre-owned Rolex worth it](/guides/is-a-pre-owned-rolex-worth-it) weighs pre-owned against new. Browse our [Rolex collection](/brands/rolex) and [pre-owned watches](/pre-owned).
+
+## Buying safely
+Every pre-owned watch we list is opened, timed and pressure-tested by a watchmaker, and every sale carries our written full-refund authenticity guarantee; see [authenticity](/authenticity). Ask for a live video of any watch before you pay.
+
+## Georgia dealers
+Dealers and jewelers can buy for resale from 5 pieces per order with a Georgia resale certificate. See [wholesale](/wholesale).`,
+    faq: [
+      ["What is the sales tax on a watch in Georgia?", "4% state tax plus county and local taxes, set by your delivery address. The 2026 average combined rate is about 7.6%."],
+      ["Did Georgia sales tax change in 2026?", "Many counties raised their local rate by up to one percentage point in 2026 under the Floating Local Option Sales Tax. Check your county's current rate."],
+      ["Do you have a showroom in Atlanta?", "No. We sell online and deliver across Georgia by insured FedEx Priority Overnight with adult signature."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-arizona",
+    title: "Buying a Luxury Watch Online in Arizona: Tax, Heat and Delivery",
+    description: "Arizona buyers in Phoenix, Scottsdale and Tucson: how Arizona's transaction privilege and use tax apply to a watch bought online, desert heat care and delivery.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch scottsdale",
+    body: `Scottsdale, Paradise Valley and Phoenix have a large community of watch collectors, including many winter residents, and Tucson and Flagstaff add more. Arizona's tax system works a little differently from other states, and its climate matters for how you look after a watch. We sell online only; we have no Arizona showroom.
+
+## Arizona's tax: TPT and use tax
+Arizona does not have a classic sales tax. It has a **transaction privilege tax (TPT)**, which is legally a tax on the seller for doing business in Arizona, usually passed on to the buyer.
+- **State rate: 5.6%.**
+- **City and county rates** are added, up to 5.3% locally; the 2026 average combined rate is about 8.5% (Tax Foundation, July 2026).
+
+When you buy from an out-of-state seller that does not collect Arizona tax, Arizona's **use tax** applies instead, and the Arizona Department of Revenue expects you to report it. See our [sales tax by state guide](/guides/sales-tax-on-watches-bought-online-by-state). This is general information, not tax advice.
+
+## Winter residents
+If you split the year between Arizona and another state, use tax generally follows where you first use the watch, which in practice is usually the delivery address. Have the watch delivered to the home where you will wear it.
+
+## Watches and desert heat
+- Never leave a watch in a parked car in summer; cabin temperatures can be extreme and are hard on lubricants, gaskets and leather.
+- Steel and titanium bracelets, or rubber straps, cope with heat and sweat better than leather.
+- Dry heat can age gaskets; a dive watch should be pressure-tested after any service or case opening. Every watch we sell is pressure-tested before shipping.
+
+## Delivery in Arizona
+FedEx Priority Overnight, insured until an adult signs for it at your address. In summer, make sure someone is home on delivery day so the parcel is not left outside. See [shipping & insurance](/shipping).
+
+## Paying
+Crypto (BTC, ETH, USDT, USDC) or bank wire / ACH. See [how to pay](/how-to-pay).
+
+## Choosing a watch
+Steel sports watches on bracelets suit the climate: the [Submariner](/guides/rolex-submariner-buying-guide), the [GMT-Master II](/watch/rolex-gmt-master-ii-126710blro-2021) or the [Royal Oak 15510ST](/watch/audemars-piguet-royal-oak-15510st-blue-2023). Browse [pre-owned](/pre-owned) and [new](/new) watches.
+
+## Arizona dealers
+Dealers and jewelers with an Arizona TPT license can buy for resale from 5 pieces per order. See [wholesale](/wholesale).`,
+    faq: [
+      ["Does Arizona have sales tax on watches?", "Arizona has a transaction privilege tax: 5.6% state plus city and county rates. Purchases from out-of-state sellers that don't collect it are subject to Arizona use tax."],
+      ["Is it safe to ship a watch to Phoenix in summer?", "Yes, the watch travels boxed and insured, but make sure an adult is home to sign so the parcel isn't left outside, and never leave a watch in a parked car."],
+      ["Do you have a showroom in Scottsdale?", "No. We sell online and deliver across Arizona by insured FedEx Priority Overnight with adult signature."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-nevada",
+    title: "Buying a Luxury Watch Online in Nevada: Las Vegas and Reno",
+    description: "Nevada buyers in Las Vegas, Henderson and Reno: the 6.85% state rate, county rates, use tax, and why visitors who buy in Las Vegas may still owe tax at home.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch las vegas",
+    body: `Las Vegas is one of the busiest luxury retail cities in the US, and Henderson, Summerlin and Reno have growing collector communities of their own. Many Nevada residents still buy online to find a particular reference without visiting the Strip. We sell online only; we have no Nevada showroom.
+
+## Nevada sales and use tax
+- **State rate: 6.85%.**
+- **County rates** add up to about 1.5%; the 2026 average combined rate is about 8.2% (Tax Foundation, July 2026). Clark County, which includes Las Vegas and Henderson, is at the top of that range.
+- The rate is set by the delivery address.
+
+Nevada has no personal income tax, so if an online seller does not collect Nevada tax, you report **use tax** directly to the Nevada Department of Taxation. See our [sales tax by state guide](/guides/sales-tax-on-watches-bought-online-by-state). This is general information, not tax advice.
+
+## Visitors who buy in Las Vegas
+Many people buy a watch on a trip to Las Vegas. Nevada sales tax is charged at the counter. When you take the watch home, your home state may also expect use tax, usually with a credit for the Nevada tax you paid. Keep the receipt.
+
+## Delivery in Nevada
+FedEx Priority Overnight, insured for its full value until an adult signs for it at your address. In gated communities, check how the gate handles signed-for parcels. As in any desert climate, never leave a watch in a parked car in summer. See [shipping & insurance](/shipping).
+
+## Paying
+Crypto (BTC, ETH, USDT, USDC) or bank wire / ACH. Crypto works at any hour, which suits shift workers in hospitality and gaming. See [how to pay](/how-to-pay) and [buying a luxury watch with crypto](/guides/buying-a-luxury-watch-with-crypto).
+
+## Choosing a watch
+Gold and two-tone pieces are popular in Las Vegas, alongside steel sports models. See the [Day-Date 40](/watch/rolex-day-date-40-228238-champagne-2020), the [Constellation 41](/watch/omega-constellation-41-rose-gold-2022) and our [Rolex collection](/brands/rolex). Before buying pre-owned, read [where to buy a pre-owned Rolex online safely](/guides/where-to-buy-a-pre-owned-rolex-online-safely).
+
+## Nevada dealers
+Dealers, jewelers and pawn stores with a Nevada seller's permit can buy for resale from 5 pieces per order. See [wholesale](/wholesale).`,
+    faq: [
+      ["What is the sales tax on a watch in Las Vegas?", "Nevada's 6.85% state rate plus Clark County's local rate, set by the delivery address."],
+      ["If I buy a watch on a Las Vegas trip, do I owe tax at home?", "Possibly. Your home state may expect use tax when you bring the watch back, usually with a credit for the Nevada sales tax you paid."],
+      ["How do Nevada residents pay use tax?", "Nevada has no personal income tax, so use tax is reported directly to the Nevada Department of Taxation."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-washington-state",
+    title: "Buying a Luxury Watch Online in Washington State",
+    description: "Washington buyers in Seattle, Bellevue and Spokane: 6.5% state tax plus local rates, use tax, why buying in Oregon doesn't avoid it, and insured delivery.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch seattle",
+    body: `Seattle, Bellevue, Kirkland and Redmond have a large and growing collector base, and Spokane and Tacoma add more. Washington has some of the highest combined sales tax rates in the country, and it borders Oregon, which has none, so the questions here are specific. We sell online only; we have no Washington showroom.
+
+## Washington sales and use tax
+- **State rate: 6.5%.**
+- **Local rates** add up to 4.2%; the 2026 average combined rate is about 9.6% (Tax Foundation, July 2026), and combined rates in the Seattle area are above 10%. Local rates rose in several areas at the start of 2026.
+- The rate is set by the delivery address.
+
+Washington has no personal income tax, so if an online seller does not collect Washington tax, you report **use tax** directly to the Washington Department of Revenue. See our [sales tax by state guide](/guides/sales-tax-on-watches-bought-online-by-state). This is general information, not tax advice.
+
+## Buying in Oregon does not avoid it
+Oregon has no sales tax, and Vancouver and southwest Washington residents often shop in Portland. Washington use tax still applies to items brought back into Washington for use. Retailers in Oregon do not charge it, but Washington expects you to report it.
+
+## Close to Canada
+If you are a Canadian visitor buying in Seattle, see [watch import duty and sales tax by province](/guides/canada-watch-import-duty-and-sales-tax-by-province) for what applies when you bring a watch home.
+
+## Delivery in Washington
+FedEx Priority Overnight, insured until an adult signs for it at your address, in plain packaging. In apartment buildings, check how the front desk handles signed-for parcels. See [shipping & insurance](/shipping).
+
+## Paying
+Crypto (BTC, ETH, USDT, USDC) or bank wire / ACH. See [how to pay](/how-to-pay).
+
+## Choosing a watch
+Pacific Northwest weather suits water-resistant everyday watches: the [Submariner](/guides/rolex-submariner-buying-guide), the [Omega Seamaster Diver 300M](/watch/omega-seamaster-diver-300m-blue-new) or the [Tudor Black Bay Fifty-Eight](/watch/tudor-black-bay-58-m79030n-new). Browse [pre-owned](/pre-owned) and [new](/new) watches.
+
+## Washington dealers
+Dealers with a Washington reseller permit can buy for resale from 5 pieces per order. See [wholesale](/wholesale).`,
+    faq: [
+      ["What is the sales tax on a watch in Seattle?", "Washington's 6.5% state rate plus local taxes; combined rates in the Seattle area are above 10%, based on the delivery address."],
+      ["Can I avoid Washington sales tax by buying in Portland?", "No. Washington use tax applies to items brought into Washington for use, even if Oregon charged no tax."],
+      ["How do I pay Washington use tax?", "Washington has no personal income tax, so use tax is reported directly to the Washington Department of Revenue."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-massachusetts",
+    title: "Buying a Luxury Watch Online in Massachusetts: Tax and Delivery",
+    description: "Massachusetts buyers in Boston and beyond: the flat 6.25% sales tax, use tax on online purchases, why buying in New Hampshire still triggers it, and delivery.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch boston",
+    body: `Boston, Cambridge, Wellesley and the North and South Shores have a long tradition of watch collecting, and Worcester and Springfield add more. Massachusetts keeps sales tax simple, but its neighbor New Hampshire has none, which raises a common question. We sell online only; we have no Massachusetts showroom.
+
+## Massachusetts sales and use tax
+- **6.25%**, statewide.
+- **No local sales tax** on goods such as watches, so the rate is the same in Boston as in the Berkshires.
+
+If an online seller does not collect Massachusetts tax, you owe **use tax** at 6.25%, which Massachusetts residents normally report on their state income tax return. See our [sales tax by state guide](/guides/sales-tax-on-watches-bought-online-by-state). This is general information, not tax advice.
+
+## Buying in New Hampshire
+New Hampshire has no general sales tax, and many Massachusetts residents shop in Salem or Nashua. Massachusetts use tax still applies to items brought back into Massachusetts for use. A New Hampshire store will not charge tax, but Massachusetts expects you to report it. If you live in New Hampshire, see [buying a watch in a no-sales-tax state](/guides/buying-a-watch-in-states-with-no-sales-tax).
+
+## Delivery in Massachusetts
+FedEx Priority Overnight, insured for its full value until an adult signs for it at your address, in plain packaging. In Boston apartment buildings, check how the front desk handles signed-for parcels. In winter, let the watch come to room temperature before winding and setting it. See [shipping & insurance](/shipping).
+
+## Paying
+Crypto (BTC, ETH, USDT, USDC) or bank wire / ACH. See [how to pay](/how-to-pay).
+
+## Choosing a watch
+Classic, versatile designs are popular in New England: the [Datejust 41](/watch/rolex-datejust-41-126334-blue-2022), the [Cartier Tank Must](/watch/cartier-tank-must-large-new) and the [IWC Portugieser Chronograph](/watch/iwc-portugieser-chronograph-iw371605-2021). Read [box and papers explained](/guides/box-and-papers-explained) before paying extra for a full set.
+
+## Massachusetts dealers
+Dealers and jewelers can buy for resale from 5 pieces per order with a Massachusetts resale certificate. See [wholesale](/wholesale).`,
+    faq: [
+      ["What is the sales tax on a watch in Massachusetts?", "6.25% statewide. Massachusetts has no local sales tax on watches."],
+      ["Can I avoid Massachusetts sales tax by buying in New Hampshire?", "No. Massachusetts use tax applies to items brought into the state for use, even if New Hampshire charged no tax."],
+      ["Do you have a showroom in Boston?", "No. We sell online and deliver across Massachusetts by insured FedEx Priority Overnight with adult signature."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-pennsylvania",
+    title: "Buying a Luxury Watch Online in Pennsylvania: Tax and Delivery",
+    description: "Pennsylvania buyers in Philadelphia, Pittsburgh and beyond: the 6% state tax, the extra local tax in Philadelphia and Allegheny County, use tax and delivery.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch philadelphia",
+    body: `Philadelphia's Main Line, Pittsburgh, Lancaster, Harrisburg and the Lehigh Valley all have active watch collectors. Pennsylvania's tax is simple in most of the state, with two local exceptions, and its neighbor Delaware has no sales tax at all. We sell online only; we have no Pennsylvania showroom.
+
+## Pennsylvania sales and use tax
+- **State rate: 6%.**
+- **Philadelphia** adds 2%, for **8%** in total.
+- **Allegheny County**, which includes Pittsburgh, adds 1%, for **7%**.
+- Everywhere else in Pennsylvania, the rate is the 6% state rate.
+
+If an online seller does not collect Pennsylvania tax, you owe **use tax**, which Pennsylvania residents can report on their state income tax return. See our [sales tax by state guide](/guides/sales-tax-on-watches-bought-online-by-state). This is general information, not tax advice.
+
+## Buying in Delaware
+Delaware has no sales tax, and many Pennsylvanians shop in Wilmington. Pennsylvania use tax still applies to items brought back into Pennsylvania for use. If you live in Delaware, see [buying a watch in a no-sales-tax state](/guides/buying-a-watch-in-states-with-no-sales-tax).
+
+## Delivery in Pennsylvania
+FedEx Priority Overnight, insured for its full value until an adult signs for it at your address, in plain packaging. In winter, let the watch reach room temperature before winding and setting it. See [shipping & insurance](/shipping).
+
+## Paying
+Crypto (BTC, ETH, USDT, USDC) or bank wire / ACH. See [how to pay](/how-to-pay).
+
+## Choosing a watch
+Read [is a pre-owned Rolex worth it](/guides/is-a-pre-owned-rolex-worth-it) and our [Speedmaster Moonwatch guide](/guides/omega-speedmaster-moonwatch-buying-guide), then browse [pre-owned](/pre-owned) and [new](/new) watches. Every pre-owned watch is opened, timed and pressure-tested by a watchmaker; see [authenticity](/authenticity).
+
+## Pennsylvania dealers
+Dealers and jewelers with a Pennsylvania sales tax license can buy for resale from 5 pieces per order with an exemption certificate. See [wholesale](/wholesale).`,
+    faq: [
+      ["What is the sales tax on a watch in Philadelphia?", "8%: Pennsylvania's 6% state tax plus Philadelphia's 2% local tax."],
+      ["What is the sales tax on a watch in Pittsburgh?", "7%: the 6% state tax plus Allegheny County's 1% local tax."],
+      ["Can I avoid Pennsylvania sales tax by buying in Delaware?", "No. Pennsylvania use tax applies to items brought into the state for use, even if Delaware charged no tax."],
     ],
   },
 ];

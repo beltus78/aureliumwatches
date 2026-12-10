@@ -196,6 +196,14 @@ export function thanks(n: string): Out {
 }
 
 // ---------- wholesale ----------
+// PROVISIONAL trade terms (Beltus, 2026-12-10: client hasn't given real terms yet; "assume what is okay, we will edit").
+// Assumptions are listed in project memory (site-registry). Replace with the client's terms when they arrive.
+const TRADE_TERMS = `- **Who can open one:** registered businesses in the US or Canada that sell watches or jewelry, such as dealers, jewelers, pawn and pre-owned stores and established online resellers.
+- **What we ask for:** your business name and address, a contact person, a US state resale certificate or a Canadian business number, and a government photo ID for the account holder. Trade orders ship to the registered business address.
+- **Pricing:** trade prices are quoted on the current stock list, per piece or per lot. Stock moves quickly, so quotes are confirmed again when you place the order.
+- **Payment:** in full and in advance, by bank wire or in USDT/USDC, against a trade invoice in US dollars. Pieces are held for you while payment arrives.
+- **Delivery:** insured for full value until signed for, with the same authentication and full-refund authenticity guarantee as every watch we sell.
+- **Returns:** return terms for each trade order are stated on the trade invoice before you pay.`;
 export function wholesale(): Out {
   const items: [string, string][] = [
     ["Who can apply?", "Registered watch dealers, jewelers, pawn and pre-owned stores and established online resellers in the US and Canada."],
@@ -215,6 +223,8 @@ export function wholesale(): Out {
 <p class="lead">Authenticated new and pre-owned luxury watches by the piece or by the lot, for dealers, jewelers and resellers across the US and Canada.</p></div></section>
 <section class="sec sec-tight"><div class="wrap split">
 <div><ol class="steps" data-stagger><li><b>Tell us what you need</b><span>Brands, references, condition, quantity and budget.</span></li><li><b>Receive the stock list</b><span>Current pieces with references, years, condition and trade prices.</span></li><li><b>Confirm and pay</b><span>Trade invoice in USD, paid by wire or stablecoin.</span></li><li><b>Insured delivery</b><span>Each watch authenticated and shipped overnight, insured, signed for.</span></li></ol>
+<h2 class="h3">How a dealer account works</h2>
+${md(TRADE_TERMS)}
 ${faqHtml(items)}
 <p class="pdp-checks-more">New to sourcing wholesale? Read our guide: <a href="/guides/how-to-buy-luxury-watches-wholesale">how to buy luxury watches wholesale</a>. Canadian dealers: see <a href="/guides/canada-watch-import-duty-and-sales-tax-by-province">import duty and sales tax by province</a>.</p></div>
 <form class="co-form card-form" data-form="/api/wholesale" novalidate><h2 class="h3">Request trade stock</h2>

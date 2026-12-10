@@ -2,6 +2,11 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-10 — Provisional trade terms + 6 more state guides
+- /wholesale: "How a dealer account works" (src/pages.ts TRADE_TERMS). PROVISIONAL: Beltus said the client hasn't given terms yet, assume what is okay. Assumptions listed in project memory site-registry. No discounts, volumes beyond the existing 5-piece minimum, or company details.
+- State guides: Georgia (2026 FLOST increases), Arizona (TPT vs use tax, heat care), Nevada (Las Vegas visitors' home-state use tax), Washington (Oregon purchases still owe WA use tax), Massachusetts (flat 6.25%, NH purchases), Pennsylvania (Philadelphia 8%, Allegheny 7%, Delaware purchases). Rates from Tax Foundation 2026 midyear. FAQ + schema each; linked from the US sales tax guide.
+- Sitemap 72 URLs; local crawl all 200, one h1, JSON-LD parses, no broken internal links.
+
 ## 2026-12-10 — Competitor Watch: reference checklists + wholesale page
 - Watch type gets optional `checks` (reference-level facts). Product pages show "What to check on a <ref>" for 126610LN, 126710BLRO, 126500LN and 126334, linking the Rolex authentication guide.
 - /wholesale: 3 more FAQ items (authentication, shipping, reply time; all from existing policy text) and links to the wholesale and Canada duty guides. FAQPage schema updates automatically.
