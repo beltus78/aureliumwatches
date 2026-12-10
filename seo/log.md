@@ -2,6 +2,10 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-10 — Competitor Watch: reference checklists + wholesale page
+- Watch type gets optional `checks` (reference-level facts). Product pages show "What to check on a <ref>" for 126610LN, 126710BLRO, 126500LN and 126334, linking the Rolex authentication guide.
+- /wholesale: 3 more FAQ items (authentication, shipping, reply time; all from existing policy text) and links to the wholesale and Canada duty guides. FAQPage schema updates automatically.
+
 ## 2026-12-10 — Province and state guides (Beltus: provinces + top states, few cities)
 - 7 Canada guides: Ontario, Quebec, British Columbia, Alberta, Manitoba & Saskatchewan, Atlantic Canada, Territories. Each: 2026 rates, CBSA collection (CBSA memo D2-3-6: CBSA collects HST, QST, and BC/MB/SK PST at the border on the GST-paid value; release-province rule), worked example per CA$10,000 of customs value, delivery notes, FAQ + FAQPage schema. Atlantic and prairie provinces grouped to avoid near-duplicate pages.
 - 7 US guides: California, Texas, Florida (surtax only on first $5,000 of a single item, FAC 12A-15.004), New York (NYC 8.875%), New Jersey, Illinois, no-sales-tax states (DE, OR, MT, NH, AK). Rates from Tax Foundation 2026 midyear. FAQ + schema on each.

@@ -149,6 +149,7 @@ ${w.sold ? `<p class="sold-note">This watch has been sold. <a href="/contact">As
 <ul class="pdp-trust"><li>Authenticity guaranteed — full refund if ever shown not genuine</li><li>${esc(P.shipping[0]!.toUpperCase() + P.shipping.slice(1))}</li><li>${P.returnDays}-day returns · ${esc(w.cond === "new" ? P.warrantyNew : P.warrantyPreowned)}</li><li>Pay by crypto (BTC, ETH, USDT, USDC) or bank wire</li></ul>
 <p class="pdp-blurb">${esc(w.blurb)}</p>
 <table class="specs"><tbody>${rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
+${w.checks?.length ? `<h2 class="h3 pdp-checks-h">What to check on a ${esc(w.ref)}</h2><ul class="pdp-checks">${w.checks.map((c) => `<li>${esc(c)}</li>`).join("")}</ul><p class="pdp-checks-more">More in our <a href="/guides/how-to-tell-if-a-rolex-is-real">Rolex authentication checklist</a>.</p>` : ""}
 </div></div></div></section>
 ${related.length ? `<section class="sec"><div class="wrap"><div class="sec-h"><h2 class="h2">You may also like</h2></div><div class="grid" data-stagger>${related.map((x) => card(x, cur)).join("")}</div></div></section>` : ""}`,
   };
@@ -202,6 +203,9 @@ export function wholesale(): Out {
     ["Which brands are available?", `Mainly Rolex, Omega, Tudor, Cartier, TAG Heuer, Breitling and IWC, with Patek Philippe and Audemars Piguet on request. Stock changes weekly; we send a current list after your request.`],
     ["How do I pay?", "By bank wire or in USDT/USDC. Trade invoices are issued in US dollars."],
     ["Do you need a resale certificate?", "US buyers: please include your state resale certificate number so we can document a sale for resale. Canadian buyers: include your business number."],
+    ["How are trade pieces authenticated?", "The same way as every watch we sell: each piece is checked by a watchmaker (case, dial, hands, movement, serial and reference) and pressure-tested before it ships, and carries our full-refund authenticity guarantee."],
+    ["How are wholesale orders shipped?", `Every watch ships ${P.shipping}, insured for its full value until signed for. Canadian orders travel with a commercial invoice showing the true value and country of manufacture.`],
+    ["How quickly do you reply?", "We reply to trade requests with current stock and trade pricing within one business day."],
   ];
   return {
     path: "/wholesale", title: "Wholesale Luxury Watches for Dealers — US & Canada",
@@ -211,7 +215,8 @@ export function wholesale(): Out {
 <p class="lead">Authenticated new and pre-owned luxury watches by the piece or by the lot, for dealers, jewelers and resellers across the US and Canada.</p></div></section>
 <section class="sec sec-tight"><div class="wrap split">
 <div><ol class="steps" data-stagger><li><b>Tell us what you need</b><span>Brands, references, condition, quantity and budget.</span></li><li><b>Receive the stock list</b><span>Current pieces with references, years, condition and trade prices.</span></li><li><b>Confirm and pay</b><span>Trade invoice in USD, paid by wire or stablecoin.</span></li><li><b>Insured delivery</b><span>Each watch authenticated and shipped overnight, insured, signed for.</span></li></ol>
-${faqHtml(items)}</div>
+${faqHtml(items)}
+<p class="pdp-checks-more">New to sourcing wholesale? Read our guide: <a href="/guides/how-to-buy-luxury-watches-wholesale">how to buy luxury watches wholesale</a>. Canadian dealers: see <a href="/guides/canada-watch-import-duty-and-sales-tax-by-province">import duty and sales tax by province</a>.</p></div>
 <form class="co-form card-form" data-form="/api/wholesale" novalidate><h2 class="h3">Request trade stock</h2>
 <div class="row2"><label>Company<input name="company" required maxlength="160"></label><label>Contact name<input name="name" required maxlength="120"></label></div>
 <div class="row2"><label>Email<input name="email" type="email" required maxlength="200"></label><label>Phone / WhatsApp<input name="phone" type="tel" required maxlength="40"></label></div>
