@@ -312,9 +312,9 @@ export function guide(slug: string): Out | null {
   const others = GUIDES.filter((x) => x.slug !== g.slug).slice(-3);
   return {
     path: `/guides/${g.slug}`, ogType: "article", title: g.title, description: g.description,
-    jsonLd: [crumbLd(crumb), { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, datePublished: g.published, dateModified: g.updated ?? g.published, author: { "@type": "Organization", name: SITE.name }, publisher: { "@id": `${SITE.url}/#store` }, mainEntityOfPage: `${SITE.url}/guides/${g.slug}` }],
+    jsonLd: [crumbLd(crumb), { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, datePublished: g.published, dateModified: g.updated ?? g.published, author: { "@type": "Organization", name: SITE.name }, publisher: { "@id": `${SITE.url}/#store` }, mainEntityOfPage: `${SITE.url}/guides/${g.slug}` }, ...(g.faq?.length ? [faqLd(g.faq)] : [])],
     body: `<article><section class="page-hd"><div class="wrap narrow">${crumbs(crumb)}<p class="kicker">Guide · <time datetime="${g.updated ?? g.published}">${new Date(g.updated ?? g.published).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time></p><h1 class="h1">${esc(g.title)}</h1><p class="lead">${esc(g.description)}</p></div></section>
-<section class="sec sec-tight"><div class="wrap narrow prose">${md(g.body)}</div></section></article>
+<section class="sec sec-tight"><div class="wrap narrow prose">${md(g.body)}${g.faq?.length ? `<h2>Frequently asked questions</h2>${faqHtml(g.faq)}` : ""}</div></section></article>
 <section class="sec sec-ink2"><div class="wrap"><div class="sec-h"><h2 class="h2">From the collection</h2><a class="more" href="/watches">All watches →</a></div><div class="grid" data-stagger>${feat().slice(0, 4).map((w) => card(w, "USD")).join("")}</div></div></section>
 <section class="sec"><div class="wrap"><div class="sec-h"><h2 class="h2">More guides</h2></div><div class="guides">${others.map(guideCard).join("")}</div></div></section>`,
   };

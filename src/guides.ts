@@ -1,8 +1,9 @@
 // Watch guides (SEO). Served at /guides/<slug>. Append new guides at the end.
 // Body: markdown subset — "## " / "### " headings, "- " or "1. " lists, **bold**, [text](/link). Internal links must be real URLs
 // (/watches, /pre-owned, /new, /brands/<slug>, /watch/<slug>, /wholesale, /authenticity, /how-to-pay, /shipping, /returns, /faq, /canada, /contact).
+// Optional faq: [question, answer][] renders a FAQ block + FAQPage schema under the body.
 // Never: fake reviews, invented statistics, prices in guide text, promises beyond src/site.ts PROMISES.
-export type Guide = { slug: string; title: string; description: string; published: string; updated?: string; keyword: string; body: string };
+export type Guide = { slug: string; title: string; description: string; published: string; updated?: string; keyword: string; body: string; faq?: [string, string][] };
 
 export const GUIDES: Guide[] = [
   {
@@ -42,6 +43,7 @@ The simplest protection is a seller who opens the watch, puts the result in writ
     title: "Buying a Luxury Watch With Crypto: How It Works and How to Stay Safe",
     description: "How paying for a Rolex, Patek Philippe or Omega with Bitcoin, Ethereum, USDT or USDC works, how the amount is set, and the checks that keep your payment safe.",
     published: "2026-11-25",
+    updated: "2026-12-10",
     keyword: "buy luxury watch with crypto",
     body: `More watch buyers in the US and Canada now pay with crypto. It is fast, it works across borders and it avoids card limits on large purchases. It also cannot be reversed, so the process and the seller matter. Here is how it works with us and what to check with any dealer.
 
@@ -60,17 +62,39 @@ USDT exists on several networks. Sending USDT on the wrong network to an address
 - **Get the authenticity guarantee in writing.** Ours is a full refund if the watch is ever shown not to be genuine — see [our authenticity guarantee](/authenticity).
 - **Check returns and shipping.** Insured, signed-for delivery and a return window protect you after payment. See [shipping](/shipping) and [returns](/returns).
 
+## Buying a Rolex with crypto, step by step
+Rolex is the brand most buyers ask about when paying with Bitcoin or stablecoins. The process is the same for every watch on the site:
+1. Choose the watch, for example a [Submariner Date 126610LN](/watch/rolex-submariner-date-126610ln-2023), a [GMT-Master II 126710BLRO](/watch/rolex-gmt-master-ii-126710blro-2021) or a [Datejust 41](/watch/rolex-datejust-41-126334-blue-2022), and add it to your bag.
+2. At checkout, enter your delivery details and choose BTC, ETH, USDT or USDC.
+3. We reserve the watch and email you the exact amount, the network and the wallet address for your order.
+4. Send the payment from your own wallet or exchange account. Once it is confirmed on the blockchain, we prepare the watch for dispatch.
+5. The watch ships free, fully insured and signed for. See [shipping](/shipping).
+Want to see the watch first? Ask for a live video before you pay. Browse all [Rolex watches](/brands/rolex).
+
+## Network fees and confirmations
+Your wallet or exchange charges a network fee to send the payment; that fee is separate from the watch price. BTC and ETH payments need a number of network confirmations before they count as received, which can take from a few minutes to longer when the network is busy. Stablecoins on TRC-20 usually confirm quickly.
+
+## Returns when you paid in crypto
+Our [return window](/returns) applies to crypto orders as well. Refunds are made in US dollars of the purchase price, by bank wire or in the stablecoin you paid with, as set out on the returns page.
+
 ## Taxes and records
 Spending crypto can be a taxable event in both the US and Canada. Keep the order confirmation and the transaction hash; your accountant will want both.
 
 ## Ready to buy?
 Browse [new watches](/new) and [pre-owned watches](/pre-owned), add one to your bag and choose crypto at checkout. Questions first? [Contact us](/contact).`,
+    faq: [
+      ["Can I buy a Rolex with Bitcoin?", "Yes. Every watch on the site, including Rolex, can be paid with Bitcoin, Ethereum, USDT (TRC-20 or ERC-20) or USDC (ERC-20). The exact amount and wallet address are emailed to you after checkout."],
+      ["Which crypto is best for buying a watch?", "Stablecoins such as USDT and USDC are the simplest because they are pegged to the US dollar, so the amount does not change while you send it. BTC and ETH work too; send within the time given in the email so the quoted rate applies."],
+      ["Is it safe to pay for a watch with crypto?", "Crypto payments cannot be reversed, so use only the payment details in the email that carries your order number, ask for a live video of the watch, and buy from a seller who guarantees authenticity in writing."],
+      ["Do I pay tax when I buy a watch with crypto?", "Spending crypto can be a taxable event in the US and Canada, separate from any sales tax on the watch. Keep your order confirmation and the transaction hash for your accountant."],
+    ],
   },
   {
     slug: "box-and-papers-explained",
     title: "Box and Papers Explained: Does a Full Set Matter When Buying a Watch?",
     description: "What box and papers means for a pre-owned Rolex, Omega or Patek Philippe, why a full set holds value, and what to check before paying more for one.",
     published: "2026-11-25",
+    updated: "2026-12-10",
     keyword: "watch box and papers",
     body: `"Box and papers" is the first thing many buyers look for on a pre-owned luxury watch. It usually adds to the price, so it is worth knowing what it really means.
 
@@ -92,8 +116,26 @@ Papers show where and when the watch was first sold and that the serial matches.
 - The date and the dealer stamp should be plausible for that model's production years.
 Papers can be faked, so they do not replace a physical inspection. Read [how to tell if a Rolex is real](/guides/how-to-tell-if-a-rolex-is-real).
 
+## Papers have changed over the years
+Brands have changed the format of their papers several times. Older Rolex watches came with paper certificates and punched or stamped booklets; later watches came with a plastic warranty card; and recent watches use the brand's current card or digital warranty. Omega, Patek Philippe, Audemars Piguet and Cartier have their own formats too. When you buy, check that the papers are the right kind for the watch's age: a modern-style card with a watch from a much earlier era is a red flag.
+
+## Service papers are useful too
+A service invoice or service card from the brand or a respected watchmaker is not the same as the original papers, but it is valuable. It shows that the watch was opened, checked and serviced, and often records the serial number. For older watches without their original papers, a recent brand service record is one of the best forms of history you can get.
+
+## How missing papers affect value
+A full set generally sells for more than the same watch without papers, and the difference tends to be larger on collectible references and modern steel sports models. The difference is smaller on older or more everyday pieces, where condition and service history matter more. There is no fixed rule; compare similar watches with and without papers before you decide.
+
 ## Is a watch without papers worth buying?
-Yes, if it has been authenticated by someone who opens the case and guarantees the result. A watch-only piece is often the better value if you plan to wear it rather than resell it. Every watch we sell, with or without papers, carries [our authenticity guarantee](/authenticity).`,
+Yes, if it has been authenticated by someone who opens the case and guarantees the result. A watch-only piece is often the better value if you plan to wear it rather than resell it. Every watch we sell, with or without papers, carries [our authenticity guarantee](/authenticity).
+
+## What our listings tell you
+Every listing states whether the watch comes with box and papers, papers only or as watch only, and the year on the papers where there are papers. Ask us for photos of the papers before you buy. Browse [pre-owned watches](/pre-owned) or read [where to buy a pre-owned Rolex online safely](/guides/where-to-buy-a-pre-owned-rolex-online-safely).`,
+    faq: [
+      ["What does box and papers mean on a watch?", "It means the watch comes with its original box and the brand's warranty card or certificate, dated and stamped when it was first sold, showing the serial and reference."],
+      ["Is a Rolex without papers real?", "It can be completely genuine. Papers are only history; authenticity is proven by a watchmaker opening the watch and checking the movement, serial and parts."],
+      ["Can I get replacement papers for my watch?", "Brands generally do not reissue original warranty papers. A service record from the brand is the usual way to add documented history to a watch that has lost its papers."],
+      ["Should I pay more for a full set?", "If you plan to resell or collect, a full set is usually worth it. If you plan to wear the watch, a well-authenticated watch-only piece can be the better value."],
+    ],
   },
   {
     slug: "buying-a-luxury-watch-from-the-us-in-canada",
