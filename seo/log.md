@@ -2,6 +2,10 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-10 — 8 more state guides (Beltus approved)
+- Colorado (home-rule city taxes), North Carolina, Virginia (5.3% base + 0.7% regional), Maryland (flat 6%, Delaware purchases), Ohio, Michigan (flat 6%, Ontario border), Minnesota (watches taxable as clothing accessories per MN DOR FS105), Tennessee (local tax only on first $1,600; 2.75% single article tax $1,600–$3,200, TN DOR). Tax Foundation 2026 midyear rates. FAQ + schema each; linked from the US sales tax guide.
+- Sitemap 80 URLs; local crawl all 200, one h1, JSON-LD parses, no broken internal links.
+
 ## 2026-12-10 — Provisional trade terms + 6 more state guides
 - /wholesale: "How a dealer account works" (src/pages.ts TRADE_TERMS). PROVISIONAL: Beltus said the client hasn't given terms yet, assume what is okay. Assumptions listed in project memory site-registry. No discounts, volumes beyond the existing 5-piece minimum, or company details.
 - State guides: Georgia (2026 FLOST increases), Arizona (TPT vs use tax, heat care), Nevada (Las Vegas visitors' home-state use tax), Washington (Oregon purchases still owe WA use tax), Massachusetts (flat 6.25%, NH purchases), Pennsylvania (Philadelphia 8%, Allegheny 7%, Delaware purchases). Rates from Tax Foundation 2026 midyear. FAQ + schema each; linked from the US sales tax guide.

@@ -355,7 +355,7 @@ Some patterns worth knowing:
 Dealers buying for resale do not normally pay sales tax on stock, provided they give the seller a valid resale certificate for their state. Our [wholesale](/wholesale) form asks for your resale certificate number for this reason.
 
 ## State guides
-We have detailed pages for the largest watch markets: [California](/guides/buying-a-luxury-watch-in-california), [Texas](/guides/buying-a-luxury-watch-in-texas), [Florida](/guides/buying-a-luxury-watch-in-florida) (where the county surtax stops at the first $5,000 of a single item), [New York](/guides/buying-a-luxury-watch-in-new-york), [New Jersey](/guides/buying-a-luxury-watch-in-new-jersey), [Illinois](/guides/buying-a-luxury-watch-in-illinois), [Georgia](/guides/buying-a-luxury-watch-in-georgia), [Arizona](/guides/buying-a-luxury-watch-in-arizona), [Nevada](/guides/buying-a-luxury-watch-in-nevada), [Washington](/guides/buying-a-luxury-watch-in-washington-state), [Massachusetts](/guides/buying-a-luxury-watch-in-massachusetts), [Pennsylvania](/guides/buying-a-luxury-watch-in-pennsylvania) and the [no-sales-tax states](/guides/buying-a-watch-in-states-with-no-sales-tax).
+We have detailed pages for the largest watch markets: [California](/guides/buying-a-luxury-watch-in-california), [Texas](/guides/buying-a-luxury-watch-in-texas), [Florida](/guides/buying-a-luxury-watch-in-florida) (where the county surtax stops at the first $5,000 of a single item), [New York](/guides/buying-a-luxury-watch-in-new-york), [New Jersey](/guides/buying-a-luxury-watch-in-new-jersey), [Illinois](/guides/buying-a-luxury-watch-in-illinois), [Georgia](/guides/buying-a-luxury-watch-in-georgia), [Arizona](/guides/buying-a-luxury-watch-in-arizona), [Nevada](/guides/buying-a-luxury-watch-in-nevada), [Washington](/guides/buying-a-luxury-watch-in-washington-state), [Massachusetts](/guides/buying-a-luxury-watch-in-massachusetts), [Pennsylvania](/guides/buying-a-luxury-watch-in-pennsylvania), [Colorado](/guides/buying-a-luxury-watch-in-colorado), [North Carolina](/guides/buying-a-luxury-watch-in-north-carolina), [Virginia](/guides/buying-a-luxury-watch-in-virginia), [Maryland](/guides/buying-a-luxury-watch-in-maryland), [Ohio](/guides/buying-a-luxury-watch-in-ohio), [Michigan](/guides/buying-a-luxury-watch-in-michigan), [Minnesota](/guides/buying-a-luxury-watch-in-minnesota), [Tennessee](/guides/buying-a-luxury-watch-in-tennessee) (where local tax stops at the first $1,600 of a single item) and the [no-sales-tax states](/guides/buying-a-watch-in-states-with-no-sales-tax).
 
 ## Practical tips
 - Keep the invoice and your payment record (wire confirmation or crypto transaction hash). Your accountant will need both if you report use tax.
@@ -1310,6 +1310,288 @@ Dealers and jewelers with a Pennsylvania sales tax license can buy for resale fr
       ["What is the sales tax on a watch in Philadelphia?", "8%: Pennsylvania's 6% state tax plus Philadelphia's 2% local tax."],
       ["What is the sales tax on a watch in Pittsburgh?", "7%: the 6% state tax plus Allegheny County's 1% local tax."],
       ["Can I avoid Pennsylvania sales tax by buying in Delaware?", "No. Pennsylvania use tax applies to items brought into the state for use, even if Delaware charged no tax."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-colorado",
+    title: "Buying a Luxury Watch Online in Colorado: Tax and Delivery",
+    description: "Colorado buyers in Denver, Boulder and Colorado Springs: the 2.9% state rate, home-rule city taxes, use tax on online orders, altitude care and delivery.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch denver",
+    body: `Denver, Boulder, Aspen, Vail and Colorado Springs all have active watch collectors, many of whom buy online. Colorado's sales tax is one of the most fragmented in the country, so your exact address matters more here than almost anywhere else. We sell online only; we have no Colorado showroom.
+
+## Colorado sales and use tax
+- **State rate: 2.9%**, the lowest state rate of any state with a sales tax.
+- **Local taxes** from counties, special districts and cities do most of the work. Local rates can reach about 9%, and the 2026 average combined rate is about 7.9% (Tax Foundation, July 2026).
+- **Home-rule cities**, including Denver, Boulder, Aurora and Colorado Springs, set and in many cases collect their own sales and use taxes separately from the state.
+
+If an online seller does not collect Colorado tax, you may owe **use tax** to the state and, in home-rule cities, to the city as well. Check both the Colorado Department of Revenue and your city's tax office. See our [sales tax by state guide](/guides/sales-tax-on-watches-bought-online-by-state). This is general information, not tax advice.
+
+## Altitude, cold and dry air
+- Mechanical watches are not affected by altitude itself; airliner cabins are pressurized lower than Denver, and watches handle both.
+- Ski days mean cold and impact. A steel or titanium sports watch with a screw-down crown suits the slopes better than a dress watch.
+- Let a watch that arrives on a cold day reach room temperature before winding and setting it.
+
+## Delivery in Colorado
+FedEx Priority Overnight, insured until an adult signs for it at your address, in plain packaging. Mountain addresses can take longer than the Front Range; we send tracking as soon as the watch ships. See [shipping & insurance](/shipping).
+
+## Paying
+Crypto (BTC, ETH, USDT, USDC) or bank wire / ACH. See [how to pay](/how-to-pay).
+
+## Choosing a watch
+Outdoor-friendly picks include the [Tudor Black Bay Fifty-Eight](/watch/tudor-black-bay-58-m79030n-new), the [GMT-Master II](/watch/rolex-gmt-master-ii-126710blro-2021) and the [Speedmaster Moonwatch](/guides/omega-speedmaster-moonwatch-buying-guide). Browse [pre-owned](/pre-owned) and [new](/new) watches.
+
+## Colorado dealers
+Dealers with a Colorado sales tax license can buy for resale from 5 pieces per order. See [wholesale](/wholesale).`,
+    faq: [
+      ["What is the sales tax on a watch in Denver?", "Colorado's 2.9% state rate plus RTD, cultural district and Denver's own city tax, based on the delivery address. Denver is a home-rule city with its own tax."],
+      ["Do I owe Colorado use tax on a watch bought online?", "If the seller did not collect Colorado tax, generally yes, and home-rule cities such as Denver and Boulder may also expect city use tax."],
+      ["Does altitude affect a mechanical watch?", "No. Watches are not affected by Colorado's altitude. Cold and knocks on the slopes are the bigger concerns."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-north-carolina",
+    title: "Buying a Luxury Watch Online in North Carolina",
+    description: "North Carolina buyers in Charlotte, Raleigh and Durham: the 4.75% state rate, county taxes, use tax on online orders, insured delivery and paying for a watch.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch charlotte",
+    body: `Charlotte, Raleigh, Durham, Chapel Hill, Greensboro and Wilmington have fast-growing collector communities, helped by the state's finance and tech growth. North Carolina's tax is straightforward. We sell online only; we have no North Carolina showroom.
+
+## North Carolina sales and use tax
+- **State rate: 4.75%.**
+- **County taxes** add 2% to 2.75% in most of the state, with some transit taxes on top in certain counties. The 2026 average combined rate is about 7.1% (Tax Foundation, July 2026), and it rose slightly in 2026 because of local changes.
+- The rate is set by the delivery county.
+
+If an online seller does not collect North Carolina tax, you owe **use tax**, which North Carolina residents normally report on their state income tax return. See our [sales tax by state guide](/guides/sales-tax-on-watches-bought-online-by-state). This is general information, not tax advice.
+
+## Humidity and the coast
+Summer humidity and Outer Banks salt air are hard on gaskets and leather straps. Rinse a dive watch with fresh water after the beach, keep the crown screwed down, and have water resistance checked after any service. Every watch we sell is pressure-tested before shipping.
+
+## Delivery in North Carolina
+FedEx Priority Overnight, insured until an adult signs for it at your address, in plain packaging. See [shipping & insurance](/shipping).
+
+## Paying
+Crypto (BTC, ETH, USDT, USDC) or bank wire / ACH. See [how to pay](/how-to-pay).
+
+## Choosing a watch
+A first luxury watch is often a Submariner or Datejust; our [Submariner buying guide](/guides/rolex-submariner-buying-guide) and [pre-owned vs new](/guides/is-a-pre-owned-rolex-worth-it) help you decide. Browse [pre-owned](/pre-owned) and [new](/new) watches.
+
+## North Carolina dealers
+Dealers with a North Carolina sales and use tax registration can buy for resale from 5 pieces per order. See [wholesale](/wholesale).`,
+    faq: [
+      ["What is the sales tax on a watch in North Carolina?", "4.75% state tax plus county tax, usually 2% to 2.75%, based on the delivery county."],
+      ["Do I owe North Carolina use tax on a watch bought online?", "If the seller did not collect North Carolina tax, generally yes, usually reported on your state income tax return."],
+      ["Do you have a store in Charlotte?", "No. We sell online and deliver across North Carolina by insured FedEx Priority Overnight with adult signature."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-virginia",
+    title: "Buying a Luxury Watch Online in Virginia: Tax and Delivery",
+    description: "Virginia buyers in Northern Virginia, Richmond and Virginia Beach: the 5.3% base rate, regional add-ons, use tax, and how to buy and receive a watch safely.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch virginia",
+    body: `Northern Virginia, from Arlington and Alexandria to McLean and Loudoun County, is one of the wealthiest regions in the country, and Richmond, Virginia Beach and Charlottesville add more collectors. Virginia's sales tax has a statewide base plus regional add-ons. We sell online only; we have no Virginia showroom.
+
+## Virginia sales and use tax
+- **Base rate: 5.3%** everywhere: 4.3% state plus a 1% local tax that every locality charges.
+- **Regional add-ons** apply in Northern Virginia, Hampton Roads and Central Virginia (0.7%), making 6% there, and a few other areas charge more. Local add-ons can reach 2.7% in total, and the 2026 average combined rate is about 5.8% (Tax Foundation, July 2026).
+- The rate is set by the delivery address.
+
+If an online seller does not collect Virginia tax, you owe **use tax**, which Virginia residents can report on their state income tax return. See our [sales tax by state guide](/guides/sales-tax-on-watches-bought-online-by-state). This is general information, not tax advice.
+
+## DC and Maryland neighbors
+Many Northern Virginia residents work in Washington, D.C. or shop in Maryland. Use tax follows where you use the watch, so delivery to your Virginia home means Virginia's rate applies. See our [Maryland guide](/guides/buying-a-luxury-watch-in-maryland).
+
+## Delivery in Virginia
+FedEx Priority Overnight, insured until an adult signs for it at your address, in plain packaging. In apartment and condo buildings, check how the front desk handles signed-for parcels. See [shipping & insurance](/shipping).
+
+## Paying
+Crypto (BTC, ETH, USDT, USDC) or bank wire / ACH. See [how to pay](/how-to-pay).
+
+## Choosing a watch
+Understated pieces suit Washington-area offices: the [Datejust 41](/watch/rolex-datejust-41-126334-blue-2022), the [Cartier Santos](/watch/cartier-santos-de-cartier-medium-new) and the [IWC Portugieser Chronograph](/watch/iwc-portugieser-chronograph-iw371605-2021). Read [box and papers explained](/guides/box-and-papers-explained) before buying pre-owned.
+
+## Virginia dealers
+Dealers with a Virginia resale exemption certificate can buy for resale from 5 pieces per order. See [wholesale](/wholesale).`,
+    faq: [
+      ["What is the sales tax on a watch in Northern Virginia?", "6%: Virginia's 5.3% base rate (4.3% state and 1% local) plus the 0.7% Northern Virginia regional tax."],
+      ["Do I owe Virginia use tax on a watch bought online?", "If the seller did not collect Virginia tax, generally yes, and Virginia residents can report it on their state income tax return."],
+      ["Do you have a showroom near Washington, D.C.?", "No. We sell online and deliver across Virginia and D.C. by insured FedEx Priority Overnight with adult signature."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-maryland",
+    title: "Buying a Luxury Watch Online in Maryland: Tax and Delivery",
+    description: "Maryland buyers in Baltimore, Bethesda and Annapolis: the flat 6% sales tax, use tax on online orders, why buying in Delaware still triggers it, and delivery.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch maryland",
+    body: `Maryland's collectors are spread across Baltimore, Bethesda, Potomac, Columbia and Annapolis. The state's sales tax is simple and flat, but Delaware, which has no sales tax, is a short drive away. We sell online only; we have no Maryland showroom.
+
+## Maryland sales and use tax
+- **6%**, statewide.
+- **No local sales tax**, so the rate is the same in Baltimore as in Ocean City.
+
+If an online seller does not collect Maryland tax, you owe **use tax** at 6%. Maryland residents can report it on their state income tax return. See our [sales tax by state guide](/guides/sales-tax-on-watches-bought-online-by-state). This is general information, not tax advice.
+
+## Buying in Delaware
+Many Marylanders shop in Delaware to avoid sales tax. Maryland use tax still applies to items brought back into Maryland for use. If you live in Delaware, see [buying a watch in a no-sales-tax state](/guides/buying-a-watch-in-states-with-no-sales-tax).
+
+## On the water
+Chesapeake Bay boating means salt water and sun. A dive watch such as the [Submariner](/guides/rolex-submariner-buying-guide) or [Seamaster Diver 300M](/watch/omega-seamaster-diver-300m-blue-new) should be rinsed with fresh water after use, with the crown screwed down. Every watch we sell is pressure-tested before shipping.
+
+## Delivery in Maryland
+FedEx Priority Overnight, insured until an adult signs for it at your address, in plain packaging. See [shipping & insurance](/shipping).
+
+## Paying
+Crypto (BTC, ETH, USDT, USDC) or bank wire / ACH. See [how to pay](/how-to-pay).
+
+## Choosing a watch
+Read [where to buy a pre-owned Rolex online safely](/guides/where-to-buy-a-pre-owned-rolex-online-safely), then browse [pre-owned](/pre-owned) and [new](/new) watches. Neighbors across the river: see our [Virginia guide](/guides/buying-a-luxury-watch-in-virginia).
+
+## Maryland dealers
+Dealers with a Maryland sales and use tax license can buy for resale from 5 pieces per order with a resale certificate. See [wholesale](/wholesale).`,
+    faq: [
+      ["What is the sales tax on a watch in Maryland?", "6% statewide. Maryland has no local sales tax."],
+      ["Can I avoid Maryland sales tax by buying in Delaware?", "No. Maryland use tax applies to items brought into the state for use, even if Delaware charged no tax."],
+      ["Do you have a store in Baltimore or Bethesda?", "No. We sell online and deliver across Maryland by insured FedEx Priority Overnight with adult signature."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-ohio",
+    title: "Buying a Luxury Watch Online in Ohio: Tax and Delivery",
+    description: "Ohio buyers in Columbus, Cleveland and Cincinnati: the 5.75% state rate, county taxes up to 8% combined, use tax on online orders, delivery and payment.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch ohio",
+    body: `Ohio has three large metro areas, Columbus, Cleveland and Cincinnati, each with its own collector community, plus Dayton, Akron and Toledo. Ohio's sales tax depends on your county. We sell online only; we have no Ohio showroom.
+
+## Ohio sales and use tax
+- **State rate: 5.75%.**
+- **County and transit taxes** add up to 2.25%, for a maximum combined rate of 8%. The 2026 average combined rate is about 7.3% (Tax Foundation, July 2026).
+- The rate is set by the delivery county.
+
+If an online seller does not collect Ohio tax, you owe **use tax**, which Ohio residents can report on their state income tax return. See our [sales tax by state guide](/guides/sales-tax-on-watches-bought-online-by-state). This is general information, not tax advice.
+
+## Delivery in Ohio
+FedEx Priority Overnight, insured until an adult signs for it at your address, in plain packaging. In winter, let the watch reach room temperature before winding and setting it. See [shipping & insurance](/shipping).
+
+## Paying
+Crypto (BTC, ETH, USDT, USDC) or bank wire / ACH. See [how to pay](/how-to-pay).
+
+## Choosing your first luxury watch
+Many Ohio buyers are buying their first serious watch. Good starting points:
+- [Is a pre-owned Rolex worth it?](/guides/is-a-pre-owned-rolex-worth-it) weighs pre-owned against new.
+- [How to tell if a Rolex is real](/guides/how-to-tell-if-a-rolex-is-real) covers what a watchmaker checks.
+- The [Tudor Black Bay Fifty-Eight](/watch/tudor-black-bay-58-m79030n-new) and [TAG Heuer Carrera Chronograph](/watch/tag-heuer-carrera-chronograph-cbn2011-new) are strong new choices with manufacturer warranties.
+Every pre-owned watch we sell is opened, timed and pressure-tested by a watchmaker; see [authenticity](/authenticity).
+
+## Ohio dealers
+Dealers with an Ohio vendor's license can buy for resale from 5 pieces per order with a blanket exemption certificate. See [wholesale](/wholesale).`,
+    faq: [
+      ["What is the sales tax on a watch in Ohio?", "5.75% state tax plus county and transit tax of up to 2.25%, for a maximum of 8%, based on the delivery county."],
+      ["Do I owe Ohio use tax on a watch bought online?", "If the seller did not collect Ohio tax, generally yes, and Ohio residents can report it on their state income tax return."],
+      ["Do you have a store in Columbus or Cleveland?", "No. We sell online and deliver across Ohio by insured FedEx Priority Overnight with adult signature."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-michigan",
+    title: "Buying a Luxury Watch Online in Michigan: Tax and Delivery",
+    description: "Michigan buyers in Detroit, Grand Rapids and Ann Arbor: the flat 6% sales tax, use tax on online purchases, winter delivery and how to pay for a luxury watch.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch detroit",
+    body: `Detroit's suburbs, from Birmingham and Bloomfield Hills to Grosse Pointe, along with Ann Arbor and Grand Rapids, have a long history of watch collecting tied to the auto industry. Michigan's sales tax is flat and simple. We sell online only; we have no Michigan showroom.
+
+## Michigan sales and use tax
+- **6%**, statewide.
+- **No local sales tax**, so the rate is the same in Detroit as in the Upper Peninsula.
+
+If an online seller does not collect Michigan tax, you owe **use tax** at 6%, which Michigan residents normally report on their state income tax return. See our [sales tax by state guide](/guides/sales-tax-on-watches-bought-online-by-state). This is general information, not tax advice.
+
+## Across the river from Ontario
+Michigan borders Ontario at Detroit–Windsor and Port Huron–Sarnia. If you are an Ontario resident, read [buying a luxury watch in Ontario](/guides/buying-a-luxury-watch-in-ontario) for the duty and HST that apply when a watch enters Canada.
+
+## Winter and delivery
+FedEx Priority Overnight, insured until an adult signs for it at your address, in plain packaging. A boxed watch is not harmed by cold transit; let it reach room temperature before winding and setting it. Upper Peninsula and rural addresses can take longer. See [shipping & insurance](/shipping).
+
+## Paying
+Crypto (BTC, ETH, USDT, USDC) or bank wire / ACH. See [how to pay](/how-to-pay).
+
+## Choosing a watch
+Chronographs have a natural link to Detroit's motoring heritage: the [Cosmograph Daytona](/watch/rolex-cosmograph-daytona-126500ln-white-2024), the [TAG Heuer Carrera](/watch/tag-heuer-carrera-chronograph-cbn2011-new) and the [Breitling Navitimer B01](/watch/breitling-navitimer-b01-43-ab0138-2022). Browse [pre-owned](/pre-owned) and [new](/new) watches.
+
+## Michigan dealers
+Dealers with a Michigan sales tax license can buy for resale from 5 pieces per order. See [wholesale](/wholesale).`,
+    faq: [
+      ["What is the sales tax on a watch in Michigan?", "6% statewide. Michigan has no local sales tax."],
+      ["Do I owe Michigan use tax on a watch bought online?", "If the seller did not collect Michigan tax, generally yes, usually reported on your Michigan income tax return."],
+      ["Do you have a store in Detroit?", "No. We sell online and deliver across Michigan by insured FedEx Priority Overnight with adult signature."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-minnesota",
+    title: "Buying a Luxury Watch Online in Minnesota: Tax and Delivery",
+    description: "Minnesota buyers in Minneapolis and St. Paul: why watches are taxed even though clothing is not, the 6.875% state rate, local taxes, use tax, delivery.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch minneapolis",
+    body: `Minneapolis, St. Paul, Edina, Wayzata and Rochester all have active watch collectors. Minnesota is known for not taxing clothing, which leads to a common question about watches. We sell online only; we have no Minnesota showroom.
+
+## Are watches tax-free in Minnesota?
+No. Minnesota exempts most clothing from sales tax, but **clothing accessories are taxable**, and the Minnesota Department of Revenue lists jewelry, watches and watchbands as taxable accessories.
+
+## Minnesota sales and use tax
+- **State rate: 6.875%.**
+- **Local taxes** add up to 3% in some cities and counties, including the Twin Cities metro transit tax. The 2026 average combined rate is about 8.1% (Tax Foundation, July 2026).
+- The rate is set by the delivery address.
+
+If an online seller does not collect Minnesota tax, you owe **use tax**, which Minnesota residents can report on their state income tax return. See our [sales tax by state guide](/guides/sales-tax-on-watches-bought-online-by-state). This is general information, not tax advice.
+
+## Winter delivery
+FedEx Priority Overnight, insured until an adult signs for it at your address. Make sure an adult can be home so the parcel is not left in the cold or returned to the depot. Let the watch reach room temperature before winding and setting it. See [shipping & insurance](/shipping).
+
+## Paying
+Crypto (BTC, ETH, USDT, USDC) or bank wire / ACH. See [how to pay](/how-to-pay).
+
+## Choosing a watch
+A watch worn under winter cuffs benefits from a slimmer case: the [Datejust 41](/watch/rolex-datejust-41-126334-blue-2022), [Cartier Tank Must](/watch/cartier-tank-must-large-new) or [Royal Oak 15510ST](/watch/audemars-piguet-royal-oak-15510st-blue-2023). Browse [pre-owned](/pre-owned) and [new](/new) watches.
+
+## Minnesota dealers
+Dealers can buy for resale from 5 pieces per order with a Minnesota certificate of exemption. See [wholesale](/wholesale).`,
+    faq: [
+      ["Are watches taxable in Minnesota if clothing is not?", "Yes. Minnesota taxes clothing accessories, and its Department of Revenue lists jewelry, watches and watchbands as taxable."],
+      ["What is the sales tax on a watch in Minneapolis?", "Minnesota's 6.875% state rate plus local and metro transit taxes, based on the delivery address."],
+      ["Do I owe Minnesota use tax on a watch bought online?", "If the seller did not collect Minnesota tax, generally yes, and residents can report it on their state income tax return."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-tennessee",
+    title: "Buying a Luxury Watch Online in Tennessee: Single Article Tax",
+    description: "Tennessee buyers in Nashville, Memphis and Knoxville: the 7% state tax, why local tax stops at $1,600 on a single item, the single article tax, and delivery.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch nashville",
+    body: `Nashville's growth has brought a new wave of watch collectors, alongside Memphis, Knoxville, Chattanooga and Franklin. Tennessee has one of the highest headline sales tax rates in the country, but a special rule for single items changes the picture for an expensive watch. We sell online only; we have no Tennessee showroom.
+
+## Tennessee sales and use tax
+- **State rate: 7%** on the full price.
+- **Local tax** of up to 2.75% applies only to the **first $1,600** of the price of a single article, under Tennessee's single article rule.
+- **State single article tax:** an additional 2.75% applies to the portion of the price between $1,600 and $3,200.
+- The 2026 average combined rate is about 9.6% (Tax Foundation, July 2026), but because of the single article rules, the effective rate on a luxury watch is close to 7%.
+
+If an online seller does not collect Tennessee tax, you owe **use tax**. Tennessee has no personal income tax on wages, so use tax is reported directly to the Tennessee Department of Revenue. See our [sales tax by state guide](/guides/sales-tax-on-watches-bought-online-by-state). This is general information, not tax advice.
+
+## Delivery in Tennessee
+FedEx Priority Overnight, insured until an adult signs for it at your address, in plain packaging. In summer, do not leave a delivered parcel outside or a watch in a hot car. See [shipping & insurance](/shipping).
+
+## Paying
+Crypto (BTC, ETH, USDT, USDC) or bank wire / ACH. See [how to pay](/how-to-pay).
+
+## Choosing a watch
+Statement pieces are popular in Nashville: the [Day-Date 40](/watch/rolex-day-date-40-228238-champagne-2020), the [Cosmograph Daytona](/watch/rolex-cosmograph-daytona-126500ln-white-2024) and the [Patek Philippe Aquanaut 5167A](/watch/patek-philippe-aquanaut-5167a-2019). Before buying pre-owned, read [how to tell if a Rolex is real](/guides/how-to-tell-if-a-rolex-is-real) and [box and papers explained](/guides/box-and-papers-explained).
+
+## Tennessee dealers
+Dealers with a Tennessee sales tax registration can buy for resale from 5 pieces per order. See [wholesale](/wholesale).`,
+    faq: [
+      ["Does Tennessee local sales tax apply to the full price of a watch?", "No. Under the single article rule, local tax applies only to the first $1,600 of a single item. The 7% state tax applies to the full price."],
+      ["What is Tennessee's single article tax?", "An extra 2.75% state tax on the portion of a single item's price between $1,600 and $3,200."],
+      ["How do Tennessee residents pay use tax?", "Use tax is reported directly to the Tennessee Department of Revenue when a seller did not collect Tennessee tax."],
     ],
   },
 ];
