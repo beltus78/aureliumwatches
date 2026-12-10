@@ -197,5 +197,322 @@ Whatever you choose, buy the watch and the seller together: an independent watch
 ## Find your Submariner
 Browse our [pre-owned watches](/pre-owned) and [Rolex collection](/brands/rolex). Every pre-owned piece comes with our 12-month Aurelium mechanical warranty, a 14-day return window and our full-refund authenticity guarantee. Looking for a specific reference or dial? [Contact us](/contact) and we will tell you what we can find. Buying from Canada? See [shipping to Canada](/canada).`,
   },
+  {
+    slug: "canada-watch-import-duty-and-sales-tax-by-province",
+    title: "Watch Import Duty and Sales Tax in Canada, by Province",
+    description: "Duty, GST, HST and PST on a luxury watch shipped from the US to every Canadian province and territory, with the 2026 rates and what the carrier collects.",
+    published: "2026-12-10",
+    keyword: "canada import duty on watches",
+    body: `Canadian collectors often find the reference they want in the US. Before you order, it helps to know what the border will add. This guide covers the two parts of the bill, customs duty and sales tax, and then goes province by province. It is general information, not tax advice; the Canada Border Services Agency (CBSA) and your provincial finance ministry have the final word.
+
+## Part 1: customs duty
+Wrist watches fall under chapter 91 of the Canadian customs tariff (headings 9101 for watches with precious-metal cases and 9102 for other cases). In the 2026 tariff the Most-Favoured-Nation rate on automatic and mechanical wrist watches is 5%.
+
+The important detail is **origin, not where the parcel ships from**. CUSMA (the Canada–United States–Mexico Agreement) removes duty only on goods that originate in one of those three countries. A Rolex, Omega, Patek Philippe or Cartier is Swiss-made, so shipping it from the US does not by itself make it duty-free. Whether a different preference can be claimed depends on the watch's origin documents, so plan for duty to apply unless the carrier or CBSA tells you otherwise.
+
+Every parcel we send to Canada carries a commercial invoice with the true value and the country of manufacture. Under-declaring a watch is illegal and also leaves it under-insured, so we never do it.
+
+## Part 2: GST, HST and provincial sales tax
+On top of any duty, sales tax is charged on imported goods. Which tax depends on the province you ship to:
+- **HST provinces** charge one harmonized tax that combines GST and the provincial portion.
+- **GST-only** provinces and the territories charge the federal 5% GST.
+- **GST plus PST or QST** provinces charge the federal GST and a separate provincial tax.
+
+The carrier normally pays these at the border and collects them from you before or at delivery, together with its own brokerage fee. Ask the carrier for its fee schedule in advance so there are no surprises.
+
+## Province by province (2026 rates)
+
+### Ontario
+Ontario charges 13% HST on imported goods. Toronto, Ottawa, Mississauga, Hamilton and London buyers all pay the same provincial rate; there is no separate city sales tax in Canada.
+
+### Quebec
+Quebec charges 5% GST plus 9.975% QST. Buyers in Montreal, Quebec City, Laval and Gatineau receive the same treatment. The QST may be collected at import or may need to be self-assessed, depending on how the shipment is brokered.
+
+### British Columbia
+British Columbia charges 5% GST plus 7% PST. Vancouver, Victoria, Surrey and Kelowna buyers should expect PST to be collected at import or to be payable to the province directly.
+
+### Alberta
+Alberta has no provincial sales tax, so buyers in Calgary, Edmonton and Red Deer pay the 5% GST only, plus any duty that applies.
+
+### Manitoba
+Manitoba charges 5% GST plus 7% retail sales tax (RST). This applies in Winnipeg, Brandon and the rest of the province.
+
+### Saskatchewan
+Saskatchewan charges 5% GST plus 6% PST, in Saskatoon, Regina and across the province.
+
+### Nova Scotia
+Nova Scotia charges 14% HST, following the rate cut in April 2025. Halifax buyers pay the same rate as the rest of the province.
+
+### New Brunswick
+New Brunswick charges 15% HST, including in Moncton, Saint John and Fredericton.
+
+### Newfoundland and Labrador
+Newfoundland and Labrador charges 15% HST, including in St. John's.
+
+### Prince Edward Island
+Prince Edward Island charges 15% HST, including in Charlottetown.
+
+### Yukon, Northwest Territories and Nunavut
+The three territories charge the 5% GST only. Delivery to Whitehorse, Yellowknife and Iqaluit takes longer than to southern cities, and some remote communities are not served by overnight services; we confirm the route before dispatch.
+
+## How to estimate the total
+1. Take the US-dollar price of the watch and convert it at your bank's rate. Our site shows an approximate Canadian-dollar figure, but the order is charged in US dollars.
+2. Add duty if it applies (5% under the MFN rate).
+3. Apply your province's sales tax to the value including duty.
+4. Add the carrier's brokerage fee.
+
+## Paying and delivery
+Canadian buyers pay by crypto (BTC, ETH, USDT or USDC) or by international bank wire in US dollars; see [how to pay](/how-to-pay). Delivery is free, fully insured and signed for; see [shipping to Canada](/canada). For the full process, read [buying a luxury watch from the US in Canada](/guides/buying-a-luxury-watch-from-the-us-in-canada).
+
+## Returns
+If you return a watch within our [return window](/returns), it travels back with a customs declaration marking it as returned goods. You can ask CBSA about recovering duty and tax paid on goods you export again; keep your import paperwork.
+
+Browse [pre-owned](/pre-owned) and [new](/new) watches, or [contact us](/contact) with the reference you are looking for.`,
+  },
+  {
+    slug: "sales-tax-on-watches-bought-online-by-state",
+    title: "Sales Tax on a Watch Bought Online: A State-by-State Guide",
+    description: "How sales and use tax work when you buy a Rolex or other luxury watch online in the US: Wayfair, use tax, the no-sales-tax states and Connecticut's watch rate.",
+    published: "2026-12-10",
+    keyword: "sales tax on watches bought online",
+    body: `"Can I buy a Rolex online without paying sales tax?" is one of the most searched questions in the watch world. The honest answer is that the tax usually does not disappear; it only changes who reports it. This guide explains how it works in every state. It is general information, not tax advice. Your state's department of revenue publishes the current rules and rates.
+
+## Sales tax versus use tax
+- **Sales tax** is collected by the seller at checkout.
+- **Use tax** is the same tax, owed by you, when you buy something taxable for use in your state and the seller did not collect your state's sales tax.
+
+Since the Supreme Court's 2018 *South Dakota v. Wayfair* decision, states can require online sellers to collect sales tax once their sales into that state pass a threshold (the "economic nexus" rule). Thresholds and rates differ by state and change from time to time, so whether a particular seller collects your state's tax depends on that seller.
+
+If a seller does not collect it, most states still expect you to report use tax, usually on your state income tax return or a separate use-tax form. That is why "no sales tax" offers are often less of a saving than they look.
+
+## States with no statewide sales tax
+Five states have no statewide sales tax:
+- **Alaska**: no state tax, but many cities and boroughs charge local sales tax, and some apply it to remote sellers.
+- **Delaware**: no sales tax.
+- **Montana**: no general sales tax, although a few resort areas charge local taxes on certain sales.
+- **New Hampshire**: no general sales tax.
+- **Oregon**: no sales tax.
+
+If you live in one of these states, buying a watch for delivery to your home address generally does not create a state sales or use tax bill. Buying in one of these states and then taking the watch home to a state that does have sales tax usually does: use tax follows the place where you use the watch, not where you bought it.
+
+## Connecticut has a special rate on watches
+Connecticut's general rate is 6.35%, but the state applies a higher 7.75% rate to a watch with a sales price over $1,000 (jewelry has a separate higher-rate threshold). Collectors in Hartford, Stamford, New Haven and Greenwich should budget for the higher rate.
+
+## The other states
+Every other state, plus Washington D.C. and Puerto Rico, taxes the sale of a watch. Combined state and local rates vary widely, and in many states the local part depends on your exact delivery address. The safest way to check your rate is your state revenue department's lookup tool for the delivery address.
+
+Some patterns worth knowing:
+- **High-population states with local add-ons**, such as California, Texas, New York, Illinois, Washington and Louisiana, can have a combined rate well above the state rate in some cities.
+- **Florida, Georgia, North Carolina, Ohio, Pennsylvania, Michigan, Virginia, New Jersey and Massachusetts** tax watches like other tangible goods; check whether your county adds a local rate.
+- **Hawaii and New Mexico** use a gross receipts tax rather than a classic sales tax, but the result for a buyer is similar.
+
+## Wholesale buyers
+Dealers buying for resale do not normally pay sales tax on stock, provided they give the seller a valid resale certificate for their state. Our [wholesale](/wholesale) form asks for your resale certificate number for this reason.
+
+## Practical tips
+- Keep the invoice and your payment record (wire confirmation or crypto transaction hash). Your accountant will need both if you report use tax.
+- Insurance and appraisals use the price you paid, so a clear invoice helps there too.
+- Paying by crypto does not change sales or use tax, and spending crypto can be a taxable event in its own right; see [buying a luxury watch with crypto](/guides/buying-a-luxury-watch-with-crypto).
+
+## Ready to look?
+Browse [pre-owned watches](/pre-owned) or [new watches](/new). Every watch ships free, insured and signed for to all 50 states, D.C. and Puerto Rico; see [shipping](/shipping).`,
+  },
+  {
+    slug: "where-to-buy-a-pre-owned-rolex-online-safely",
+    title: "Where to Buy a Pre-Owned Rolex Online Safely: 10 Checks",
+    description: "How to choose a seller when buying a used Rolex online in the US or Canada: the 10 checks that separate a safe dealer from a risky one, before you pay.",
+    published: "2026-12-10",
+    keyword: "buy used rolex online",
+    body: `Buying a pre-owned Rolex online is now normal. Most of the risk is not in the watch itself but in the seller. These ten checks apply to any dealer, marketplace or private seller, including us.
+
+## 1. The seller states the exact reference and year
+A serious listing names the reference (for example 126610LN, not just "Submariner"), the year on the papers or the approximate production year, and the condition. Vague listings make it impossible to compare like with like.
+
+## 2. Real photos of the actual watch
+Stock images or the same photo used across several listings are a warning sign. Ask for a live video of the exact watch with a note showing today's date. A genuine seller can do this in minutes.
+
+## 3. The watch has been opened by a watchmaker
+The only conclusive authentication is a look at the movement. Ask whether the caseback was opened, who did it, and whether the watch was timed and pressure-tested. Our process is on [how we authenticate](/authenticity), and our [checklist for telling if a Rolex is real](/guides/how-to-tell-if-a-rolex-is-real) explains what is checked.
+
+## 4. A written authenticity guarantee
+"Guaranteed authentic" on a web page means little unless it says what happens if the watch turns out not to be. Look for a full refund in writing.
+
+## 5. A clear return window
+Find out how many days you have, whether you can try the watch on, and who pays for return shipping and insurance. Ours is on the [returns page](/returns).
+
+## 6. A warranty of its own
+Rolex's own warranty runs from the original sale date, so many pre-owned watches are out of it. A dealer warranty covers the mechanical side after you buy. Ask how long it runs and who does the work.
+
+## 7. Box and papers described honestly
+"Full set", "papers only" and "watch only" are all fine if they are stated clearly. Papers must match the serial on the watch. Read [box and papers explained](/guides/box-and-papers-explained).
+
+## 8. Payment that leaves a record
+Bank wires and crypto cannot be reversed, so the seller's identity and process matter. Payment details should come only by email with your order number, never by text or social media, and should never change mid-order. See [how to pay](/how-to-pay).
+
+## 9. Insured, signed-for delivery
+The watch should be insured for its full value until you sign for it. Ask for the carrier and service before paying. We ship by FedEx Priority Overnight with adult signature; details on [shipping & insurance](/shipping).
+
+## 10. Clear answers to plain questions
+Ask about service history, polishing, replaced parts and bracelet stretch. A seller who answers precisely, in writing, is usually one you can trust.
+
+## Marketplaces, auctions or dealers?
+- **Large marketplaces** offer choice, but you deal with many different sellers; the checks above apply to each one.
+- **Auctions** suit rare and vintage pieces, but buyer's premiums, limited inspection and no returns are common.
+- **Specialist dealers** usually offer the strongest after-sale protection: returns, warranty and an authenticity guarantee from one business.
+
+## If you buy from Canada
+Canadian buyers should also plan for duty and GST/HST. See [watch import duty and sales tax by province](/guides/canada-watch-import-duty-and-sales-tax-by-province).
+
+## Start browsing
+See our [pre-owned Rolex watches](/brands/rolex) and the full [pre-owned collection](/pre-owned). Every piece is opened, timed and pressure-tested, and you can ask for a live video of any watch before paying.`,
+  },
+  {
+    slug: "is-a-pre-owned-rolex-worth-it",
+    title: "Is a Pre-Owned Rolex Worth It? Pre-Owned vs New Explained",
+    description: "The real trade-offs between a new and a pre-owned Rolex: availability, warranty, condition, papers and resale, so you can decide which suits you.",
+    published: "2026-12-10",
+    keyword: "is a pre-owned rolex worth it",
+    body: `For many buyers in the US and Canada the choice is not "Rolex or not" but "new or pre-owned". Both can be the right answer. Here are the trade-offs, without the sales talk.
+
+## Availability: the biggest difference
+The most wanted steel models, such as the Submariner, GMT-Master II and Daytona, are allocated by authorized dealers and are often not available to walk-in buyers. A pre-owned watch can be bought today, in the exact reference, dial and year you want. For discontinued references, such as the Submariner 16610 or 116610LN, pre-owned is the only way. Read more in [getting a Rolex without the waitlist](/guides/rolex-waitlist-how-to-get-a-rolex-without-waiting).
+
+## Warranty
+A new Rolex from an authorized dealer carries the manufacturer's international warranty from the date of sale. A pre-owned watch may still be inside that period if it is recent and comes with its warranty card. Older watches rely on the seller's warranty. Ours is a 12-month Aurelium mechanical warranty on every pre-owned watch; see [returns & warranty](/returns).
+
+## Condition
+"Pre-owned" covers everything from unworn with stickers to decades of daily wear. What matters is that condition is stated precisely and that the watch has been checked by a watchmaker: timing, water resistance, and whether the case has been polished. Our listings state a condition grade and what was checked; see [how we authenticate](/authenticity).
+
+## Box and papers
+A new watch comes with everything. A pre-owned watch may be a full set, papers only or watch only. A full set helps resale; a watch-only piece can be the better buy if you plan to wear it. More in [box and papers explained](/guides/box-and-papers-explained).
+
+## Authenticity risk
+Buying new from an authorized dealer removes authenticity risk. Pre-owned carries risk that a good seller removes for you, by opening the watch and guaranteeing the result in writing. Learn [how to tell if a Rolex is real](/guides/how-to-tell-if-a-rolex-is-real).
+
+## Value over time
+Every watch loses some value once it is worn, but a pre-owned watch has already taken that first step. A well-kept pre-owned Rolex in original condition, with matching papers, tends to hold its value better than most luxury goods. Nobody can promise future prices, so buy a watch you will enjoy wearing.
+
+## Who should buy new
+- You want the full manufacturer warranty from day one and the purchase experience of a boutique.
+- The model you want is easy to get at retail.
+
+## Who should buy pre-owned
+- You want a specific steel sports model now, without waiting.
+- You like a discontinued reference or an older dial or bezel.
+- You prefer to wear a watch rather than keep it in the safe.
+
+## How to buy pre-owned safely
+Use our [10 checks for buying a pre-owned Rolex online](/guides/where-to-buy-a-pre-owned-rolex-online-safely), and browse our [pre-owned collection](/pre-owned) or [new watches](/new).`,
+  },
+  {
+    slug: "rolex-waitlist-how-to-get-a-rolex-without-waiting",
+    title: "Rolex Waitlist: How to Get a Rolex Without Waiting",
+    description: "Why popular Rolex models are hard to buy at retail in the US and Canada, how authorized-dealer allocation works, and the alternatives to waiting.",
+    published: "2026-12-10",
+    keyword: "rolex waitlist",
+    body: `Walk into a Rolex authorized dealer in New York, Los Angeles, Toronto or Vancouver and ask for a steel Daytona or a GMT-Master II, and you will rarely leave with one. This guide explains why, and what your options are.
+
+## Is there really a Rolex waitlist?
+Officially, Rolex does not run a public waiting list. Each authorized dealer receives an allocation of watches and decides who is offered them. Many dealers keep an "interest list" for the most wanted references, and they tend to favor clients with a purchase history. That is why waits for some models are long and hard to predict, and why two dealers in the same city can give very different answers.
+
+## Which models are hardest to get
+Demand changes, but the models most often in short supply at retail are the steel sports references: the Cosmograph Daytona, GMT-Master II, Submariner and Explorer II, and some Datejust and Oyster Perpetual dial colors. Precious-metal models and less fashionable dials are usually easier.
+
+## Ways to improve your chances at a dealer
+- Ask for more than one reference, and be open on dial color.
+- Build a relationship with one dealer rather than visiting many.
+- Be patient and be clear about which watch you want and why.
+
+None of this guarantees an offer, and buying unwanted pieces to climb a list is rarely a good use of money.
+
+## The alternative: pre-owned and unworn
+The pre-owned market lets you buy the exact reference today. Recent watches are often sold "unworn" or lightly worn, sometimes still within the manufacturer's warranty period with the warranty card. The trade-off is that pre-owned prices are set by the market rather than by the retail price list, and you have to choose the seller with care.
+
+Rolex also runs its own Certified Pre-Owned program through some authorized dealers, which is one more route to consider.
+
+## How to buy without the wait, safely
+1. Decide on the reference, not just the model name. Our [Submariner buying guide](/guides/rolex-submariner-buying-guide) shows how much the generations differ.
+2. Choose a seller who opens and authenticates the watch and guarantees it in writing. Use our [10 checks before buying a pre-owned Rolex online](/guides/where-to-buy-a-pre-owned-rolex-online-safely).
+3. Check box and papers against the serial; see [box and papers explained](/guides/box-and-papers-explained).
+4. Pay with a method that leaves a clear record, and take delivery insured and signed for.
+
+## Delivered anywhere in the US and Canada
+We do not have a showroom you need to visit; every watch is sold online and delivered by insured overnight courier to all 50 states and every Canadian province. Browse our [Rolex collection](/brands/rolex), including the [GMT-Master II 126710BLRO](/watch/rolex-gmt-master-ii-126710blro-2021) and the [Cosmograph Daytona 126500LN](/watch/rolex-cosmograph-daytona-126500ln-white-2024), or [contact us](/contact) with the reference you want.`,
+  },
+  {
+    slug: "how-to-buy-luxury-watches-wholesale",
+    title: "How to Buy Luxury Watches Wholesale: A Guide for Dealers",
+    description: "How jewelers, pawn shops and online resellers in the US and Canada source pre-owned and new luxury watches wholesale: suppliers, checks, payment and paperwork.",
+    published: "2026-12-10",
+    keyword: "wholesale luxury watches",
+    body: `Sourcing is the hardest part of running a watch business. Retail buyers bring you a watch now and then; a wholesale supplier lets you stock the references your customers ask for. This guide is for jewelers, pawn and pre-owned stores and online resellers in the US and Canada.
+
+## Where dealers source watches
+- **Trade-ins and walk-in buys** from the public: good margins, unpredictable supply.
+- **Dealer-to-dealer networks** and trade groups: fast, but trust is built over time.
+- **Trade shows**: lots of stock in one place, a few times a year.
+- **Wholesale suppliers**: regular lists of authenticated stock, sold by the piece or by the lot.
+
+Most established dealers use a mix. A wholesale supplier fills the gaps when you need specific references.
+
+## What to check in a wholesale supplier
+1. **Authentication on every piece.** Ask whether each watch is opened, the movement checked, and the watch timed and pressure-tested. Your customers will hold you, not your supplier, responsible.
+2. **Exact references and condition.** A stock list should give reference, year, condition and what is included (box, papers, or watch only).
+3. **Written terms on authenticity.** Find out what happens if a piece is later shown not to be genuine.
+4. **Clear invoicing.** You need a proper trade invoice for your books and for any resale-certificate exemption.
+5. **Insured shipping.** Each watch, or the lot, should be insured until signed for.
+
+## Paperwork: resale certificates and business numbers
+In the US, buying stock for resale is usually exempt from sales tax when you give the seller a valid resale certificate for your state. In Canada, include your business number; GST/HST and duty on imports follow the normal rules, which we cover in [watch import duty and sales tax by province](/guides/canada-watch-import-duty-and-sales-tax-by-province).
+
+## Payment
+Wholesale orders are normally paid by bank wire. Stablecoins (USDT, USDC) are increasingly common for cross-border trade because they settle quickly. Either way, confirm payment details through a channel you trust and never act on changed bank details sent by text or chat.
+
+## Choosing the right stock
+- **Steel Rolex sports models** turn over quickly but tie up the most capital per piece.
+- **Omega, Tudor and Cartier** offer recognizable names at lower entry points and broad appeal.
+- **Full sets** resell faster; watch-only pieces can suit price-conscious buyers.
+- Watch your own sales data: what customers ask for is a better guide than trends online.
+
+## How our wholesale works
+We supply authenticated new and pre-owned watches to dealers in the US and Canada, from 5 pieces per order in any mix of brands and conditions. Tell us the references, condition, quantity and budget, and we send a current stock list with trade pricing. Invoices are in US dollars, paid by wire or stablecoin. [Request trade stock](/wholesale).`,
+  },
+  {
+    slug: "omega-speedmaster-moonwatch-buying-guide",
+    title: "Omega Speedmaster Moonwatch Buying Guide: Which to Choose",
+    description: "Compare the Omega Speedmaster Moonwatch Professional versions, hesalite vs sapphire, calibre 1861 vs 3861, and what to check before buying one new or pre-owned.",
+    published: "2026-12-10",
+    keyword: "omega speedmaster moonwatch buying guide",
+    body: `The Speedmaster Professional is the chronograph NASA qualified for spaceflight in 1965 and the watch worn on the Moon in 1969. It is also one of the most approachable icons in luxury watches. This guide helps you choose between the versions you will see in the US and Canada.
+
+## The current Moonwatch (2021 onward)
+In 2021 Omega updated the Moonwatch with the manual-winding **calibre 3861**, a Co-Axial Master Chronometer movement certified by METAS for accuracy and resistance to magnetism. The 42 mm case, black step dial, tachymeter bezel and hand-wound chronograph stay true to the original. Our [new Speedmaster Moonwatch Professional](/watch/omega-speedmaster-moonwatch-professional-new) is an example.
+
+### Hesalite or sapphire?
+The 3861 Moonwatch comes in two main steel versions:
+- **Hesalite crystal with a solid caseback**: the closest to the watch worn on the Moon. Hesalite is acrylic; it can scratch, but light scratches polish out, and it does not shatter.
+- **Sapphire crystal front and back**: scratch-resistant and with a display caseback that shows the movement.
+Neither is better; it comes down to whether you want history or the view of the calibre.
+
+## Earlier Moonwatches you will see pre-owned
+- **Calibre 1861 (about 1997–2021)**: manual winding, the Moonwatch of a generation. Often a good value pre-owned, with simpler servicing.
+- **Calibre 1863**: the same base with a sapphire caseback and some decoration, on sapphire-crystal versions.
+- **Calibre 861 (1968–1990s)**: the movement of the classic vintage era. Condition and originality matter most here.
+
+## What to check on a pre-owned Speedmaster
+1. **Reference and movement agree.** The caseback and the movement should match the generation.
+2. **Chronograph function.** Start, stop and reset several times. The hands should start cleanly, stop instantly and return to zero exactly.
+3. **Winding.** Manual-wind watches should wind smoothly with no grinding, and run their full power reserve.
+4. **Crystal.** Hesalite scratches are easy to polish; sapphire cracks are not repairable.
+5. **Bezel insert.** Look for knocks on the aluminium insert and check it is the right style for the reference.
+6. **Bracelet stretch and end links.** Older bracelets can be loose; make sure the end links fit the case.
+7. **Service history.** Ask when it was last serviced. Every watch we sell is opened, timed and pressure-tested by a watchmaker; see [how we authenticate](/authenticity).
+
+## New or pre-owned?
+A new Moonwatch carries Omega's manufacturer warranty and the 3861 movement. A pre-owned 1861 gives you the classic hand-wound Speedmaster at a lower entry point. Read the wider trade-offs in [pre-owned vs new](/guides/is-a-pre-owned-rolex-worth-it); the same logic applies to Omega.
+
+## Find your Speedmaster
+Browse our [Omega watches](/brands/omega), the [new collection](/new) and [pre-owned watches](/pre-owned). Free, insured overnight delivery to the US and Canada, and payment by crypto or bank wire; see [how to pay](/how-to-pay).`,
+  },
 ];
 export const GUIDE_BY_SLUG = new Map(GUIDES.map((g) => [g.slug, g]));

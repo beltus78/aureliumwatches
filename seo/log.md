@@ -2,6 +2,12 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-10 — Competitor research + 7 new guides (US/Canada locations, competitor keywords)
+- Competitors checked: Bob's Watches, Luxury Bazaar, Crown & Caliber, SwissWatchExpo, Gray & Sons, The 1916 Company, Watchfinder.ca, Exquisite Timepieces, Jaztime. Bob's and Luxury Bazaar run city pages (e.g. /usa/houston, /rolex-dallas) with ~700–1,500 words of mostly swappable copy and no local showroom; few cover tax/duty properly.
+- Added guides: canada-watch-import-duty-and-sales-tax-by-province (all 13 provinces/territories, 2026 GST/HST/PST rates, 5% MFN duty on ch. 91 watches per CBSA T2026), sales-tax-on-watches-bought-online-by-state (Wayfair/use tax, 5 no-sales-tax states, CT 7.75% watch rate over $1,000 per CT DRS), where-to-buy-a-pre-owned-rolex-online-safely, is-a-pre-owned-rolex-worth-it, rolex-waitlist-how-to-get-a-rolex-without-waiting, how-to-buy-luxury-watches-wholesale, omega-speedmaster-moonwatch-buying-guide.
+- No prices, no invented stats/reviews, no local-presence claims. Sitemap now 52 URLs. Search Console data not available (Windsor free plan limit).
+- Held back: mass state/city pages (doorway/scaled content risk) pending Beltus's decision.
+
 ## 2026-12-09 — Product titles, H1s and image alt text (audit items 7 and 11, approved by Beltus)
 - /watch/<slug> titles now lead with condition + brand + model + reference + "for Sale", e.g. "Pre-Owned Rolex Submariner Date 126610LN (2023) for Sale" (productTitle in src/catalog.ts). Over 65 chars it drops "for Sale", then the year, then trailing model words; brand and reference always stay. All 16 titles 48–65 chars.
 - Product H1 is now brand + model + reference ("Rolex Submariner Date 126610LN"), was model only.
