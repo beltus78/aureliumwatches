@@ -2,6 +2,12 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-10 — Province and state guides (Beltus: provinces + top states, few cities)
+- 7 Canada guides: Ontario, Quebec, British Columbia, Alberta, Manitoba & Saskatchewan, Atlantic Canada, Territories. Each: 2026 rates, CBSA collection (CBSA memo D2-3-6: CBSA collects HST, QST, and BC/MB/SK PST at the border on the GST-paid value; release-province rule), worked example per CA$10,000 of customs value, delivery notes, FAQ + FAQPage schema. Atlantic and prairie provinces grouped to avoid near-duplicate pages.
+- 7 US guides: California, Texas, Florida (surtax only on first $5,000 of a single item, FAC 12A-15.004), New York (NYC 8.875%), New Jersey, Illinois, no-sales-tax states (DE, OR, MT, NH, AK). Rates from Tax Foundation 2026 midyear. FAQ + schema on each.
+- Province duty guide now links each province page and states which taxes CBSA collects; US sales tax guide links each state page.
+- No showroom/local-presence claims; delivery wording kept to "signed for at your address" (shipping policy). Sitemap 66 URLs; local crawl: all 200, one h1, JSON-LD parses, no broken internal links.
+
 ## 2026-12-10 — Competitor research + 7 new guides (US/Canada locations, competitor keywords)
 - Competitors checked: Bob's Watches, Luxury Bazaar, Crown & Caliber, SwissWatchExpo, Gray & Sons, The 1916 Company, Watchfinder.ca, Exquisite Timepieces, Jaztime. Bob's and Luxury Bazaar run city pages (e.g. /usa/houston, /rolex-dallas) with ~700–1,500 words of mostly swappable copy and no local showroom; few cover tax/duty properly.
 - Added guides: canada-watch-import-duty-and-sales-tax-by-province (all 13 provinces/territories, 2026 GST/HST/PST rates, 5% MFN duty on ch. 91 watches per CBSA T2026), sales-tax-on-watches-bought-online-by-state (Wayfair/use tax, 5 no-sales-tax states, CT 7.75% watch rate over $1,000 per CT DRS), where-to-buy-a-pre-owned-rolex-online-safely, is-a-pre-owned-rolex-worth-it, rolex-waitlist-how-to-get-a-rolex-without-waiting, how-to-buy-luxury-watches-wholesale, omega-speedmaster-moonwatch-buying-guide.

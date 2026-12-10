@@ -260,30 +260,30 @@ On top of any duty, sales tax is charged on imported goods. Which tax depends on
 - **GST-only** provinces and the territories charge the federal 5% GST.
 - **GST plus PST or QST** provinces charge the federal GST and a separate provincial tax.
 
-The carrier normally pays these at the border and collects them from you before or at delivery, together with its own brokerage fee. Ask the carrier for its fee schedule in advance so there are no surprises.
+The Canada Border Services Agency collects GST and HST at the border, and also collects the provincial tax for Quebec, British Columbia, Manitoba and Saskatchewan. The carrier normally pays these for you and collects them before or at delivery, together with its own brokerage fee. Ask the carrier for its fee schedule in advance so there are no surprises.
 
 ## Province by province (2026 rates)
 
 ### Ontario
-Ontario charges 13% HST on imported goods. Toronto, Ottawa, Mississauga, Hamilton and London buyers all pay the same provincial rate; there is no separate city sales tax in Canada.
+Ontario charges 13% HST on imported goods. Toronto, Ottawa, Mississauga, Hamilton and London buyers all pay the same provincial rate; there is no separate city sales tax in Canada. Read more in [buying a luxury watch in Ontario](/guides/buying-a-luxury-watch-in-ontario).
 
 ### Quebec
-Quebec charges 5% GST plus 9.975% QST. Buyers in Montreal, Quebec City, Laval and Gatineau receive the same treatment. The QST may be collected at import or may need to be self-assessed, depending on how the shipment is brokered.
+Quebec charges 5% GST plus 9.975% QST. CBSA collects the QST at the border for Quebec, so buyers in Montreal, Quebec City, Laval and Gatineau normally pay it with the GST. If a parcel is cleared in another province, the QST is self-assessed with Revenu Québec instead. Read more in [buying a luxury watch in Quebec](/guides/buying-a-luxury-watch-in-quebec).
 
 ### British Columbia
-British Columbia charges 5% GST plus 7% PST. Vancouver, Victoria, Surrey and Kelowna buyers should expect PST to be collected at import or to be payable to the province directly.
+British Columbia charges 5% GST plus 7% PST, and CBSA collects the PST at the border on courier imports for Vancouver, Victoria, Surrey and Kelowna buyers. Read more in [buying a luxury watch in British Columbia](/guides/buying-a-luxury-watch-in-british-columbia).
 
 ### Alberta
-Alberta has no provincial sales tax, so buyers in Calgary, Edmonton and Red Deer pay the 5% GST only, plus any duty that applies.
+Alberta has no provincial sales tax, so buyers in Calgary, Edmonton and Red Deer pay the 5% GST only, plus any duty that applies. Read more in [buying a luxury watch in Alberta](/guides/buying-a-luxury-watch-in-alberta).
 
 ### Manitoba
-Manitoba charges 5% GST plus 7% retail sales tax (RST). This applies in Winnipeg, Brandon and the rest of the province.
+Manitoba charges 5% GST plus 7% retail sales tax (RST), collected by CBSA at the border. This applies in Winnipeg, Brandon and the rest of the province. See [buying a luxury watch in Manitoba and Saskatchewan](/guides/buying-a-luxury-watch-in-manitoba-and-saskatchewan).
 
 ### Saskatchewan
-Saskatchewan charges 5% GST plus 6% PST, in Saskatoon, Regina and across the province.
+Saskatchewan charges 5% GST plus 6% PST, collected by CBSA at the border, in Saskatoon, Regina and across the province.
 
 ### Nova Scotia
-Nova Scotia charges 14% HST, following the rate cut in April 2025. Halifax buyers pay the same rate as the rest of the province.
+Nova Scotia charges 14% HST, following the rate cut in April 2025. Halifax buyers pay the same rate as the rest of the province. See [buying a luxury watch in Atlantic Canada](/guides/buying-a-luxury-watch-in-atlantic-canada).
 
 ### New Brunswick
 New Brunswick charges 15% HST, including in Moncton, Saint John and Fredericton.
@@ -295,7 +295,10 @@ Newfoundland and Labrador charges 15% HST, including in St. John's.
 Prince Edward Island charges 15% HST, including in Charlottetown.
 
 ### Yukon, Northwest Territories and Nunavut
-The three territories charge the 5% GST only. Delivery to Whitehorse, Yellowknife and Iqaluit takes longer than to southern cities, and some remote communities are not served by overnight services; we confirm the route before dispatch.
+The three territories charge the 5% GST only. Delivery to Whitehorse, Yellowknife and Iqaluit takes longer than to southern cities, and some remote communities are not served by overnight services; we confirm the route before dispatch. See [buying a luxury watch in the Canadian territories](/guides/buying-a-luxury-watch-in-the-canadian-territories).
+
+## Province guides
+[Ontario](/guides/buying-a-luxury-watch-in-ontario) · [Quebec](/guides/buying-a-luxury-watch-in-quebec) · [British Columbia](/guides/buying-a-luxury-watch-in-british-columbia) · [Alberta](/guides/buying-a-luxury-watch-in-alberta) · [Manitoba and Saskatchewan](/guides/buying-a-luxury-watch-in-manitoba-and-saskatchewan) · [Atlantic Canada](/guides/buying-a-luxury-watch-in-atlantic-canada) · [Yukon, NWT and Nunavut](/guides/buying-a-luxury-watch-in-the-canadian-territories)
 
 ## How to estimate the total
 1. Take the US-dollar price of the watch and convert it at your bank's rate. Our site shows an approximate Canadian-dollar figure, but the order is charged in US dollars.
@@ -350,6 +353,9 @@ Some patterns worth knowing:
 
 ## Wholesale buyers
 Dealers buying for resale do not normally pay sales tax on stock, provided they give the seller a valid resale certificate for their state. Our [wholesale](/wholesale) form asks for your resale certificate number for this reason.
+
+## State guides
+We have detailed pages for the largest watch markets: [California](/guides/buying-a-luxury-watch-in-california), [Texas](/guides/buying-a-luxury-watch-in-texas), [Florida](/guides/buying-a-luxury-watch-in-florida) (where the county surtax stops at the first $5,000 of a single item), [New York](/guides/buying-a-luxury-watch-in-new-york), [New Jersey](/guides/buying-a-luxury-watch-in-new-jersey), [Illinois](/guides/buying-a-luxury-watch-in-illinois) and the [no-sales-tax states](/guides/buying-a-watch-in-states-with-no-sales-tax).
 
 ## Practical tips
 - Keep the invoice and your payment record (wire confirmation or crypto transaction hash). Your accountant will need both if you report use tax.
@@ -555,6 +561,537 @@ A new Moonwatch carries Omega's manufacturer warranty and the 3861 movement. A p
 
 ## Find your Speedmaster
 Browse our [Omega watches](/brands/omega), the [new collection](/new) and [pre-owned watches](/pre-owned). Free, insured overnight delivery to the US and Canada, and payment by crypto or bank wire; see [how to pay](/how-to-pay).`,
+  },
+  {
+    slug: "buying-a-luxury-watch-in-ontario",
+    title: "Buying a Luxury Watch in Ontario: Toronto, Ottawa and Beyond",
+    description: "How Ontario buyers order a Rolex, Omega or Cartier from a US dealer: 13% HST and duty at the border, brokerage, insured delivery, payment and returns.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch ontario",
+    body: `Ontario is Canada's largest watch market. Collectors in Toronto, Ottawa, Mississauga, Hamilton, London and Kitchener-Waterloo have plenty of boutiques nearby, but the reference they want is often easier to find in the much larger US pre-owned market. This guide explains what happens when you order from a US dealer like us and have the watch delivered in Ontario. We sell online only; there is no Aurelium showroom in Ontario.
+
+## What you pay at the border
+Ontario is an HST province, so the tax side is simple: one 13% Harmonized Sales Tax, collected by the Canada Border Services Agency (CBSA) when the parcel is cleared.
+- **Duty:** the 2026 Canadian tariff lists 5% on wrist watches under the Most-Favoured-Nation rate. Because Swiss-made watches do not originate in the US, shipping from the US does not make them duty-free under CUSMA.
+- **HST:** 13% on the value of the watch plus the duty.
+- **Brokerage:** the courier's own fee for clearing the parcel, set by the courier.
+
+### A worked example
+For every CA$10,000 of customs value: duty at 5% adds CA$500, and HST at 13% on CA$10,500 adds CA$1,365, so roughly CA$1,865 before the courier's brokerage fee. CBSA converts the US-dollar invoice at its own exchange rate, so treat this as an estimate.
+
+## Delivery in Ontario
+We ship by FedEx Priority Overnight, fully insured, with adult signature required. Cross-border parcels must clear customs before final delivery, so allow extra time compared with a US order. Every parcel carries a commercial invoice with the true value and country of manufacture; we never under-declare.
+
+## Paying from Ontario
+You can pay by crypto (BTC, ETH, USDT or USDC) or by international bank wire in US dollars. Prices on our site show an approximate Canadian-dollar figure, but orders are charged in US dollars, so your bank or exchange sets the final conversion. See [how to pay](/how-to-pay).
+
+## Before you order
+- Decide on the reference, not just the model. Our [Submariner buying guide](/guides/rolex-submariner-buying-guide) and [Speedmaster Moonwatch guide](/guides/omega-speedmaster-moonwatch-buying-guide) show why.
+- Ask for a live video of the exact watch.
+- Check what comes with it; see [box and papers explained](/guides/box-and-papers-explained).
+
+## Returns from Ontario
+Our [return window](/returns) applies to Ontario orders. The watch goes back insured with a customs declaration marking it as returned goods. Keep your import paperwork: you can ask CBSA about recovering duty and HST on goods you send back.
+
+## Ontario dealers and jewelers
+Ontario jewelers and pre-owned stores can buy from us at trade prices, from 5 pieces per order, with their business number on the trade invoice. See [wholesale](/wholesale).
+
+For all provinces, see [watch import duty and sales tax by province](/guides/canada-watch-import-duty-and-sales-tax-by-province) and [shipping to Canada](/canada).`,
+    faq: [
+      ["How much tax do I pay on a watch shipped to Ontario?", "13% HST on the value of the watch plus duty, collected at the border. Duty on Swiss-made wrist watches is listed at 5% in the 2026 tariff."],
+      ["Is there an Aurelium store in Toronto?", "No. We sell online only and deliver to Toronto and the rest of Ontario by insured overnight courier with adult signature."],
+      ["Can I pay in Canadian dollars?", "Orders are charged in US dollars. You can pay by crypto or international bank wire; your bank or exchange handles the conversion."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-quebec",
+    title: "Buying a Luxury Watch in Quebec: GST, QST and Delivery",
+    description: "What Quebec buyers pay when a luxury watch ships from the US: duty, 5% GST and 9.975% QST collected by CBSA, the release-province rule, payment and returns.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch quebec",
+    body: `Montreal has one of the oldest watch-collecting communities in Canada, and buyers in Quebec City, Laval, Gatineau and Sherbrooke increasingly look to the US pre-owned market for specific references. Quebec's tax rules have one twist that other provinces do not, so it is worth reading before you order. We sell online only and have no showroom in Quebec.
+
+## Two taxes, one collector
+Quebec charges the federal **5% GST** and its own **9.975% Quebec Sales Tax (QST)**. The Canada Border Services Agency collects both at the border on courier imports under its agreement with Quebec.
+
+The QST is calculated on the GST-paid value, so it is slightly higher than 9.975% of the watch price alone.
+
+### The release-province rule
+Provincial tax at the border follows the province where the parcel is **released by customs**, not its final address. If a parcel bound for Quebec is cleared in Ontario, CBSA charges Ontario's treatment at the border, and the Quebec portion is then self-assessed with Revenu Québec. In practice most courier parcels are taxed correctly, but if your customs invoice shows a different province's tax, keep it and check with Revenu Québec.
+
+## Duty
+The 2026 Canadian tariff lists a 5% Most-Favoured-Nation duty on wrist watches. A Swiss-made watch does not become CUSMA-originating because it ships from the US, so plan for duty.
+
+## A worked example
+For every CA$10,000 of customs value: 5% duty adds CA$500; GST at 5% on CA$10,500 adds CA$525; QST at 9.975% on the GST-paid value of CA$11,025 adds about CA$1,100. That is roughly CA$2,125 before the courier's brokerage fee. CBSA's exchange rate sets the final figures.
+
+## Language
+Our website, invoices and emails are in English. If you would like anything explained before you order, [contact us](/contact).
+
+## Delivery, payment and returns
+- **Delivery:** FedEx Priority Overnight, fully insured, adult signature required. Customs clearance adds time compared with a US delivery. See [shipping to Canada](/canada).
+- **Payment:** crypto (BTC, ETH, USDT, USDC) or international bank wire in US dollars. See [how to pay](/how-to-pay) and [buying a luxury watch with crypto](/guides/buying-a-luxury-watch-with-crypto).
+- **Returns:** our [return window](/returns) applies. Returns travel insured with a customs declaration as returned goods.
+
+## For Quebec dealers
+Quebec jewelers and resellers can request trade stock from 5 pieces per order; include your business number. See [wholesale](/wholesale).
+
+Compare all provinces in [watch import duty and sales tax by province](/guides/canada-watch-import-duty-and-sales-tax-by-province).`,
+    faq: [
+      ["Do I pay QST on a watch ordered from the US?", "Yes. CBSA collects the 9.975% QST at the border along with the 5% GST, calculated on the GST-paid value."],
+      ["What if my parcel was taxed as Ontario instead of Quebec?", "Border tax follows the province where customs released the parcel. If it was released elsewhere, the Quebec portion is self-assessed with Revenu Québec."],
+      ["Is your website available in French?", "Not at the moment. The site, invoices and emails are in English, and we are happy to answer questions by email before you order."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-british-columbia",
+    title: "Buying a Luxury Watch in British Columbia: GST, PST, Delivery",
+    description: "How a luxury watch ordered from the US reaches Vancouver, Victoria or Kelowna: 5% duty, 5% GST and 7% BC PST collected at the border, payment and returns.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch british columbia",
+    body: `British Columbia buyers sit right next to the US West Coast, and many collectors in Vancouver, Victoria, Surrey, Burnaby and Kelowna already shop south of the border. When a watch is shipped to you rather than carried back from a trip, here is how the border works. We sell online only; there is no Aurelium store in BC.
+
+## GST plus BC PST
+British Columbia is not an HST province. Imports are charged:
+- **5% GST**, collected by the Canada Border Services Agency (CBSA).
+- **7% BC PST**, also collected by CBSA at the border under its agreement with the province, calculated on the GST-paid value.
+
+## Duty
+The 2026 Canadian tariff lists a 5% Most-Favoured-Nation duty on wrist watches. Swiss-made watches shipped from the US do not qualify as CUSMA-originating goods, so plan for duty.
+
+## A worked example
+For every CA$10,000 of customs value: duty adds CA$500; GST at 5% on CA$10,500 adds CA$525; PST at 7% on CA$11,025 adds about CA$772. That is roughly CA$1,797 before the courier's brokerage fee. CBSA converts the US-dollar invoice at its own rate, so treat this as an estimate.
+
+## Bringing a watch back yourself versus shipping
+If you buy a watch in person in the US and bring it home, you must declare it when you re-enter Canada; personal exemptions are limited and depend on how long you were away. Shipping removes the trip, carries full insurance in transit and creates a clear customs record. Whichever way you choose, declaring the full value protects your insurance and your records.
+
+## Delivery, payment and returns
+- **Delivery:** FedEx Priority Overnight, fully insured until signed for, adult signature required. Customs clearance adds time. See [shipping to Canada](/canada).
+- **Payment:** BTC, ETH, USDT, USDC or international bank wire in US dollars. See [how to pay](/how-to-pay).
+- **Returns:** our [return window](/returns) applies; returns travel insured with a returned-goods declaration.
+
+## Popular with BC buyers
+Dive and travel watches suit the coast: the [Submariner](/guides/rolex-submariner-buying-guide), the [GMT-Master II 126710BLRO](/watch/rolex-gmt-master-ii-126710blro-2021) and the [Omega Seamaster Diver 300M](/watch/omega-seamaster-diver-300m-blue-new). Browse [pre-owned](/pre-owned) and [new](/new) watches.
+
+## BC dealers
+Jewelers and resellers in BC can request trade stock from 5 pieces per order. See [wholesale](/wholesale). All provinces are compared in [watch import duty and sales tax by province](/guides/canada-watch-import-duty-and-sales-tax-by-province).`,
+    faq: [
+      ["Do I pay BC PST on a watch shipped from the US?", "Yes. CBSA collects 7% BC PST at the border along with 5% GST, calculated on the GST-paid value."],
+      ["Is it cheaper to drive to the US and bring a watch back?", "Not necessarily. You must declare it at the border, duty and tax still apply above your personal exemption, and you carry the risk in transit. Shipping is insured and documented."],
+      ["Do you have a showroom in Vancouver?", "No. We sell online and deliver across British Columbia by insured overnight courier with adult signature."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-alberta",
+    title: "Buying a Luxury Watch in Alberta: GST Only, Calgary to Edmonton",
+    description: "Alberta has no provincial sales tax, so a watch shipped from the US is charged duty and 5% GST only. How it works for Calgary and Edmonton buyers.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch alberta",
+    body: `Alberta is the lowest-tax province in Canada for an imported luxury watch. With no provincial sales tax, collectors in Calgary, Edmonton, Red Deer and Lethbridge pay only the federal GST and any duty. That makes ordering from the larger US pre-owned market especially attractive. We sell online only and have no Alberta showroom.
+
+## What you pay at the border
+- **Duty:** the 2026 Canadian tariff lists 5% on wrist watches under the Most-Favoured-Nation rate. Swiss-made watches shipped from the US are not CUSMA-originating, so duty normally applies.
+- **5% GST** on the value plus duty, collected by the Canada Border Services Agency.
+- **No provincial sales tax.**
+- **Brokerage:** the courier's fee for clearing the parcel.
+
+### A worked example
+For every CA$10,000 of customs value: duty adds CA$500, and GST at 5% on CA$10,500 adds CA$525, about CA$1,025 in total before brokerage. Compare that with roughly CA$1,865 in Ontario or more in the 15% HST provinces. CBSA's exchange rate sets the final figure.
+
+## Albertans moving or travelling
+If you live in Alberta, the watch should be delivered to your Alberta address. Tax at the border follows the province where customs releases the parcel; in the unusual case that a parcel is released in another province, check your customs invoice for the correct tax.
+
+## Delivery
+FedEx Priority Overnight, fully insured until you sign. Customs clearance adds time, and some rural Alberta addresses are served on a longer route; we confirm the service before dispatch. See [shipping to Canada](/canada).
+
+## Paying from Alberta
+Crypto (BTC, ETH, USDT, USDC) or international bank wire in US dollars. Orders are charged in US dollars; the Canadian-dollar figures on our site are approximate. See [how to pay](/how-to-pay).
+
+## Choosing your watch
+Read [is a pre-owned Rolex worth it](/guides/is-a-pre-owned-rolex-worth-it) and [where to buy a pre-owned Rolex online safely](/guides/where-to-buy-a-pre-owned-rolex-online-safely), then browse [pre-owned](/pre-owned) and [new](/new) watches. Every pre-owned watch is opened, timed and pressure-tested by a watchmaker; see [how we authenticate](/authenticity).
+
+## Returns
+Our [return window](/returns) applies to Alberta orders, and returns travel insured with a returned-goods declaration.
+
+## Alberta dealers
+Jewelers and pre-owned stores can request trade stock from 5 pieces per order. See [wholesale](/wholesale). Compare all provinces in [watch import duty and sales tax by province](/guides/canada-watch-import-duty-and-sales-tax-by-province).`,
+    faq: [
+      ["Do I pay PST on a watch shipped to Alberta?", "No. Alberta has no provincial sales tax. You pay duty, if it applies, and 5% GST."],
+      ["Is duty charged on a Rolex shipped from the US to Alberta?", "Usually yes. The 2026 tariff lists 5% on wrist watches, and a Swiss-made watch does not become duty-free under CUSMA because it ships from the US."],
+      ["How long does delivery to Calgary or Edmonton take?", "The watch travels by FedEx Priority Overnight, but customs clearance adds time compared with a US delivery. We send tracking as soon as it ships."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-manitoba-and-saskatchewan",
+    title: "Buying a Luxury Watch in Manitoba and Saskatchewan",
+    description: "Duty, 5% GST, Manitoba's 7% RST and Saskatchewan's 6% PST on a watch shipped from the US to Winnipeg, Regina or Saskatoon, plus delivery and payment.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch winnipeg",
+    body: `Collectors in Winnipeg, Brandon, Regina and Saskatoon have fewer local boutiques than buyers in Toronto or Vancouver, so ordering from the US is often the practical way to find a specific reference. Both prairie provinces charge a provincial sales tax on imports, collected at the border. We sell online only and have no showroom in either province.
+
+## Manitoba
+- **5% GST** and **7% retail sales tax (RST)**, both collected by the Canada Border Services Agency (CBSA) at the border.
+- The RST is calculated on the GST-paid value.
+- Example for every CA$10,000 of customs value: duty CA$500, GST CA$525, RST about CA$772; roughly CA$1,797 before brokerage.
+
+## Saskatchewan
+- **5% GST** and **6% PST**, both collected by CBSA at the border.
+- The PST is calculated on the GST-paid value.
+- Example for every CA$10,000 of customs value: duty CA$500, GST CA$525, PST about CA$662; roughly CA$1,687 before brokerage.
+
+These examples use the 5% Most-Favoured-Nation duty listed for wrist watches in the 2026 Canadian tariff. A Swiss-made watch shipped from the US does not qualify as CUSMA-originating, so duty normally applies. CBSA's exchange rate sets the final figures.
+
+## Winter delivery
+Prairie winters do not harm a well-packed watch, but they can slow couriers. Every parcel is insured until you sign for it at your address, so make sure an adult can be there on the delivery day. Customs clearance also adds time compared with a US delivery. See [shipping to Canada](/canada).
+
+## Paying
+Pay with BTC, ETH, USDT, USDC or international bank wire in US dollars. Prices on our site show an approximate Canadian-dollar figure; the order is charged in US dollars. See [how to pay](/how-to-pay).
+
+## Buying with confidence from a distance
+When there is no store to visit, the checks matter more: ask for a live video of the exact watch, confirm box and papers against the serial, and buy only with a written authenticity guarantee. Our [10 checks for buying a pre-owned Rolex online](/guides/where-to-buy-a-pre-owned-rolex-online-safely) apply to any brand.
+
+## Returns
+Our [return window](/returns) applies; returns travel insured with a returned-goods declaration.
+
+## Prairie dealers
+Jewelers and resellers in Manitoba and Saskatchewan can request trade stock from 5 pieces per order. See [wholesale](/wholesale). Compare all provinces in [watch import duty and sales tax by province](/guides/canada-watch-import-duty-and-sales-tax-by-province).`,
+    faq: [
+      ["What tax do I pay on a watch shipped to Manitoba?", "5% GST and 7% RST, both collected by CBSA at the border, plus duty if it applies."],
+      ["What tax do I pay on a watch shipped to Saskatchewan?", "5% GST and 6% PST, both collected by CBSA at the border, plus duty if it applies."],
+      ["Will winter weather delay my delivery?", "It can add time, as can customs clearance. The watch stays fully insured until an adult signs for it at your address, and you get tracking as soon as it ships."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-atlantic-canada",
+    title: "Buying a Luxury Watch in Atlantic Canada: HST and Delivery",
+    description: "Buying a luxury watch from the US in Nova Scotia (14% HST), New Brunswick, Newfoundland and Labrador or PEI (15% HST): duty, delivery times and payment.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch halifax",
+    body: `Atlantic Canada has a loyal watch-collecting community but few specialist dealers, so buyers in Halifax, Moncton, Saint John, Fredericton, St. John's and Charlottetown often order from further afield. All four Atlantic provinces use the Harmonized Sales Tax, which keeps the border simple. We sell online only and have no store in the region.
+
+## HST rates in 2026
+- **Nova Scotia: 14% HST** (reduced from 15% in April 2025).
+- **New Brunswick: 15% HST.**
+- **Newfoundland and Labrador: 15% HST.**
+- **Prince Edward Island: 15% HST.**
+The HST is collected by the Canada Border Services Agency (CBSA) at the border, on the value of the watch plus duty.
+
+## Duty
+The 2026 Canadian tariff lists a 5% Most-Favoured-Nation duty on wrist watches. A Swiss-made watch shipped from the US is not CUSMA-originating, so plan for duty.
+
+## Worked examples
+For every CA$10,000 of customs value, duty adds CA$500. Then:
+- **Nova Scotia:** 14% HST on CA$10,500 adds CA$1,470, about CA$1,970 in total.
+- **New Brunswick, Newfoundland and Labrador, PEI:** 15% HST on CA$10,500 adds CA$1,575, about CA$2,075 in total.
+The courier's brokerage fee is added on top. CBSA's exchange rate sets the final figures.
+
+## Delivery to the Atlantic provinces
+We ship by FedEx Priority Overnight, insured until you sign. Customs clearance adds time, and Newfoundland and Labrador and some rural or island addresses can take longer than mainland cities. We confirm the service for your address before dispatch. See [shipping to Canada](/canada).
+
+## Paying
+Crypto (BTC, ETH, USDT, USDC) or international bank wire in US dollars. See [how to pay](/how-to-pay).
+
+## Coastal favourites
+Dive watches are a natural fit on the Atlantic coast. Compare Submariner generations in our [Submariner buying guide](/guides/rolex-submariner-buying-guide), or look at the [Omega Seamaster Diver 300M](/watch/omega-seamaster-diver-300m-blue-new) and [Tudor Black Bay Fifty-Eight](/watch/tudor-black-bay-58-m79030n-new).
+
+## Returns
+Our [return window](/returns) applies; returns travel insured with a returned-goods declaration. Keep your import paperwork so you can ask CBSA about recovering duty and HST on returned goods.
+
+## Atlantic dealers
+Jewelers and resellers can request trade stock from 5 pieces per order. See [wholesale](/wholesale). Compare every province in [watch import duty and sales tax by province](/guides/canada-watch-import-duty-and-sales-tax-by-province).`,
+    faq: [
+      ["What is the HST on a watch shipped to Nova Scotia?", "14% HST since April 2025, collected at the border on the value plus duty."],
+      ["What is the HST in New Brunswick, Newfoundland and Labrador and PEI?", "15% HST, collected at the border on the value plus duty."],
+      ["Does delivery to Newfoundland take longer?", "It can. Customs clearance and the longer route to Newfoundland and Labrador add time; we confirm the service before dispatch."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-the-canadian-territories",
+    title: "Buying a Luxury Watch in Yukon, NWT or Nunavut",
+    description: "Ordering a luxury watch from the US to Whitehorse, Yellowknife or Iqaluit: duty and 5% GST only, how insured delivery works in the North, and payment.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch yukon",
+    body: `For collectors in Yukon, the Northwest Territories and Nunavut, buying a luxury watch almost always means ordering from outside the territory. The good news is that the tax side is simple. The part that needs planning is delivery. We sell online only; we have no presence in the North.
+
+## Tax and duty
+- **5% GST** only. The territories have no territorial sales tax.
+- **Duty:** the 2026 Canadian tariff lists 5% on wrist watches under the Most-Favoured-Nation rate. Swiss-made watches shipped from the US are not CUSMA-originating, so duty normally applies.
+- **Brokerage:** the courier's fee for clearing the parcel.
+
+For every CA$10,000 of customs value, duty adds CA$500 and GST adds CA$525, about CA$1,025 in total before brokerage, the same as Alberta.
+
+## Delivery in the North
+Overnight services reach Whitehorse and Yellowknife, but timing is longer than to southern cities, and many communities, especially in Nunavut, are served only by air cargo on a slower schedule. Before we ship:
+1. We check which courier service reaches your address and how long it takes.
+2. We confirm that the watch can be insured for its full value all the way to you and signed for by an adult.
+3. If your address cannot be reached with insured, signed-for delivery, we tell you before you pay.
+We do not ship to P.O. boxes or freight forwarders. See [shipping to Canada](/canada) and [shipping & insurance](/shipping).
+
+## Paying
+Crypto (BTC, ETH, USDT, USDC) or international bank wire in US dollars. Crypto is often the fastest option from remote locations because it does not depend on bank opening hours. See [how to pay](/how-to-pay) and [buying a luxury watch with crypto](/guides/buying-a-luxury-watch-with-crypto).
+
+## Watches that suit the North
+Cold, dark winters favour legible dials, strong lume and robust cases. Tool watches such as the [Tudor Black Bay Fifty-Eight](/watch/tudor-black-bay-58-m79030n-new), the [Submariner](/guides/rolex-submariner-buying-guide) and the [Speedmaster Moonwatch](/guides/omega-speedmaster-moonwatch-buying-guide) are popular choices. A mechanical watch kept on the wrist stays close to body temperature; one left in a cold vehicle may run a little differently until it warms up.
+
+## Returns
+Our [return window](/returns) applies. Because delivery from the North takes longer, contact us as soon as you decide to return a watch so the return can be booked in time.
+
+Compare every province and territory in [watch import duty and sales tax by province](/guides/canada-watch-import-duty-and-sales-tax-by-province).`,
+    faq: [
+      ["Is there sales tax in Yukon, NWT or Nunavut?", "Only the 5% federal GST. The territories have no territorial sales tax."],
+      ["Can you deliver to remote Nunavut communities?", "Often by air cargo on a slower schedule. We check before dispatch whether a fully insured, signed-for service reaches your address, and tell you if it does not."],
+      ["Do you ship to P.O. boxes in the North?", "No. Watches need an adult signature at a street address."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-california",
+    title: "Buying a Luxury Watch Online in California: Tax and Delivery",
+    description: "What California buyers should know when ordering a Rolex, Omega or Patek online: the 7.25% base rate, district taxes, use tax, insured delivery and payment.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch california",
+    body: `California is the biggest luxury watch market in the US, from Los Angeles and Beverly Hills to San Francisco, San Diego, Orange County and San Jose. Many collectors there buy online to get the exact reference, dial and year they want rather than waiting for a boutique allocation. This guide covers the California-specific points. We sell online only; we have no California showroom.
+
+## California sales and use tax
+- **State rate: 7.25%**, the highest base rate of any state.
+- **District taxes** are added on top in most cities and counties, so the combined rate depends on your delivery address. In 2026 the average combined rate is about 9%, and local add-ons can reach 5.25% in some areas (Tax Foundation, July 2026).
+- Tax is based on where the watch is delivered, not where the seller is.
+
+If an online seller does not collect California tax, the California Department of Tax and Fee Administration (CDTFA) expects you to pay **use tax** at the same rate, usually on your California income tax return. Our [sales tax by state guide](/guides/sales-tax-on-watches-bought-online-by-state) explains how use tax works. This is general information, not tax advice.
+
+## Checking your exact rate
+The CDTFA publishes a rate lookup by address. Use your delivery address, since neighboring cities can have different district taxes.
+
+## Delivery in California
+Every watch ships by FedEx Priority Overnight, insured for its full value until an adult signs for it at your address. Nothing on the outside of the box shows that it contains a watch. If you work long hours, have it delivered where an adult will be available to sign. See [shipping & insurance](/shipping).
+
+## Paying
+Pay by crypto (BTC, ETH, USDT, USDC) or bank wire / ACH in US dollars. See [how to pay](/how-to-pay) and [buying a luxury watch with crypto](/guides/buying-a-luxury-watch-with-crypto).
+
+## Buying safely online
+Counterfeits are common in large markets. Use our [10 checks before buying a pre-owned Rolex online](/guides/where-to-buy-a-pre-owned-rolex-online-safely), and learn [how to tell if a Rolex is real](/guides/how-to-tell-if-a-rolex-is-real). Every pre-owned watch we sell is opened, timed and pressure-tested by a watchmaker; see [how we authenticate](/authenticity).
+
+## No waitlist
+California's authorized dealers have long interest lists for steel sports models. Buying pre-owned lets you skip that; see [Rolex waitlist: how to get a Rolex without waiting](/guides/rolex-waitlist-how-to-get-a-rolex-without-waiting), then browse our [Rolex collection](/brands/rolex) and [pre-owned watches](/pre-owned).
+
+## California dealers
+Jewelers and resellers with a California seller's permit can buy for resale from 5 pieces per order by giving their resale certificate. See [wholesale](/wholesale).`,
+    faq: [
+      ["What is the sales tax on a watch in California?", "The state rate is 7.25%, plus district taxes that depend on the delivery address. The 2026 average combined rate is about 9%."],
+      ["Do I owe use tax if a seller doesn't charge California tax?", "Generally yes. California expects buyers to pay use tax at the rate for their address, usually on their state income tax return."],
+      ["Do you have a store in Los Angeles?", "No. We sell online and deliver across California by insured FedEx Priority Overnight with adult signature."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-texas",
+    title: "Buying a Luxury Watch Online in Texas: Tax and Delivery",
+    description: "How Texas buyers in Houston, Dallas, Austin and San Antonio order a luxury watch online: the 6.25% state rate, local tax up to 2%, use tax and delivery.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch texas",
+    body: `Texas has one of the strongest watch-buying cultures in the US, centered on Houston, Dallas-Fort Worth, Austin and San Antonio. Collectors there are used to buying online and having a watch overnighted. Here are the Texas-specific points. We sell online only and have no Texas showroom.
+
+## Texas sales and use tax
+- **State rate: 6.25%.**
+- **Local tax:** cities, counties, transit authorities and special districts can add up to 2%, for a maximum combined rate of **8.25%**. Most large cities are at or near that maximum; the 2026 average combined rate is about 8.2% (Tax Foundation, July 2026).
+- Texas taxes the sale based on where the watch is delivered.
+
+If an online seller does not collect Texas tax, the Texas Comptroller expects you to report **use tax**. Texas has no state income tax, so individuals report use tax directly to the Comptroller rather than on an income tax return. See our [sales tax by state guide](/guides/sales-tax-on-watches-bought-online-by-state) for how use tax works. This is general information, not tax advice.
+
+## Delivery in Texas
+Every watch ships by FedEx Priority Overnight, insured for its full value until an adult signs for it at your address. Plain outer packaging, no watch branding. During hot months, the box spends as little time as possible in transit; a watch in its box is not harmed by a summer delivery truck, but do not leave a parcel on the porch, and do not store a watch in a hot car. See [shipping & insurance](/shipping).
+
+## Paying
+Crypto (BTC, ETH, USDT, USDC) or bank wire / ACH in US dollars. See [how to pay](/how-to-pay).
+
+## Popular choices
+Texas buyers lean toward bold steel and gold pieces: the [Day-Date 40](/watch/rolex-day-date-40-228238-champagne-2020), [Cosmograph Daytona](/watch/rolex-cosmograph-daytona-126500ln-white-2024) and [GMT-Master II](/watch/rolex-gmt-master-ii-126710blro-2021). Before buying any of them pre-owned, read [is a pre-owned Rolex worth it](/guides/is-a-pre-owned-rolex-worth-it) and [how to tell if a Rolex is real](/guides/how-to-tell-if-a-rolex-is-real).
+
+## Buying safely
+Every pre-owned watch we list is opened, timed and pressure-tested by a watchmaker, and every sale carries our written full-refund authenticity guarantee; see [authenticity](/authenticity). You can ask for a live video of any watch before you pay.
+
+## Texas dealers
+Dealers, jewelers and pawn stores with a Texas sales tax permit can buy for resale from 5 pieces per order with a Texas resale certificate. See [wholesale](/wholesale).`,
+    faq: [
+      ["What is the sales tax on a watch in Texas?", "6.25% state tax plus up to 2% local tax, for a maximum combined rate of 8.25%, based on the delivery address."],
+      ["How do I pay Texas use tax?", "Texas has no state income tax, so individuals report use tax directly to the Texas Comptroller when a seller did not collect Texas tax."],
+      ["Do you have a showroom in Houston or Dallas?", "No. We sell online only and deliver throughout Texas by insured FedEx Priority Overnight with adult signature."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-florida",
+    title: "Buying a Luxury Watch Online in Florida: Tax and the Surtax Cap",
+    description: "Florida buyers in Miami, Tampa and Orlando: the 6% state tax, why local surtax applies only to the first $5,000 of a watch, use tax and insured delivery.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch florida",
+    body: `Florida is one of the busiest watch markets in the country, from Miami, Fort Lauderdale and Palm Beach to Tampa, Orlando, Naples and Jacksonville. It also has a tax rule that matters for expensive single items, which makes Florida unusual among large states. We sell online only; we have no Florida showroom.
+
+## Florida sales and use tax
+- **State rate: 6%.**
+- **County discretionary sales surtax** of up to 2% is added in most counties.
+- **The surtax cap:** under Florida law, the county surtax applies only to the **first $5,000** of the sales price of a single item of tangible personal property. The 6% state tax applies to the full price. For a luxury watch, that means the effective rate is close to 6% rather than the full combined rate.
+
+The 2026 average combined rate in Florida is about 7% (Tax Foundation, July 2026), but because of the cap, what matters for a watch is mainly the 6% state rate.
+
+If an online seller does not collect Florida tax, the Florida Department of Revenue expects you to report **use tax**; Florida has no personal income tax, so it is reported directly to the Department. See our [sales tax by state guide](/guides/sales-tax-on-watches-bought-online-by-state). This is general information, not tax advice.
+
+## Part-time residents
+Many buyers split the year between Florida and another state. Use tax generally follows where you first use the watch, which in practice usually means the delivery address. If you have the watch delivered to your Florida home, Florida's rules apply.
+
+## Delivery in Florida
+FedEx Priority Overnight, insured for its full value until an adult signs for it at your address, in plain packaging. In gated communities and condominiums, make sure the front desk is not signing on your behalf if you want the parcel handed to you. See [shipping & insurance](/shipping).
+
+## Humidity and water
+Florida's climate is hard on gaskets. A dive watch should be pressure-tested after any service or case opening; every watch we sell is pressure-tested before shipping. Rinse with fresh water after the beach or pool and keep the crown screwed down. Our [Submariner buying guide](/guides/rolex-submariner-buying-guide) covers what to check on a dive watch.
+
+## Paying
+Crypto (BTC, ETH, USDT, USDC) or bank wire / ACH. See [how to pay](/how-to-pay).
+
+## Florida dealers
+Dealers and jewelers with a Florida annual resale certificate can buy for resale from 5 pieces per order. See [wholesale](/wholesale). Browse [pre-owned](/pre-owned) and [new](/new) watches.`,
+    faq: [
+      ["Does Florida's county surtax apply to the full price of a watch?", "No. Florida's discretionary sales surtax applies only to the first $5,000 of a single item. The 6% state tax applies to the full price."],
+      ["What is the sales tax on a Rolex in Florida?", "6% state tax on the full price, plus your county's surtax on the first $5,000 only."],
+      ["Do you have a store in Miami?", "No. We sell online and deliver across Florida by insured FedEx Priority Overnight with adult signature."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-new-york",
+    title: "Buying a Luxury Watch Online in New York: Tax and Delivery",
+    description: "New York buyers: the 4% state tax plus local tax (8.875% in New York City), use tax on online purchases, secure delivery in apartments, payment and returns.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch new york",
+    body: `New York City is home to some of the world's best-known watch retailers, and the competition for steel sports models there is intense. That is exactly why many New York collectors, in Manhattan, Brooklyn, Long Island, Westchester and upstate, buy online. Here is what is specific to New York. We sell online only and have no New York showroom.
+
+## New York sales and use tax
+- **State rate: 4%.**
+- **Local tax** is added by counties and cities. In New York City the combined rate is **8.875%** (4% state, 4.5% city and the 0.375% Metropolitan Commuter Transportation District surcharge). Elsewhere in the state, combined rates mostly range from 7% to 8.75%. The 2026 statewide average combined rate is about 8.5% (Tax Foundation, July 2026).
+- The rate is set by the delivery address.
+
+If an online seller does not collect New York tax, you owe **use tax**, which New York residents normally report on their state income tax return. See our [sales tax by state guide](/guides/sales-tax-on-watches-bought-online-by-state). This is general information, not tax advice.
+
+## Buying in another state does not avoid it
+Some New Yorkers buy in New Jersey, Delaware or another state. If the watch comes back to New York for use, New York use tax generally applies, with a credit for sales tax properly paid to the other state.
+
+## Delivery in apartments
+FedEx Priority Overnight, insured for its full value until an adult signs for it at your address. In doorman buildings, the front desk may be allowed to sign for parcels; check how your building handles signed-for deliveries, and plan to be home if you want the watch handed to you. Plain outer packaging, no watch branding. See [shipping & insurance](/shipping).
+
+## Paying
+Crypto (BTC, ETH, USDT, USDC) or bank wire / ACH. See [how to pay](/how-to-pay).
+
+## Skip the waitlist
+New York boutiques have some of the longest interest lists in the country. Read [Rolex waitlist: how to get a Rolex without waiting](/guides/rolex-waitlist-how-to-get-a-rolex-without-waiting), then browse our [Rolex](/brands/rolex), [Patek Philippe](/brands/patek-philippe) and [Audemars Piguet](/brands/audemars-piguet) pieces.
+
+## Buying safely
+Ask for a live video, check papers against the serial, and buy with a written guarantee. See [where to buy a pre-owned Rolex online safely](/guides/where-to-buy-a-pre-owned-rolex-online-safely) and [how we authenticate](/authenticity).
+
+## New York dealers
+Dealers with a New York Certificate of Authority can buy for resale from 5 pieces per order with a resale certificate. See [wholesale](/wholesale).`,
+    faq: [
+      ["What is the sales tax on a watch in New York City?", "8.875%: 4% state tax, 4.5% city tax and the 0.375% MCTD surcharge."],
+      ["Can I avoid New York sales tax by buying in New Jersey?", "Generally no. If you bring the watch back to New York for use, New York use tax applies, with a credit for sales tax properly paid elsewhere."],
+      ["Can the doorman sign for my watch?", "An adult must sign, and in many buildings the front desk may do so. Check your building's policy and plan to be home if you want the watch handed to you."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-new-jersey",
+    title: "Buying a Luxury Watch Online in New Jersey: Tax and Delivery",
+    description: "New Jersey buyers: the 6.625% sales tax, why there is almost no local tax, use tax on online purchases, insured overnight delivery and paying by wire or crypto.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch new jersey",
+    body: `New Jersey collectors in Bergen County, Hudson County, Princeton, the Shore and South Jersey sit between two of the biggest watch markets in the country, New York and Philadelphia. Many of them buy online. Here is what is specific to New Jersey. We sell online only; we have no New Jersey showroom.
+
+## New Jersey sales and use tax
+- **State rate: 6.625%.**
+- **Almost no local sales tax.** Unlike New York or Pennsylvania's Philadelphia, New Jersey cities do not add their own general sales tax, so the rate is the same almost everywhere in the state.
+- **Exceptions:** qualifying sellers located in Urban Enterprise Zones, and in Salem County, collect at half the statewide rate on certain sales made there. These apply to sales by businesses in those zones, not to online orders delivered from out of state.
+
+If an online seller does not collect New Jersey tax, you owe **use tax**, usually reported on your New Jersey income tax return. See our [sales tax by state guide](/guides/sales-tax-on-watches-bought-online-by-state). This is general information, not tax advice.
+
+## Buying across the river
+New Jersey residents who buy in New York pay New York's rate at the counter. If they bring the watch home, New Jersey use tax may apply, with a credit for tax properly paid to New York. Buying online for delivery to your New Jersey address keeps things simple: one state, one rate.
+
+## Delivery in New Jersey
+FedEx Priority Overnight, insured for its full value until an adult signs for it at your address, in plain packaging. See [shipping & insurance](/shipping).
+
+## Paying
+Crypto (BTC, ETH, USDT, USDC) or bank wire / ACH in US dollars. See [how to pay](/how-to-pay).
+
+## Choosing a watch
+Compare generations in our [Submariner buying guide](/guides/rolex-submariner-buying-guide), check what a full set means in [box and papers explained](/guides/box-and-papers-explained), and browse [pre-owned](/pre-owned) and [new](/new) watches. Every pre-owned watch is opened, timed and pressure-tested by a watchmaker; see [authenticity](/authenticity).
+
+## New Jersey dealers
+Dealers and jewelers can buy for resale from 5 pieces per order with a New Jersey resale certificate. See [wholesale](/wholesale).`,
+    faq: [
+      ["What is the sales tax on a watch in New Jersey?", "6.625%. New Jersey has almost no local sales tax, so the rate is the same in most of the state."],
+      ["Does the Urban Enterprise Zone reduced rate apply to online orders?", "Generally no. The reduced rate applies to qualifying sellers located in those zones, not to orders shipped in from out of state."],
+      ["Do I owe New Jersey use tax on a watch bought online?", "If the seller did not collect New Jersey tax, generally yes, usually reported on your New Jersey income tax return."],
+    ],
+  },
+  {
+    slug: "buying-a-luxury-watch-in-illinois",
+    title: "Buying a Luxury Watch Online in Illinois: Tax and Delivery",
+    description: "Illinois buyers in Chicago and the suburbs: the 6.25% state rate, local taxes that push Chicago above 10%, use tax, insured delivery and how to pay.",
+    published: "2026-12-10",
+    keyword: "buy luxury watch chicago",
+    body: `Chicago is the Midwest's largest watch market, with collectors across the North Shore, the western suburbs, Naperville and downstate cities like Springfield and Champaign. Illinois has some of the highest combined sales tax rates in the country, which shapes how buyers shop. We sell online only and have no Illinois showroom.
+
+## Illinois sales and use tax
+- **State rate: 6.25%.**
+- **Local taxes** from home-rule cities, counties and transit districts are added on top. Local rates can reach 4.75%, and combined rates in Chicago are above 10%. The 2026 statewide average combined rate is about 9% (Tax Foundation, July 2026).
+- The rate is set by the delivery address.
+
+If an online seller does not collect Illinois tax, you owe **use tax**, which Illinois residents usually report on their state income tax return. See our [sales tax by state guide](/guides/sales-tax-on-watches-bought-online-by-state). This is general information, not tax advice.
+
+## Delivery in Illinois
+FedEx Priority Overnight, insured for its full value until an adult signs for it at your address. In winter, a watch in its box is not harmed by cold transit; let it come to room temperature before winding and setting it. In high-rise buildings, check how the front desk handles signed-for parcels. See [shipping & insurance](/shipping).
+
+## Paying
+Crypto (BTC, ETH, USDT, USDC) or bank wire / ACH. See [how to pay](/how-to-pay).
+
+## Choosing a watch
+Chicago collectors favor versatile everyday pieces: a [Datejust 41](/watch/rolex-datejust-41-126334-blue-2022), a [Submariner](/guides/rolex-submariner-buying-guide) or a [Speedmaster Moonwatch](/guides/omega-speedmaster-moonwatch-buying-guide). Weigh [pre-owned against new](/guides/is-a-pre-owned-rolex-worth-it) before you decide.
+
+## Buying safely
+Every pre-owned watch we list is opened, timed and pressure-tested by a watchmaker, and every sale carries our written full-refund authenticity guarantee. See [authenticity](/authenticity) and [how to tell if a Rolex is real](/guides/how-to-tell-if-a-rolex-is-real).
+
+## Illinois dealers
+Dealers and jewelers registered with the Illinois Department of Revenue can buy for resale from 5 pieces per order with a certificate of resale. See [wholesale](/wholesale).`,
+    faq: [
+      ["What is the sales tax on a watch in Chicago?", "Illinois charges 6.25% state tax, and Chicago's local and county taxes bring the combined rate above 10%, based on the delivery address."],
+      ["Do I owe Illinois use tax on a watch bought online?", "If the seller did not collect Illinois tax, generally yes, usually reported on your Illinois income tax return."],
+      ["Is it safe to ship a watch in a Chicago winter?", "Yes. The watch travels boxed and insured. Let it reach room temperature before winding or setting it."],
+    ],
+  },
+  {
+    slug: "buying-a-watch-in-states-with-no-sales-tax",
+    title: "Buying a Watch in a No-Sales-Tax State: DE, OR, MT, NH, AK",
+    description: "Delaware, Oregon, Montana, New Hampshire and Alaska have no statewide sales tax. What that means for buying a luxury watch online, and when tax still applies.",
+    published: "2026-12-10",
+    keyword: "buy rolex no sales tax",
+    body: `Five US states have no statewide sales tax: Delaware, Oregon, Montana, New Hampshire and Alaska. If you live in one of them, buying a luxury watch for delivery home is usually tax-free at the state level. If you live elsewhere, these states are often promoted as a way to avoid sales tax, and that usually does not work the way people hope. This guide explains both sides. It is general information, not tax advice.
+
+## If you live in one of these states
+- **Delaware:** no sales tax. Wilmington, Dover and Newark buyers pay no state or local sales tax on a watch delivered to them.
+- **Oregon:** no sales tax. Portland, Eugene, Salem and Bend buyers pay none.
+- **New Hampshire:** no general sales tax, so Manchester, Nashua and Portsmouth buyers pay none on a watch.
+- **Montana:** no general sales tax. A few resort communities charge local resort taxes on certain sales made there, but a watch delivered to your home from out of state is generally not affected.
+- **Alaska:** no statewide sales tax, but many cities and boroughs charge local sales tax, and a growing number apply it to remote sellers. Anchorage has no local sales tax; Juneau and many other communities do. Check your borough or city.
+
+## If you live in another state
+Use tax follows the place where you use the watch. If you buy a watch in Delaware or Oregon and bring it home to New York, California or Texas, your home state generally expects you to pay use tax at your local rate. The same applies to online purchases shipped to your home without tax being collected. That is why "no sales tax" offers often save less than they appear; see our [sales tax by state guide](/guides/sales-tax-on-watches-bought-online-by-state).
+
+## Shipping to a friend's address in another state
+Having a watch shipped to an address in a no-tax state, then bringing it home, does not change where you use it. It also creates practical risks: someone else signs for a valuable parcel, and insurance, returns and warranty paperwork show an address that is not yours. We ship to the buyer's own address, and we do not ship to freight forwarders or P.O. boxes.
+
+## Delivery and payment
+Every watch ships free by FedEx Priority Overnight, insured for its full value until an adult signs for it. Pay by crypto (BTC, ETH, USDT, USDC) or bank wire / ACH. See [shipping](/shipping) and [how to pay](/how-to-pay).
+
+## Find your watch
+Browse [pre-owned](/pre-owned) and [new](/new) watches, or start with our [Rolex collection](/brands/rolex). For Canada, see [watch import duty and sales tax by province](/guides/canada-watch-import-duty-and-sales-tax-by-province).`,
+    faq: [
+      ["Which states have no sales tax on watches?", "Delaware, Oregon, Montana and New Hampshire have no general sales tax. Alaska has no statewide tax, but many local governments charge one."],
+      ["Can I avoid sales tax by buying a Rolex in Delaware or Oregon?", "Only if you live there. If you take the watch home to a state with sales tax, that state generally expects you to pay use tax."],
+      ["Does Alaska charge sales tax on online purchases?", "There is no state tax, but many Alaska cities and boroughs charge local sales tax, and some apply it to remote sellers. Anchorage does not have one."],
+    ],
   },
 ];
 export const GUIDE_BY_SLUG = new Map(GUIDES.map((g) => [g.slug, g]));
