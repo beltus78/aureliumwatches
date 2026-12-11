@@ -67,3 +67,5 @@ Every SEO change goes here (newest first): date, what changed, why.
 - IndexNow key 0cad0245610858c9f875fdd82b994bdc (public/0cad0245610858c9f875fdd82b994bdc.txt).
 - Titles ≤ 65 characters, meta descriptions 110–160 characters (checked on all sitemap URLs).
 - Note: sample listings use illustrations. Real photos are needed before Product rich results / Merchant Center.
+
+- 2026-12-11: GA4 lead events added — successful quote/order/contact/wholesale forms send generate_lead, account sign-ups send sign_up. GA tag and consent setup unchanged.

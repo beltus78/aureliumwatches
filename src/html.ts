@@ -88,7 +88,7 @@ ${[orgLd, ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+json">$
 <p class="small ft-copy">© ${new Date().getUTCFullYear()} ${esc(companyName())}. All rights reserved.</p></div></footer>
 ${wa ? `<a class="wa" href="https://wa.me/${wa.replace(/\D/g, "")}" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-2.9-1-4.9-3.9-5-4.1-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.6.3.1.2.1.7-.1 1.3Z"/></svg></a>` : ""}
 <script>window.__CUR=${JSON.stringify(pg.cur)};${pg.scriptData ? `window.__D=${JSON.stringify(pg.scriptData).replace(/</g, "\\u003c")};` : ""}</script>
-<script src="/app.js?v=1" defer></script><script src="/motion.js?v=1" defer></script>
+<script src="/app.js?v=2" defer></script><script src="/motion.js?v=1" defer></script>
 </body></html>`;
 }
 
