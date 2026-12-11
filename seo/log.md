@@ -2,6 +2,13 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-11 — New guide: Audemars Piguet Royal Oak buying guide
+- Added /guides/audemars-piguet-royal-oak-buying-guide — "Audemars Piguet Royal Oak Buying Guide: Which Reference to Buy" (keyword: audemars piguet royal oak buying guide; ~1,060 words + 4 FAQs with FAQPage schema). Covers Jumbo 15202/16202 vs Selfwinding, 15300 → 15400 → 15500 → 15510, 37 mm 15450/15550, the 2022-only 50th anniversary rotor on the 15510, how to choose, and a 7-point pre-owned check (papers, polishing/bevels, bezel screws, tapisserie dial, bracelet links, movement/timing, 50 m pressure test). Links: /watch/audemars-piguet-royal-oak-15510st-blue-2023, /watch/patek-philippe-aquanaut-5167a-2019, /brands/audemars-piguet, /pre-owned, /authenticity, /canada, /wholesale, 2 guides.
+- Source: Search Console (no "New" sheet row waiting). Last 28 days (Nov 11–Dec 8): 10 query rows, 0 clicks, ~17 impressions, all on the home page ("watch" 7 impr pos 10.6, "rolex vendor" pos 1, "jewelry store" pos 10); previous 28 days: no data (site live Nov 25). Too thin to target, so topic chosen by keyword research from the topic pool.
+- Competitor findings: top Royal Oak guides are either reference histories with dated price tables or single-reference reviews (15500 vs 15510); few combine the full generation map with a practical inspection checklist (polishing of bevels, bezel screws, bracelet link count) and nothing for US/Canada crypto buyers. No prices used.
+- Product gaps: only one AP listing (15510ST blue, sample) — a 37 mm 15550ST, a 15500ST or an Offshore would match this intent; no Jumbo.
+- Ideas next: Tudor Black Bay 58 vs Black Bay buying guide (listing exists), Cartier Santos buying guide (listing exists), Patek Aquanaut vs Nautilus, Rolex Datejust 36 vs 41, pre-owned vs new (non-Rolex).
+
 ## 2026-12-10 — 8 more state guides (Beltus approved)
 - Colorado (home-rule city taxes), North Carolina, Virginia (5.3% base + 0.7% regional), Maryland (flat 6%, Delaware purchases), Ohio, Michigan (flat 6%, Ontario border), Minnesota (watches taxable as clothing accessories per MN DOR FS105), Tennessee (local tax only on first $1,600; 2.75% single article tax $1,600–$3,200, TN DOR). Tax Foundation 2026 midyear rates. FAQ + schema each; linked from the US sales tax guide.
 - Sitemap 80 URLs; local crawl all 200, one h1, JSON-LD parses, no broken internal links.

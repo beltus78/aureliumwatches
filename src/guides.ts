@@ -1594,5 +1594,66 @@ Dealers with a Tennessee sales tax registration can buy for resale from 5 pieces
       ["How do Tennessee residents pay use tax?", "Use tax is reported directly to the Tennessee Department of Revenue when a seller did not collect Tennessee tax."],
     ],
   },
+  {
+    slug: "audemars-piguet-royal-oak-buying-guide",
+    title: "Audemars Piguet Royal Oak Buying Guide: Which Reference to Buy",
+    description: "Compare the Royal Oak 15202, 16202, 15300, 15400, 15500, 15510 and 37 mm models, and learn what to check before buying an AP Royal Oak pre-owned.",
+    published: "2026-12-11",
+    keyword: "audemars piguet royal oak buying guide",
+    body: `The Royal Oak changed luxury watchmaking in 1972: a steel sports watch with an octagonal bezel, eight visible screws, a "tapisserie" dial and a bracelet that flows out of the case. Gérald Genta's design is still the core of Audemars Piguet's catalog, and it is one of the most searched watches on the pre-owned market. It is also a watch where small details — reference, generation, finishing and bracelet — make a big difference to what you are actually buying. This guide walks through the references you will meet in the US and Canada and the checks that matter before you pay.
+
+## The two families: "Jumbo" and Selfwinding
+Royal Oak time-only and time-and-date watches fall into two groups.
+
+- **Extra-Thin "Jumbo" (39 mm).** The direct descendant of the original 5402ST. Thin case, no seconds hand, small "petite tapisserie" dial. The 15202ST was the modern Jumbo for many years; in 2022 Audemars Piguet replaced it with the **16202ST**, which uses the newer calibre 7121. Both are made in small numbers and are the hardest Royal Oaks to find.
+- **Selfwinding (37 mm and 41 mm).** The everyday Royal Oak, with a center seconds hand, date at 3 o'clock and the larger "Grande Tapisserie" dial. This is where most buyers start.
+
+## Selfwinding references, generation by generation
+### 15300ST (39 mm)
+The 2000s Selfwinding, with calibre 3120. A slightly smaller, more classic size than later models and usually the most accessible way into a steel Royal Oak with an in-house movement.
+
+### 15400ST (41 mm)
+Introduced in 2012, also with calibre 3120 and around 60 hours of power reserve. It made 41 mm the standard Royal Oak size. Dials carry "Automatic" text and the AP monogram.
+
+### 15500ST (41 mm, 2019–2022)
+The big upgrade: the new **calibre 4302**, beating at 28,800 vibrations per hour with about 70 hours of power reserve. The case is a little thicker than the 15400 and the "Automatic" text left the dial. Many collectors see it as the most "modern" feeling of the earlier generations.
+
+### 15510ST (41 mm, 2022 onward)
+The current 41 mm model, launched for the Royal Oak's 50th anniversary. Same calibre 4302 as the 15500, but with a revised case and a lighter, more tapered bracelet, and the dial signed in full rather than with the AP monogram. **Watches made in 2022 have a "50 years" oscillating weight** visible through the caseback; later years have the standard rotor. If a seller describes a 15510 as a 50th anniversary piece, the rotor and the warranty card date should agree. Our [Royal Oak Selfwinding 41 15510ST](/watch/audemars-piguet-royal-oak-15510st-blue-2023) is a 2023 example, so it carries the standard rotor.
+
+### 37 mm: 15450ST and 15550ST
+For smaller wrists, or anyone who prefers a vintage-sized case, the 37 mm Royal Oak is worth a serious look. The 15450ST used calibre 3120; its successor, the 15550ST (2022 onward), uses the thinner calibre 5900. On the wrist the 37 mm reads closer to the proportions of the 1972 original than the 41 mm does.
+
+## How to choose
+- **Wrist size first.** The integrated bracelet means the case and the first links behave like one rigid unit. A 41 mm Royal Oak wears larger than a round 41 mm watch. If you are between sizes, the 37 mm is often the better fit.
+- **Movement and service.** Calibre 4302 (15500, 15510) gives the longer power reserve and modern architecture. Calibre 3120 (15300, 15400, 15450) is a proven movement with a long service record.
+- **Dial and details.** Blue is the classic, but black, grey, white and silver variants exist in most generations. Check that the dial color is correct for the exact reference suffix on the papers.
+- **Jumbo or Selfwinding.** The Jumbo is thinner and closer to the original design but far scarcer. If you want a Royal Oak to wear every day without a long hunt, a Selfwinding is the realistic choice.
+
+## What to check on a pre-owned Royal Oak
+The Royal Oak is famous for its finishing — and finishing is the easiest thing to damage.
+
+1. **Reference, serial and papers.** The full reference (for example 15510ST.OO.1320ST.xx) identifies case, bracelet and dial. It should match the warranty card and the watch itself. Read [what box and papers really prove](/guides/box-and-papers-explained).
+2. **Polishing.** Genuine Royal Oaks alternate satin-brushed surfaces with sharp polished bevels on the bezel, case and every bracelet link. A heavy-handed polish rounds those edges and softens the octagon. Ask directly whether the watch has been polished and look at the bevels under light.
+3. **Bezel screws.** The eight hexagonal screw heads should be evenly aligned and undamaged. Burred or misaligned screws suggest the bezel was removed by someone without the right tools.
+4. **Tapisserie dial.** Under a loupe the pattern should be crisp, even and uniform to the edges, with clean printing and applied markers that sit straight.
+5. **Bracelet stretch and link count.** The tapering links are specific to each reference. Check for stretch, and ask whether all removed links are included — they matter for resale and are not simple to replace.
+6. **Movement and timing.** The movement must match the reference (3120, 4302, 5900 or 7121), and the watch should run within specification and hold its power reserve. A watchmaker opening the caseback is the only conclusive check.
+7. **Water resistance.** The Selfwinding is rated to 50 m. A pressure test after any service or bezel work is essential.
+
+Every watch we list goes through these checks with a watchmaker; see [how we authenticate](/authenticity).
+
+## Pre-owned or new?
+New Royal Oaks are sold through Audemars Piguet's own boutiques, and the most wanted steel models are hard to get at retail. For most buyers in the US and Canada, the pre-owned market is the practical route — which makes the inspection above, the seller's authenticity guarantee and the return policy more important than the brand name on the listing. If you are weighing other integrated-bracelet steel sports watches, the [Patek Philippe Aquanaut 5167A](/watch/patek-philippe-aquanaut-5167a-2019) is the natural comparison.
+
+## Buying from us
+Browse [Audemars Piguet watches](/brands/audemars-piguet) and our full [pre-owned collection](/pre-owned). Delivery to the US and Canada is free, insured and signed for; Canadian buyers can read [how duty and tax work](/canada). Payment is by crypto or bank wire — see [paying for a watch with crypto](/guides/buying-a-luxury-watch-with-crypto). Dealers buying several pieces can apply for a [trade account](/wholesale).`,
+    faq: [
+      ["What is the difference between the Royal Oak 15500 and 15510?", "Both are 41 mm Selfwinding models with calibre 4302. The 15510ST (2022 onward) has a revised case, a lighter and more tapered bracelet and a dial signed in full instead of the AP monogram. Examples made in 2022 also carry a 50th anniversary rotor."],
+      ["Is the Royal Oak Jumbo the same as the Selfwinding?", "No. The Jumbo Extra-Thin (15202ST, then 16202ST) is a 39 mm time-only watch with no seconds hand and a much thinner case. The Selfwinding has a center seconds hand, a date and a thicker case in 37 mm or 41 mm."],
+      ["How can I tell if a Royal Oak has been over-polished?", "Look at the bevels on the bezel, case and bracelet links. On an unpolished watch the edges between brushed and polished surfaces are sharp and straight; heavy polishing rounds them and blurs the octagon."],
+      ["Which Royal Oak size should I choose?", "Because the bracelet is integrated, the 41 mm wears larger than most round 41 mm watches. Many buyers with smaller wrists, or who like vintage proportions, prefer the 37 mm."],
+    ],
+  },
 ];
 export const GUIDE_BY_SLUG = new Map(GUIDES.map((g) => [g.slug, g]));
