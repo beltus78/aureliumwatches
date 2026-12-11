@@ -163,8 +163,14 @@ async function order(req: Request, env: Env) {
     const table = `<table cellpadding="8" style="border-collapse:collapse;font-size:14px;width:100%">${items.map((i) => `<tr style="border-bottom:1px solid #E6DCC6"><td>${esc(i.name)}</td><td align="right">${money(i.price_usd)}</td></tr>`).join("")}
 <tr><td><b>Shipping</b> — free, insured overnight</td><td align="right">$0</td></tr><tr><td><b>Total (USD)</b></td><td align="right"><b>${money(subtotal)}</b></td></tr></table>`;
     const pay = PAY_DETAILS[o.payment];
+    // Lines still holding a "[placeholder]" are never sent; until the real details are filled in, the buyer is told they follow by email.
+    const payLines = pay.lines.filter((x) => !x.includes("["));
+    const hasDetails = pay.lines.some((x) => x.includes(":")) && payLines.length === pay.lines.length;
+    const payBody = hasDetails
+      ? payLines.map((x) => `<p style="margin:0 0 4px">${esc(x)}</p>`).join("")
+      : `<p style="margin:0 0 4px">We will reply from ${SITE.email} within one business day with the ${esc(PAY_LABEL[o.payment])} payment details. Please do not send any payment before you receive that email.</p>`;
     const payBlock = `<div style="background:#F6F0E2;border-left:4px solid #B8975A;padding:14px 16px;margin:18px 0"><p style="margin:0 0 8px"><b>Payment: ${esc(PAY_LABEL[o.payment])}</b></p>
-${pay.lines.map((x) => `<p style="margin:0 0 4px">${esc(x)}</p>`).join("")}
+${payBody}
 <p style="margin:10px 0 0;font-size:13px">Put <b>${n}</b> in the payment reference. We reserve your watch for ${PROMISES.holdHours} hours.</p>
 <p style="margin:6px 0 0;font-size:13px">Only pay to the details in this email from ${SITE.email}. We never change payment details by phone or text message.</p></div>`;
     await Promise.all([

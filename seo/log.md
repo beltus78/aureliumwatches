@@ -69,3 +69,5 @@ Every SEO change goes here (newest first): date, what changed, why.
 - Note: sample listings use illustrations. Real photos are needed before Product rich results / Merchant Center.
 
 - 2026-12-11: GA4 lead events added — successful quote/order/contact/wholesale forms send generate_lead, account sign-ups send sign_up. GA tag and consent setup unchanged.
+
+- 2026-12-11: Order confirmation emails no longer send "[placeholder]" payment lines; until real details are filled in, the buyer is told the payment details follow by email from info@.
