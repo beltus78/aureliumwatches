@@ -71,3 +71,6 @@ Every SEO change goes here (newest first): date, what changed, why.
 - 2026-12-11: GA4 lead events added — successful quote/order/contact/wholesale forms send generate_lead, account sign-ups send sign_up. GA tag and consent setup unchanged.
 
 - 2026-12-11: Order confirmation emails no longer send "[placeholder]" payment lines; until real details are filled in, the buyer is told the payment details follow by email from info@.
+
+## 2026-12-12 (site check)
+- SC-035: old WooCommerce URLs now 301 in one hop: /product/<brand-model>/ → matching /watch/<slug> (else /brands/<brand>), /product-category/watches(/<brand>)/ → /watches or /brands/<brand>, /product-tag/* and /category/* → /watches. Non-watch items stay 404.

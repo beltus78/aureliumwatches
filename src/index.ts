@@ -28,10 +28,41 @@ const html = (pg: Page, status = 200) => new Response(layout(pg), { status, head
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", ...SEC } });
 const cookieOf = (req: Request, k: string) => req.headers.get("cookie")?.match(new RegExp(`(?:^|;\\s*)${k}=([A-Za-z]{2,3})`))?.[1];
 
+// Old WooCommerce URLs from the previous site (SC-035): 301 in one hop to the closest live page.
+const BRAND_ALIASES: [RegExp, string][] = [
+  [/^rolex/, "rolex"], [/^omega/, "omega"], [/^patek/, "patek-philippe"], [/^(audemars|ap-)/, "audemars-piguet"],
+  [/^cartier/, "cartier"], [/^tudor/, "tudor"], [/^tag/, "tag-heuer"], [/^breitling/, "breitling"], [/^iwc/, "iwc"],
+];
+const brandOf = (slug: string) => BRAND_ALIASES.find(([re]) => re.test(slug))?.[1];
+function legacyTarget(path: string): string | undefined {
+  const p = path.toLowerCase().replace(/\/+$/, "");
+  let m = p.match(/^\/product\/([a-z0-9-]+)$/);
+  if (m) {
+    const old = m[1]!, brand = brandOf(old);
+    if (!brand) return undefined;
+    const name = BRANDS.find((b) => b.slug === brand)!.name.toLowerCase();
+    const words = old.split("-").filter((t) => t.length > 1 && !name.split(/[\s-]+/).includes(t) && !["watch", "watches", "audemars", "piguet", "patek", "philippe", "tag", "heuer"].includes(t));
+    let best: string | undefined, top = 0, tie = false;
+    for (const w of WATCHES) {
+      if (brandOf(w.slug) !== brand) continue;
+      const parts = w.slug.split("-");
+      const score = words.filter((t) => parts.includes(t)).length;
+      if (score > top) { top = score; best = w.slug; tie = false; } else if (score === top && score > 0) tie = true;
+    }
+    return top > 0 && !tie ? `/watch/${best}` : `/brands/${brand}`;
+  }
+  m = p.match(/^\/product-category\/watches(?:\/([a-z0-9-]+))?(?:\/.*)?$/);
+  if (m) { const b = m[1] ? brandOf(m[1]) : undefined; return b ? `/brands/${b}` : "/watches"; }
+  if (/^\/(product-tag|category)(\/|$)/.test(p)) return "/watches";
+  return undefined;
+}
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
     const isLive = url.hostname.endsWith("aureliumwatches.com");
+    const legacy = req.method === "GET" || req.method === "HEAD" ? legacyTarget(url.pathname) : undefined;
+    if (legacy) return Response.redirect(new URL(legacy, isLive ? SITE.url : url.origin).toString(), 301);
     if (url.hostname.startsWith("www.") || (isLive && url.protocol === "http:")) {
       if (url.hostname.startsWith("www.")) url.hostname = url.hostname.slice(4);
       if (isLive) url.protocol = "https:";
