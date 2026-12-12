@@ -43,7 +43,11 @@ export function layout(pg: Page) {
   const title = fitTitle(pg.rawTitle || pg.title.includes(SITE.name) || pg.title.length + SITE.name.length + 3 > 65 ? pg.title : `${pg.title} | ${SITE.name}`);
   let d = pg.description;
   if (d.length < 110) d = `${d.replace(/\s*$/, "")}${/[.!?]$/.test(d) ? "" : "."} ${TAG}`;
-  if (d.length > 160) d = d.slice(0, 159).replace(/\s+\S*$/, "") + "…";
+  if (d.length > 160) {
+    // Prefer ending on a whole sentence (≥110 chars) over a mid-sentence "…" cut.
+    const cut = d.slice(0, 160), end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "), /[.!?]$/.test(cut) ? cut.length - 1 : -1);
+    d = end >= 109 ? cut.slice(0, end + 1) : d.slice(0, 159).replace(/\s+\S*$/, "") + "…";
+  }
   const image = pg.image ?? `${SITE.url}/og-default.jpg`;
   const nav: [string, string][] = [["/watches", "All watches"], ["/pre-owned", "Pre-owned"], ["/new", "New"], ["/brands", "Brands"], ["/wholesale", "Wholesale"], ["/authenticity", "Authenticity"]];
   const other = pg.cur === "USD" ? "CAD" : "USD";

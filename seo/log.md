@@ -74,3 +74,7 @@ Every SEO change goes here (newest first): date, what changed, why.
 
 ## 2026-12-12 (site check)
 - SC-035: old WooCommerce URLs now 301 in one hop: /product/<brand-model>/ → matching /watch/<slug> (else /brands/<brand>), /product-category/watches(/<brand>)/ → /watches or /brands/<brand>, /product-tag/* and /category/* → /watches. Non-watch items stay 404.
+
+## 2026-12-13 — Site check (daily)
+- Meta descriptions over 160 chars were cut mid-sentence with "…" on 23 pages (home, /watches, /pre-owned, /wholesale, /canada, 7 brand pages, 10 watch pages, 1 guide). src/html.ts now ends on the last whole sentence when that leaves ≥110 chars; falls back to the word cut otherwise (3 pages). Copy unchanged.
+- Checks: npm run check pass; local crawl of 81 sitemap URLs: all 200, one H1.
