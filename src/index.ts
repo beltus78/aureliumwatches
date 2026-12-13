@@ -63,6 +63,9 @@ export default {
     const isLive = url.hostname.endsWith("aureliumwatches.com");
     const legacy = req.method === "GET" || req.method === "HEAD" ? legacyTarget(url.pathname) : undefined;
     if (legacy) return Response.redirect(new URL(legacy, isLive ? SITE.url : url.origin).toString(), 301);
+    // Old WordPress endpoints (bots): plain 410, no HTML page, no GA tag.
+    if (/^\/(wp-json|wp-admin|wp-includes|wp-content)(\/|$)|^\/(wp-login|xmlrpc|wp-cron|wp-signup)\.php$/i.test(url.pathname))
+      return new Response("Gone", { status: 410, headers: { "content-type": "text/plain; charset=utf-8", "x-robots-tag": "noindex", "cache-control": "public, max-age=86400" } });
     if (url.hostname.startsWith("www.") || (isLive && url.protocol === "http:")) {
       if (url.hostname.startsWith("www.")) url.hostname = url.hostname.slice(4);
       if (isLive) url.protocol = "https:";

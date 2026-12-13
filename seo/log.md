@@ -78,3 +78,8 @@ Every SEO change goes here (newest first): date, what changed, why.
 ## 2026-12-13 — Site check (daily)
 - Meta descriptions over 160 chars were cut mid-sentence with "…" on 23 pages (home, /watches, /pre-owned, /wholesale, /canada, 7 brand pages, 10 watch pages, 1 guide). src/html.ts now ends on the last whole sentence when that leaves ≥110 chars; falls back to the word cut otherwise (3 pages). Copy unchanged.
 - Checks: npm run check pass; local crawl of 81 sitemap URLs: all 200, one H1.
+
+## 2026-12-14 — Site check (deep)
+- Found: GA4's top landing page yesterday was /wp-json/oembed/1.0/embed (52 sessions, bots on old WordPress paths). Live returned the full 404 HTML page with the GA tag there (so bot hits were counted as sessions); /wp-json/ and /wp-admin/ 301'd to the slash-less path, then 404.
+- Fix: /wp-json/*, /wp-admin/*, /wp-includes/*, /wp-content/*, /wp-login.php, /xmlrpc.php, /wp-cron.php, /wp-signup.php now return a plain-text 410 Gone (x-robots-tag: noindex, no HTML, no GA tag) in one hop. Normal 404 page, SC-035 WooCommerce 301s and GA tag/lead events unchanged.
+- Checks: npm run check pass; local + live crawl of all 81 sitemap URLs: 200, one H1, unique titles ≤ 65, descriptions 110–160, canonical, og tags, JSON-LD parses, Product only with offers, img alt, 187 internal links/assets OK, no placeholders, GA4 on every page; /bag, /thanks, /terms, /privacy noindex; http/www → https apex one 301; HSTS, nosniff, X-Frame-Options; TLS valid to 2027-01-12.
