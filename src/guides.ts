@@ -1655,5 +1655,71 @@ Browse [Audemars Piguet watches](/brands/audemars-piguet) and our full [pre-owne
       ["Which Royal Oak size should I choose?", "Because the bracelet is integrated, the 41 mm wears larger than most round 41 mm watches. Many buyers with smaller wrists, or who like vintage proportions, prefer the 37 mm."],
     ],
   },
+  {
+    slug: "cartier-santos-buying-guide",
+    title: "Cartier Santos Buying Guide: Sizes, Models and What to Check",
+    description: "Choose between the Santos de Cartier small, medium and large, compare it with the Santos 100, Galbée and Santos-Dumont, and know what to check before you buy.",
+    published: "2026-12-15",
+    keyword: "cartier santos buying guide",
+    body: `The Santos is one of the oldest wristwatch designs still in production. Louis Cartier created it in 1904 for the aviator Alberto Santos-Dumont, who wanted to read the time without taking his hands off the controls. More than a century later it is still square, still screwed together in plain sight, and one of the most requested watches from buyers who want something other than a round steel sports watch. This guide covers the models you will meet in the US and Canada, how to choose a size, and the checks that matter before you pay.
+
+## The Santos family at a glance
+Several very different watches carry the Santos name. Knowing which one a listing describes is the first step.
+
+- **Santos de Cartier (2018 onward).** The current collection and the one most buyers mean. Square case with rounded corners, a bezel with eight exposed screws, an integrated bracelet that also carries screws, and two practical systems: **QuickSwitch** for changing bracelet and strap without tools, and **SmartLink** for adjusting the bracelet length yourself.
+- **Santos 100 (2000s and 2010s).** Launched for the 100th anniversary of the original design. A larger, more sculpted case, usually on a leather strap, with an automatic movement. Popular pre-owned, and a different watch from the current Santos de Cartier.
+- **Santos Galbée (late 1980s to 2000s).** "Galbée" means curved: a slimmer case shaped to the wrist, often in steel and gold, in quartz and automatic versions. A classic vintage-style choice.
+- **Santos-Dumont.** The dressier, thinner branch of the family, with a plain bezel and a leather strap, in quartz or hand-wound versions. Closer to a dress watch than a daily sports watch.
+
+The rest of this guide focuses on the current Santos de Cartier, because that is where most pre-owned and new buyers start.
+
+## Small, medium or large?
+The current Santos de Cartier comes in three sizes. Because the case is square and the bracelet flows straight out of it, it wears larger than a round watch with the same width.
+
+### Small
+A compact quartz model with no date. It suits slim wrists and buyers who want the look without the size, but it is a different proposition from the automatic models.
+
+### Medium (about 35 mm wide)
+The sweet spot for many wrists. Automatic calibre 1847 MC, no date, rated to 100 m. Our [Santos de Cartier Medium WSSA0029](/watch/cartier-santos-de-cartier-medium-new) is the steel version with a silvered opaline dial and Roman numerals. If you are between sizes, try the medium first: the lug-to-lug length matters more than the width on a square watch.
+
+### Large (about 40 mm wide)
+The same design with more presence and a date window at 6 o'clock. Most of the bolder dial colors and special versions arrive in the large size first. On wrists under about 7 inches it can overhang, so check the length, not just the width.
+
+## Steel, two-tone or gold
+- **Steel** is the most versatile and the most common on the pre-owned market. Silver, blue and green dials are the usual choices.
+- **Steel and gold** is the version closest to the 1978 Santos de Cartier, which made the screwed bezel famous. It dresses up more easily, but the gold bezel and links show wear sooner than steel.
+- **Solid gold** models are heavy, quiet and much harder to find pre-owned in good condition. Check the hallmarks and the reference against the papers.
+
+## Bracelet, straps and fit
+The two systems Cartier added in 2018 are a real advantage, and worth testing on any watch you buy.
+
+- **QuickSwitch.** A button on the back of the case releases the bracelet or strap. Most new Santos de Cartier watches come with a second strap, often leather or alligator. On a pre-owned watch, ask whether the extra strap is included; it is part of the full set.
+- **SmartLink.** Each link carries a small push-button screw system that lets you remove links without a watchmaker. Ask for all removed links. A Santos sold without its spare links can be hard to size up later.
+
+## What to check on a pre-owned Santos
+The Santos is a heavily copied design. Exposed screws, Roman numerals and a blue crown stone are easy to imitate from a distance and much harder to get right up close.
+
+1. **Reference, serial and papers.** The reference (for example WSSA0029 for the medium in steel with a silver dial) and the serial are engraved on the caseback. Both should match the warranty card. Read [what box and papers really prove](/guides/box-and-papers-explained).
+2. **Bezel and bracelet screws.** The screw heads should be crisp, evenly set and undamaged. Burred slots point to work done with the wrong tools, and on a genuine watch the screws on the bezel are part of the design, not loose decoration.
+3. **Dial printing.** Under a loupe the Roman numerals and the railroad minute track should be sharp, evenly spaced and perfectly aligned. Cartier often hides a tiny "Cartier" signature inside one of the numerals; it should be clean and legible, not a smudge.
+4. **Crown and stone.** The crown carries a blue faceted synthetic spinel. It should be set straight and secure, with no chips, and the crown should screw in and out smoothly.
+5. **QuickSwitch and SmartLink.** Release and refit the bracelet and a strap. Both should click home firmly with no play. A worn or bent QuickSwitch bar is a sign of rough use.
+6. **Polishing.** The Santos alternates brushed surfaces with polished bevels on the case and bezel. Heavy polishing softens those edges and can thin the bezel around the screws. Ask whether the watch has been polished and look at it under light.
+7. **Movement and timing.** The medium and large use the automatic calibre 1847 MC. A watchmaker should open the caseback, confirm the movement and check timing and power reserve. With a 100 m rating, a pressure test after any opening is essential.
+
+Every watch we list goes through these checks with a watchmaker; see [how we authenticate](/authenticity).
+
+## New or pre-owned?
+Unlike some steel sports watches, the Santos de Cartier is generally available new, so there is less pressure to pay over the odds. A new watch comes with the full manufacturer warranty and a fresh set; a pre-owned one can make sense if it is a discontinued dial, a two-tone or gold version, or an older Santos 100 or Galbée that is no longer made. Either way, the papers, the spare links and the second strap are part of what you are buying, so confirm them before you pay. If you are also considering a Cartier dress watch, the [Tank Must, Large](/watch/cartier-tank-must-large-new) is the natural comparison.
+
+## Buying a Santos from us
+Browse all [Cartier watches](/brands/cartier) and our [new watches](/new). Delivery to the US and Canada is free, insured and signed for, and Canadian buyers can read [how duty and tax work](/canada). Payment is by crypto (BTC, ETH, USDT, USDC) or bank wire; see [how to pay](/how-to-pay). Want a live video of a specific watch, or looking for a Santos size or dial we do not list? [Contact us](/contact) and tell us what you are after.`,
+    faq: [
+      ["Which Cartier Santos size should I buy?", "The medium (about 35 mm wide) fits most wrists and has no date. The large (about 40 mm wide) adds a date and more presence. Because the case is square, both wear larger than a round watch of the same width, so check lug-to-lug length on your wrist."],
+      ["What is the difference between the Santos 100 and the Santos de Cartier?", "The Santos 100 is the earlier anniversary model with a larger, more sculpted case, usually on leather. The Santos de Cartier, from 2018, has a slimmer integrated bracelet, the QuickSwitch strap system and SmartLink bracelet sizing."],
+      ["Can I change the strap on a Santos de Cartier myself?", "Yes. QuickSwitch lets you release the bracelet or strap with a button on the back of the case, and SmartLink lets you remove bracelet links without tools. Keep the removed links and any spare strap."],
+      ["Which movement is in the Santos de Cartier?", "The medium and large models use Cartier's automatic calibre 1847 MC. The small model is quartz."],
+    ],
+  },
 ];
 export const GUIDE_BY_SLUG = new Map(GUIDES.map((g) => [g.slug, g]));
