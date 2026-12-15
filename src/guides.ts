@@ -40,7 +40,7 @@ The simplest protection is a seller who opens the watch, puts the result in writ
   },
   {
     slug: "buying-a-luxury-watch-with-crypto",
-    title: "Buying a Luxury Watch With Crypto: How It Works and How to Stay Safe",
+    title: "Buying a Rolex or Luxury Watch With Crypto: A Safe How-To",
     description: "How paying for a Rolex, Patek Philippe or Omega with Bitcoin, Ethereum, USDT or USDC works, how the amount is set, and the checks that keep your payment safe.",
     published: "2026-11-25",
     updated: "2026-12-10",
@@ -91,7 +91,7 @@ Browse [new watches](/new) and [pre-owned watches](/pre-owned), add one to your 
   },
   {
     slug: "box-and-papers-explained",
-    title: "Box and Papers Explained: Does a Full Set Matter When Buying a Watch?",
+    title: "Box and Papers Explained: Does a Full Set Matter on a Watch?",
     description: "What box and papers means for a pre-owned Rolex, Omega or Patek Philippe, why a full set holds value, and what to check before paying more for one.",
     published: "2026-11-25",
     updated: "2026-12-10",
@@ -139,7 +139,7 @@ Every listing states whether the watch comes with box and papers, papers only or
   },
   {
     slug: "buying-a-luxury-watch-from-the-us-in-canada",
-    title: "Buying a Luxury Watch From the US in Canada: Shipping, Duties and GST/HST",
+    title: "Buying a Luxury Watch From the US in Canada: Duties and GST/HST",
     description: "What Canadian buyers should know when ordering a Rolex, Omega or Cartier from a US dealer: insured shipping, customs paperwork, duties, GST/HST and returns.",
     published: "2026-11-25",
     keyword: "buy luxury watch canada",
