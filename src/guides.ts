@@ -201,7 +201,7 @@ For most buyers who want a modern Submariner to wear every day, this is the refe
 ### The no-date models: 14060, 114060 and 124060
 - **14060 / 14060M:** the slim 40 mm no-date with an aluminium bezel, made until the early 2010s.
 - **114060:** the no-date version of the maxi-case generation, with a ceramic bezel.
-- **124060:** the current 41 mm no-date, with the calibre 3230 and about 70 hours of reserve.
+- **124060:** the current 41 mm no-date, with the calibre 3230 and about 70 hours of reserve. We source the [Submariner 124060](/watch/rolex-submariner-124060) to order.
 If you want the cleanest look and a slightly lighter watch, these are worth comparing side by side with the Date versions.
 
 ## What to check on a pre-owned Submariner
@@ -464,7 +464,7 @@ Use our [10 checks for buying a pre-owned Rolex online](/guides/where-to-buy-a-p
 Officially, Rolex does not run a public waiting list. Each authorized dealer receives an allocation of watches and decides who is offered them. Many dealers keep an "interest list" for the most wanted references, and they tend to favor clients with a purchase history. That is why waits for some models are long and hard to predict, and why two dealers in the same city can give very different answers.
 
 ## Which models are hardest to get
-Demand changes, but the models most often in short supply at retail are the steel sports references: the Cosmograph Daytona, GMT-Master II, Submariner and Explorer II, and some Datejust and Oyster Perpetual dial colors. Precious-metal models and less fashionable dials are usually easier.
+Demand changes, but the models most often in short supply at retail are the steel sports references: the Cosmograph Daytona, GMT-Master II, Submariner and Explorer II, and some Datejust and Oyster Perpetual dial colors. Precious-metal models and less fashionable dials are usually easier. If you are after one of these, we can source it to order: for example the left-handed [GMT-Master II 126720VTNR](/watch/rolex-gmt-master-ii-126720vtnr), the [Explorer 124270](/watch/rolex-explorer-36-124270) or the [Oyster Perpetual 41 124300](/watch/rolex-oyster-perpetual-41-124300) in the dial color you want.
 
 ## Ways to improve your chances at a dealer
 - Ask for more than one reference, and be open on dial color.
@@ -539,7 +539,7 @@ In 2021 Omega updated the Moonwatch with the manual-winding **calibre 3861**, a 
 ### Hesalite or sapphire?
 The 3861 Moonwatch comes in two main steel versions:
 - **Hesalite crystal with a solid caseback**: the closest to the watch worn on the Moon. Hesalite is acrylic; it can scratch, but light scratches polish out, and it does not shatter.
-- **Sapphire crystal front and back**: scratch-resistant and with a display caseback that shows the movement.
+- **Sapphire crystal front and back**: scratch-resistant and with a display caseback that shows the movement. See the [Moonwatch sapphire 310.30.42.50.01.002](/watch/omega-speedmaster-moonwatch-sapphire-310-30-42-50-01-002), which we source to order.
 Neither is better; it comes down to whether you want history or the view of the calibre.
 
 ## Earlier Moonwatches you will see pre-owned
@@ -1667,9 +1667,9 @@ Browse [Audemars Piguet watches](/brands/audemars-piguet) and our full [pre-owne
 Several very different watches carry the Santos name. Knowing which one a listing describes is the first step.
 
 - **Santos de Cartier (2018 onward).** The current collection and the one most buyers mean. Square case with rounded corners, a bezel with eight exposed screws, an integrated bracelet that also carries screws, and two practical systems: **QuickSwitch** for changing bracelet and strap without tools, and **SmartLink** for adjusting the bracelet length yourself.
-- **Santos 100 (2000s and 2010s).** Launched for the 100th anniversary of the original design. A larger, more sculpted case, usually on a leather strap, with an automatic movement. Popular pre-owned, and a different watch from the current Santos de Cartier.
+- **Santos 100 (2000s and 2010s).** Launched for the 100th anniversary of the original design. A larger, more sculpted case, usually on a leather strap, with an automatic movement. Popular pre-owned, and a different watch from the current Santos de Cartier. We source the steel [Santos 100 Large W20073X8](/watch/cartier-santos-100-large-w20073x8) to order.
 - **Santos Galbée (late 1980s to 2000s).** "Galbée" means curved: a slimmer case shaped to the wrist, often in steel and gold, in quartz and automatic versions. A classic vintage-style choice.
-- **Santos-Dumont.** The dressier, thinner branch of the family, with a plain bezel and a leather strap, in quartz or hand-wound versions. Closer to a dress watch than a daily sports watch.
+- **Santos-Dumont.** The dressier, thinner branch of the family, with a plain bezel and a leather strap, in quartz or hand-wound versions. Closer to a dress watch than a daily sports watch. See the hand-wound [Santos-Dumont Extra-Large WSSA0032](/watch/cartier-santos-dumont-extra-large-wssa0032).
 
 The rest of this guide focuses on the current Santos de Cartier, because that is where most pre-owned and new buyers start.
 
@@ -1683,11 +1683,11 @@ A compact quartz model with no date. It suits slim wrists and buyers who want th
 The sweet spot for many wrists. Automatic calibre 1847 MC, no date, rated to 100 m. Our [Santos de Cartier Medium WSSA0029](/watch/cartier-santos-de-cartier-medium-new) is the steel version with a silvered opaline dial and Roman numerals. If you are between sizes, try the medium first: the lug-to-lug length matters more than the width on a square watch.
 
 ### Large (about 40 mm wide)
-The same design with more presence and a date window at 6 o'clock. Most of the bolder dial colors and special versions arrive in the large size first. On wrists under about 7 inches it can overhang, so check the length, not just the width.
+The same design with more presence and a date window at 6 o'clock. Most of the bolder dial colors and special versions arrive in the large size first. On wrists under about 7 inches it can overhang, so check the length, not just the width. We source the steel [Santos de Cartier Large WSSA0018](/watch/cartier-santos-de-cartier-large-wssa0018) to order, pre-owned or new.
 
 ## Steel, two-tone or gold
 - **Steel** is the most versatile and the most common on the pre-owned market. Silver, blue and green dials are the usual choices.
-- **Steel and gold** is the version closest to the 1978 Santos de Cartier, which made the screwed bezel famous. It dresses up more easily, but the gold bezel and links show wear sooner than steel.
+- **Steel and gold** is the version closest to the 1978 Santos de Cartier, which made the screwed bezel famous. It dresses up more easily, but the gold bezel and links show wear sooner than steel. Ask about the [two-tone Santos Large W2SA0009](/watch/cartier-santos-de-cartier-large-two-tone-w2sa0009) (the medium two-tone is W2SA0016).
 - **Solid gold** models are heavy, quiet and much harder to find pre-owned in good condition. Check the hallmarks and the reference against the papers.
 
 ## Bracelet, straps and fit
@@ -1710,7 +1710,7 @@ The Santos is a heavily copied design. Exposed screws, Roman numerals and a blue
 Every watch we list goes through these checks with a watchmaker; see [how we authenticate](/authenticity).
 
 ## New or pre-owned?
-Unlike some steel sports watches, the Santos de Cartier is generally available new, so there is less pressure to pay over the odds. A new watch comes with the full manufacturer warranty and a fresh set; a pre-owned one can make sense if it is a discontinued dial, a two-tone or gold version, or an older Santos 100 or Galbée that is no longer made. Either way, the papers, the spare links and the second strap are part of what you are buying, so confirm them before you pay. If you are also considering a Cartier dress watch, the [Tank Must, Large](/watch/cartier-tank-must-large-new) is the natural comparison.
+Unlike some steel sports watches, the Santos de Cartier is generally available new, so there is less pressure to pay over the odds. A new watch comes with the full manufacturer warranty and a fresh set; a pre-owned one can make sense if it is a discontinued dial, a two-tone or gold version, or an older Santos 100 or Galbée that is no longer made. Either way, the papers, the spare links and the second strap are part of what you are buying, so confirm them before you pay. If you are also considering a Cartier dress watch, the [Tank Must, Large](/watch/cartier-tank-must-large-new) is the natural comparison; on a bracelet, look at the [Tank Française Medium WSTA0074](/watch/cartier-tank-francaise-medium-wsta0074), and for a round Cartier, the [Ballon Bleu 40 mm WSBB0040](/watch/cartier-ballon-bleu-de-cartier-40mm-wsbb0040).
 
 ## Buying a Santos from us
 Browse all [Cartier watches](/brands/cartier) and our [new watches](/new). Delivery to the US and Canada is free, insured and signed for, and Canadian buyers can read [how duty and tax work](/canada). Payment is by crypto (BTC, ETH, USDT, USDC) or bank wire; see [how to pay](/how-to-pay). Want a live video of a specific watch, or looking for a Santos size or dial we do not list? [Contact us](/contact) and tell us what you are after.`,

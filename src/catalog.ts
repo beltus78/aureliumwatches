@@ -10,14 +10,29 @@ export type Look = {
   subdials?: 0 | 2 | 3; date?: boolean; hands?: "sword" | "mercedes" | "dauphine" | "leaf"; accent?: string;
 };
 export type Condition = "new" | "preowned";
-export type Watch = {
-  slug: string; brand: string; model: string; ref: string; year: number; cond: Condition;
-  grade?: "Unworn" | "Excellent" | "Very good"; set: "Box & papers" | "Papers only" | "Watch only";
-  price: number; // USD
+type WatchBase = {
+  slug: string; brand: string; model: string; ref: string;
   caseMm: number; material: string; movement: string; dial: string; bracelet: string; water: string; power?: string;
   blurb: string; look: Look; featured?: boolean; sold?: boolean;
   checks?: string[]; // reference-level "what to check" points shown on the product page (facts about the reference, not the sample piece)
+  guides?: [string, string][]; // optional [href, label] links to related guides, shown on the product page
 };
+/** A listed piece with a known price: can be added to the bag and bought. */
+export type StockWatch = WatchBase & {
+  cond: Condition; year: number; grade?: "Unworn" | "Excellent" | "Very good"; set: "Box & papers" | "Papers only" | "Watch only";
+  price: number; // USD
+  priceOnRequest?: false;
+};
+/** A reference we source to order: no price, year or set until quoted. Never purchasable online — the page routes to an inquiry. */
+export type OrderWatch = WatchBase & {
+  cond: "order"; priceOnRequest: true; price?: undefined; year?: undefined; grade?: undefined; set?: undefined;
+  title?: string; // optional custom <title> (≤ 65 chars)
+  meta: string; // meta description (140–160 chars)
+};
+export type Watch = StockWatch | OrderWatch;
+export const onRequest = (w: Watch): w is OrderWatch => w.priceOnRequest === true;
+/** True only for listed, unsold watches with a real price — the only ones checkout accepts. */
+export const purchasable = (w: Watch | undefined): w is StockWatch => !!w && !w.sold && !onRequest(w) && typeof w.price === "number" && Number.isFinite(w.price) && w.price > 0;
 
 export const BRANDS = [
   { slug: "rolex", name: "Rolex", line: "Submariner, Datejust, GMT-Master II, Daytona and Day-Date — pre-owned with box and papers where available." },
@@ -97,28 +112,128 @@ const W: Watch[] = [
     caseMm: 41, material: "Steel and 18k Sedna gold", movement: "Automatic, calibre 8900", dial: "Silver, diamond indexes", bracelet: "Two-tone steel and Sedna gold", water: "50 m", power: "60 hours",
     blurb: "Two-tone Constellation with Sedna gold bezel and diamond hour markers, 2022 papers.",
     look: { shape: "round", metal: "twotone", dial: "#e7e2d8", bezel: "plain", strap: "jubilee", date: true, hands: "dauphine" } },
+  // ---- Sourced to order (price on request). Real references, no price, year or stock claim: the page routes to an inquiry. ----
+  { slug: "cartier-santos-de-cartier-large-wssa0018", brand: "Cartier", model: "Santos de Cartier Large", ref: "WSSA0018", cond: "order", priceOnRequest: true,
+    meta: "Cartier Santos de Cartier Large WSSA0018 in steel: 39.8 mm, calibre 1847 MC, date, QuickSwitch. Sourced pre-owned or new for US & Canada. Price on request.",
+    caseMm: 39.8, material: "Steel, sapphire crystal", movement: "Automatic, calibre 1847 MC", dial: "Silvered opaline, Roman numerals, blued-steel sword hands, date", bracelet: "Steel bracelet with QuickSwitch and SmartLink, plus a leather strap", water: "100 m", power: "About 42 hours",
+    blurb: "The Santos de Cartier Large WSSA0018 is the steel, silver-dial version of the large Santos: 39.8 mm across, about 9.4 mm thick, with the exposed bezel screws, Roman numerals and the faceted blue spinel crown that define the line since the 2018 relaunch. Unlike the medium, the large adds a date window at 6 o'clock.\n\nInside is Cartier's automatic calibre 1847 MC. The steel bracelet uses QuickSwitch, so it swaps for the supplied leather strap in seconds, and SmartLink, so links come out without a tool. It suits wrists of roughly 7 inches and up; on smaller wrists, compare it with the medium WSSA0029.\n\nWe source the WSSA0018 to order, pre-owned or new. When you ask, tell us whether you want a full set (box, papers, spare links, second strap), the latest year you would accept, and your delivery state or province. We reply with the pieces we can offer, photos and a written price.",
+    look: { shape: "square", metal: "steel", dial: "#e9e6de", bezel: "plain", strap: "oyster", date: true, hands: "sword", accent: "#22345e" },
+    checks: ["Reference WSSA0018 and the serial are engraved on the caseback; both must match the papers.", "Large size has a date at 6 o'clock; a large Santos without a date is a different reference.", "QuickSwitch: the button under the case releases the bracelet cleanly, and the strap clicks back in with no play.", "SmartLink: ask for every removed link, plus the second (leather) strap that completes the set.", "Bezel screws sit straight and undamaged; burred or misaligned screws suggest careless work."],
+    guides: [["/guides/cartier-santos-buying-guide", "Cartier Santos buying guide"], ["/guides/box-and-papers-explained", "Box and papers explained"]] },
+  { slug: "cartier-santos-de-cartier-large-two-tone-w2sa0009", brand: "Cartier", model: "Santos de Cartier Large Two-Tone", ref: "W2SA0009", cond: "order", priceOnRequest: true,
+    meta: "Two-tone Cartier Santos de Cartier Large W2SA0009, steel and 18k yellow gold, calibre 1847 MC with date. Sourced for US & Canada buyers. Price on request.",
+    caseMm: 39.8, material: "Steel and 18k yellow gold (gold bezel), sapphire crystal", movement: "Automatic, calibre 1847 MC", dial: "Silvered opaline, Roman numerals, blued-steel sword hands, date", bracelet: "Steel bracelet with yellow gold screws (QuickSwitch, SmartLink), plus a leather strap", water: "100 m", power: "About 42 hours",
+    blurb: "The two-tone Santos is the version closest to the 1978 Santos de Cartier that made the screwed bezel famous. Reference W2SA0009 is the large model: a steel case with an 18k yellow gold bezel, gold screws on the steel bracelet, a silvered opaline dial with Roman numerals and a date at 6 o'clock.\n\nIt runs on the automatic calibre 1847 MC and has the same QuickSwitch strap change and SmartLink tool-free sizing as the steel large, and comes with a second leather strap. The medium two-tone is W2SA0016 (no date, about 35 mm wide) if you prefer a smaller fit.\n\nGold wears faster than steel, so on a pre-owned piece we look closely at the bezel edges and the gold screws. We source the W2SA0009 pre-owned or new: tell us your preferred size, the set you need and your budget, and we reply with photos and a written price.",
+    look: { shape: "square", metal: "twotone", dial: "#e9e6de", bezel: "plain", strap: "oyster", date: true, hands: "sword", accent: "#22345e" },
+    checks: ["W2SA0009 is the large two-tone with date; the medium two-tone is W2SA0016 (no date).", "Check the yellow gold bezel for dents and heavy polishing that rounds its edges.", "Gold screws on the bracelet should sit flush and undamaged.", "Ask for all SmartLink links and the leather strap that completes the set."],
+    guides: [["/guides/cartier-santos-buying-guide", "Cartier Santos buying guide"]] },
+  { slug: "cartier-santos-dumont-extra-large-wssa0032", brand: "Cartier", model: "Santos-Dumont Extra-Large", ref: "WSSA0032", cond: "order", priceOnRequest: true,
+    meta: "Cartier Santos-Dumont Extra-Large WSSA0032: steel, 46.6 × 33.9 mm, hand-wound calibre 430 MC, 7.5 mm thin. Sourced for US & Canada. Price on request.",
+    caseMm: 46.6, material: "Steel, 46.6 × 33.9 mm, 7.5 mm thick, sapphire crystal", movement: "Hand-wound, calibre 430 MC", dial: "Silver, Roman numerals", bracelet: "Navy blue alligator leather, steel pin buckle", water: "30 m",
+    blurb: "The Santos-Dumont is the slim, strap-only branch of the Santos family, named after the aviator Alberto Santos-Dumont. The Extra-Large WSSA0032 is the steel version with a silver Roman-numeral dial on a navy blue alligator strap.\n\nThe case measures 46.6 × 33.9 mm but only 7.5 mm thick, because it uses the hand-wound calibre 430 MC rather than an automatic. That makes it a dress watch first: it slides under a cuff, needs winding every day or two, and is rated to 30 m, so keep it away from swimming. A smaller Large model (WSSA0046) also exists if the XL is too long for your wrist.\n\nWe source the WSSA0032 pre-owned or new. When you ask, tell us your wrist size, whether you need the original strap and buckle, and your delivery state or province. We reply with what we can offer, photos and a written price.",
+    look: { shape: "rect", metal: "steel", dial: "#ecebe6", bezel: "plain", strap: "leather", strapColor: "#1b2a4a", hands: "sword", accent: "#22345e" },
+    guides: [["/guides/cartier-santos-buying-guide", "Cartier Santos buying guide"]] },
+  { slug: "cartier-santos-100-large-w20073x8", brand: "Cartier", model: "Santos 100 Large", ref: "W20073X8", cond: "order", priceOnRequest: true,
+    meta: "Cartier Santos 100 Large W20073X8 in steel: automatic calibre 049, 100 m, silver Roman dial. Sourced pre-owned or new for US & Canada. Price on request.",
+    caseMm: 38, material: "Steel, about 38 mm wide and 51 mm lug to lug, sapphire crystal", movement: "Automatic, Cartier calibre 049, no date", dial: "Silver, Roman numerals, luminous sword hands", bracelet: "Leather strap with steel deployant clasp", water: "100 m",
+    blurb: "The Santos 100 was introduced for the centenary of the original 1904 Santos and became one of Cartier's best-known sports watches before the 2018 Santos de Cartier replaced it. The W20073X8 is the large steel model: a broad, curved case about 38 mm wide and 51 mm lug to lug, a silver dial with Roman numerals, luminous sword hands and no date.\n\nIt runs on the automatic Cartier calibre 049 and is rated to 100 m. Most examples are found on a leather strap with a deployant clasp; the bolder case wears larger than its width suggests.\n\nBecause the line is no longer made, most pieces are pre-owned, so service history matters. When you ask, tell us the set you want (box, papers, service records), the strap you prefer and your budget. We reply with available pieces, photos and a written price.",
+    look: { shape: "square", metal: "steel", dial: "#e7e5df", bezel: "plain", strap: "leather", strapColor: "#151515", hands: "sword", accent: "#22345e" },
+    guides: [["/guides/cartier-santos-buying-guide", "Cartier Santos buying guide"], ["/guides/box-and-papers-explained", "Box and papers explained"]] },
+  { slug: "cartier-tank-francaise-medium-wsta0074", brand: "Cartier", model: "Tank Française Medium", ref: "WSTA0074", cond: "order", priceOnRequest: true,
+    meta: "Cartier Tank Française Medium WSTA0074: steel, 32 × 27 mm, quartz, integrated steel bracelet (2023 relaunch). Sourced for US & Canada. Price on request.",
+    caseMm: 32, material: "Steel, 32 × 27 mm, 7.1 mm thick, sapphire crystal", movement: "Quartz", dial: "Silvered, applied Roman numerals", bracelet: "Integrated steel bracelet", water: "30 m",
+    blurb: "The Tank Française is the Tank on a bracelet: a curved rectangular case that flows straight into a chain-style steel bracelet. Cartier relaunched it in 2023 with a slimmer case, a single-piece end link and redesigned links, and the WSTA0074 is the medium steel quartz model from that range.\n\nThe case is 32 × 27 mm and 7.1 mm thick, with a silvered dial, applied Roman numerals and sapphire crystal, rated to 30 m. Quartz means no winding and very little upkeep, which makes it an easy everyday watch. The same 2023 line includes a small quartz (WSTA0065) and a large automatic (WSTA0067); earlier Tank Française references from before 2023 are also around pre-owned.\n\nWe source the WSTA0074 pre-owned or new. Tell us your wrist size, the set you want and your delivery state or province, and we reply with photos and a written price.",
+    look: { shape: "rect", metal: "steel", dial: "#eceae3", bezel: "plain", strap: "oyster", hands: "sword", accent: "#22345e" },
+    guides: [["/guides/cartier-santos-buying-guide", "Cartier Santos buying guide"]] },
+  { slug: "cartier-ballon-bleu-de-cartier-40mm-wsbb0040", brand: "Cartier", model: "Ballon Bleu de Cartier 40 mm", ref: "WSBB0040", cond: "order", priceOnRequest: true,
+    meta: "Cartier Ballon Bleu de Cartier 40 mm WSBB0040: steel, automatic calibre 1847 MC, silver dial, steel bracelet. Sourced for US & Canada. Price on request.",
+    caseMm: 40, material: "Steel, sapphire crystal", movement: "Automatic, calibre 1847 MC", dial: "Silver, Roman numerals", bracelet: "Steel bracelet, folding clasp", water: "30 m", power: "About 42 hours",
+    blurb: "The Ballon Bleu is Cartier's round watch, recognizable by the blue cabochon crown sheltered inside a curved guard on the side of the case. The WSBB0040 is the 40 mm steel version introduced in 2021, sitting between the smaller sizes and the earlier 42 mm (W69012Z4).\n\nIt uses the automatic calibre 1847 MC, the same in-house movement as the current Santos de Cartier, with a silver Roman-numeral dial and a steel bracelet with folding clasp. Water resistance is 30 m, so treat it as a dress-sport watch rather than a swimmer. At 40 mm it suits most wrists that find the 42 mm too large.\n\nWe source the WSBB0040 pre-owned or new, and other Ballon Bleu sizes on request. Tell us the size, dial and set you want and your delivery state or province, and we reply with photos and a written price.",
+    look: { shape: "round", metal: "steel", dial: "#e9e7e1", bezel: "plain", strap: "oyster", hands: "sword", accent: "#22345e" },
+    guides: [["/guides/cartier-santos-buying-guide", "Cartier Santos buying guide"]] },
+  { slug: "rolex-explorer-36-124270", brand: "Rolex", model: "Explorer 36", ref: "124270", cond: "order", priceOnRequest: true,
+    meta: "Rolex Explorer 124270: 36 mm Oystersteel, calibre 3230, 3-6-9 black dial, 100 m. Sourced pre-owned or new, authenticated for US & Canada. Price on request.",
+    caseMm: 36, material: "Oystersteel", movement: "Automatic, calibre 3230", dial: "Black, Chromalight 3-6-9 numerals", bracelet: "Oyster, Oysterlock clasp with Easylink extension", water: "100 m", power: "About 70 hours",
+    blurb: "The Explorer 124270, introduced in 2021, returned the Explorer to its original 36 mm size. It is the most understated Rolex sports model: a smooth-bezel Oystersteel case, a black dial with the Explorer's 3, 6 and 9 numerals and Chromalight luminous markers, and no date.\n\nInside is the calibre 3230 with about 70 hours of reserve. The Oyster bracelet has the Oysterlock safety clasp with the Easylink 5 mm extension, and the case is rated to 100 m. It replaced the 39 mm 214270; if you want a larger case, ask us about the 40 mm Explorer as well.\n\nWe source the 124270 pre-owned or new and authenticate every piece before it ships. When you ask, tell us the latest year you would accept, whether you need box and papers, and your delivery state or province. We reply with available pieces, photos and a written price.",
+    look: { shape: "round", metal: "steel", dial: "#0c0d10", bezel: "plain", strap: "oyster", hands: "mercedes" },
+    checks: ["Calibre 3230 (no date) with about 70 hours of reserve.", "36 mm case; the earlier 214270 is 39 mm.", "Serial on the rehaut at 6 o'clock and reference between the lugs must match the warranty card.", "Check the Oysterlock clasp locks firmly and the Easylink extension opens and closes smoothly."],
+    guides: [["/guides/is-a-pre-owned-rolex-worth-it", "Is a pre-owned Rolex worth it?"], ["/guides/rolex-waitlist-how-to-get-a-rolex-without-waiting", "Getting a Rolex without the waitlist"]] },
+  { slug: "rolex-oyster-perpetual-41-124300", brand: "Rolex", model: "Oyster Perpetual 41", ref: "124300", cond: "order", priceOnRequest: true,
+    meta: "Rolex Oyster Perpetual 41 124300: Oystersteel, calibre 3230, smooth bezel, 100 m, choice of dial colors. Sourced for US & Canada buyers. Price on request.",
+    caseMm: 41, material: "Oystersteel, smooth bezel", movement: "Automatic, calibre 3230", dial: "Several colors made — tell us which you want", bracelet: "Oyster, Oysterclasp with Easylink extension", water: "100 m", power: "About 70 hours",
+    blurb: "The Oyster Perpetual 41 (reference 124300) is the simplest modern Rolex: time only, no date, a smooth bezel and a 41 mm Oystersteel case. Launched in 2020, it has the calibre 3230 with about 70 hours of reserve and is rated to 100 m.\n\nThe reference covers several dial colors, from silver, black and bright blue to green and the bolder lacquer colors, and the dial is what most buyers choose by. Availability differs between dials, so tell us which one you want, or your top two, rather than asking for the reference alone.\n\nWe source the 124300 pre-owned or new and authenticate every piece. When you ask, include the dial color, the set you need (box and papers or watch only), the latest year you would accept and your delivery state or province. We reply with what we can offer, photos and a written price.",
+    look: { shape: "round", metal: "steel", dial: "#1d3f7a", bezel: "plain", strap: "oyster", hands: "dauphine" },
+    checks: ["Calibre 3230 with about 70 hours of reserve; no date, so no cyclops on the crystal.", "The dial color is part of the reference suffix: check it against the warranty card.", "Serial on the rehaut at 6 o'clock must match the papers."],
+    guides: [["/guides/is-a-pre-owned-rolex-worth-it", "Is a pre-owned Rolex worth it?"], ["/guides/how-to-tell-if-a-rolex-is-real", "How to tell if a Rolex is real"]] },
+  { slug: "rolex-gmt-master-ii-126720vtnr", brand: "Rolex", model: "GMT-Master II", ref: "126720VTNR", cond: "order", priceOnRequest: true,
+    meta: "Rolex GMT-Master II 126720VTNR, the left-handed green and black \"Sprite\": 40 mm, calibre 3285. Sourced for US & Canada buyers. Price on request.",
+    caseMm: 40, material: "Oystersteel, green and black Cerachrom bezel, crown on the left", movement: "Automatic GMT, calibre 3285", dial: "Black, date", bracelet: "Oyster (-0001) or Jubilee (-0002), Oysterlock with Easylink", water: "100 m", power: "About 70 hours",
+    blurb: "The 126720VTNR, launched in 2022, is the GMT-Master II built for the right wrist: the crown and crown guard sit on the left of the case, and the date window moves to 9 o'clock. Collectors call it the \"Sprite\" or \"Destro\" for its green and black Cerachrom 24-hour bezel.\n\nIt runs on the calibre 3285 with about 70 hours of reserve and an independently jumping local hour hand, so you can change time zones without stopping the watch. The 40 mm Oystersteel case is rated to 100 m. It was made on both the Oyster bracelet (-0001) and the Jubilee (-0002); tell us which you prefer.\n\nWe source the 126720VTNR pre-owned or new and authenticate each piece. When you ask, tell us the bracelet, the latest year you would accept, whether you need box and papers, and your delivery state or province. We reply with photos and a written price.",
+    look: { shape: "round", metal: "steel", dial: "#0b0c0f", bezel: "bicolor", bezelColor: "#1f5a3a", bezelColor2: "#111317", strap: "oyster", date: true, hands: "mercedes", accent: "#2f8a4f" },
+    checks: ["Crown and crown guard on the left side of the case; date window at 9 o'clock.", "Green and black Cerachrom 24-hour bezel turns both ways with firm clicks.", "Calibre 3285: the local hour hand jumps in one-hour steps without stopping the watch.", "Reference suffix -0001 (Oyster) or -0002 (Jubilee) should match the bracelet and the warranty card."],
+    guides: [["/guides/how-to-tell-if-a-rolex-is-real", "How to tell if a Rolex is real"], ["/guides/where-to-buy-a-pre-owned-rolex-online-safely", "Where to buy a pre-owned Rolex safely"]] },
+  { slug: "rolex-submariner-124060", brand: "Rolex", model: "Submariner", ref: "124060", cond: "order", priceOnRequest: true,
+    meta: "Rolex Submariner no-date 124060: 41 mm Oystersteel, calibre 3230, black Cerachrom bezel, 300 m. Sourced pre-owned or new for US & Canada. Price on request.",
+    caseMm: 41, material: "Oystersteel, black Cerachrom bezel", movement: "Automatic, calibre 3230", dial: "Black, Chromalight luminous", bracelet: "Oyster, Oysterlock with Glidelock extension", water: "300 m", power: "About 70 hours",
+    blurb: "The 124060 is the current Submariner without a date, launched in 2020 alongside the 126610LN. It is the purest version of the dive watch: a 41 mm Oystersteel case, a black Cerachrom unidirectional bezel, a black dial with Chromalight markers and no cyclops on the crystal.\n\nIt runs on the calibre 3230 with about 70 hours of reserve and is rated to 300 m. The Oyster bracelet has the Glidelock clasp, which extends in small steps without tools, useful over a wetsuit or on a hot day. It replaced the 40 mm 114060.\n\nWe source the 124060 pre-owned or new and authenticate every piece. When you ask, tell us the latest year you would accept, whether you need box and papers, and your delivery state or province. We reply with available pieces, photos and a written price. If you want the date version, see our 126610LN listing.",
+    look: { shape: "round", metal: "steel", dial: "#0b0c0f", bezel: "dive", bezelColor: "#111317", strap: "oyster", hands: "mercedes" },
+    checks: ["Calibre 3230 (no date); a 3130 inside means the older 114060.", "41 mm case with slimmer lugs than the 40 mm 114060.", "Black Cerachrom bezel turns one way only, 120 clicks, aligned with the minute markers.", "Serial on the rehaut at 6 o'clock must match the warranty card."],
+    guides: [["/guides/rolex-submariner-buying-guide", "Rolex Submariner buying guide"], ["/guides/how-to-tell-if-a-rolex-is-real", "How to tell if a Rolex is real"]] },
+  { slug: "omega-speedmaster-moonwatch-sapphire-310-30-42-50-01-002", brand: "Omega", model: "Speedmaster Moonwatch Professional Sapphire", ref: "310.30.42.50.01.002", cond: "order", priceOnRequest: true,
+    title: "Omega Speedmaster Moonwatch Sapphire 310.30.42.50.01.002",
+    meta: "Omega Speedmaster Moonwatch 310.30.42.50.01.002 \"sapphire sandwich\": 42 mm, manual calibre 3861, display back. Sourced for US & Canada. Price on request.",
+    caseMm: 42, material: "Stainless steel, aluminium tachymeter bezel, sapphire crystal and sapphire caseback", movement: "Manual-wind chronograph, Co-Axial Master Chronometer calibre 3861", dial: "Black step dial", bracelet: "Stainless steel bracelet", water: "50 m", power: "About 50 hours",
+    blurb: "The 310.30.42.50.01.002 is the \"sapphire sandwich\" Moonwatch: the same 42 mm case, black step dial and hand-wound calibre 3861 as the Hesalite 310.30.42.50.01.001, but with a scratch-resistant sapphire crystal on the front and a sapphire display caseback that shows the movement.\n\nThe trade-off is mostly a matter of taste. Hesalite is the material flown to the Moon and gives the dial a warmer, domed look; sapphire resists scratches and lets you see the 3861 at work. Both are rated to 50 m and run about 50 hours on a full wind.\n\nWe source the .002 pre-owned or new, with box and warranty card where available. When you ask, tell us the bracelet or strap you prefer, the latest year you would accept and your delivery state or province, and we reply with photos and a written price. Compare it with our Hesalite Moonwatch listing.",
+    look: { shape: "round", metal: "steel", dial: "#0e0f12", bezel: "tachy", bezelColor: "#0c0c0e", strap: "oyster", subdials: 3, hands: "sword" },
+    checks: ["Sapphire crystal at the front and a sapphire display caseback; the .001 has Hesalite and a solid back.", "Calibre 3861 is hand-wound: wind it fully and check the chronograph starts, stops and resets to zero.", "The reference and serial on the papers must match the watch."],
+    guides: [["/guides/omega-speedmaster-moonwatch-buying-guide", "Omega Speedmaster Moonwatch buying guide"]] },
+  { slug: "omega-seamaster-diver-300m-black-210-30-42-20-01-001", brand: "Omega", model: "Seamaster Diver 300M Black", ref: "210.30.42.20.01.001", cond: "order", priceOnRequest: true,
+    meta: "Omega Seamaster Diver 300M 210.30.42.20.01.001 with black ceramic dial and bezel, calibre 8800, 42 mm. Sourced for US & Canada. Price on request.",
+    caseMm: 42, material: "Stainless steel, black ceramic bezel", movement: "Automatic, Co-Axial Master Chronometer calibre 8800", dial: "Black ceramic, laser-engraved waves, date", bracelet: "Stainless steel bracelet", water: "300 m", power: "About 55 hours",
+    blurb: "The black Seamaster Diver 300M, reference 210.30.42.20.01.001, is the most versatile color of Omega's dive watch: a black ceramic dial with laser-engraved waves, a black ceramic diving bezel, a helium escape valve at 10 o'clock and a date at 6.\n\nIt runs on the Co-Axial Master Chronometer calibre 8800 with about 55 hours of reserve and anti-magnetic certification, in a 42 mm steel case rated to 300 m. It pairs well with the blue version we list if you are choosing between the two.\n\nWe source the 210.30.42.20.01.001 pre-owned or new, on the steel bracelet or other straps on request. When you ask, tell us whether you need box and warranty card, the latest year you would accept and your delivery state or province. We reply with what we can offer, photos and a written price.",
+    look: { shape: "round", metal: "steel", dial: "#0e0f12", bezel: "dive", bezelColor: "#0f1013", strap: "oyster", date: true, hands: "sword" },
+    guides: [["/guides/box-and-papers-explained", "Box and papers explained"], ["/guides/buying-a-luxury-watch-with-crypto", "Buying a luxury watch with crypto"]] },
+  { slug: "patek-philippe-nautilus-5811-1g-001", brand: "Patek Philippe", model: "Nautilus", ref: "5811/1G-001", cond: "order", priceOnRequest: true,
+    meta: "Patek Philippe Nautilus 5811/1G-001 in white gold: 41 mm, calibre 26-330 S C, blue dial. Sourced to order and authenticated for US & Canada. Price on request.",
+    caseMm: 41, material: "18k white gold, 8.2 mm thick", movement: "Automatic, calibre 26-330 S C, date", dial: "Sunburst blue with black gradient rim, horizontal embossing", bracelet: "White gold bracelet, fold-over clasp", water: "30 m", power: "35–45 hours",
+    blurb: "The Nautilus 5811/1G-001 arrived in 2022 as the successor to the steel 5711. It keeps the porthole-style case and horizontally embossed blue dial, but moves to 18k white gold and grows to 41 mm, measured from 10 to 4 o'clock, while staying 8.2 mm thin.\n\nInside is the self-winding calibre 26-330 S C with date and centre seconds, and 35 to 45 hours of reserve. The sunburst blue dial darkens to black at the rim, and the white gold bracelet closes with Patek Philippe's fold-over clasp. Water resistance is 30 m.\n\nThe 5811 is one of the hardest modern watches to obtain, so we source it to order and authenticate the piece, papers and Certificate of Origin before it ships. Tell us the set you need, the latest year you would accept and your budget, and we reply with what is available and a written price.",
+    look: { shape: "cushion", metal: "white", dial: "#1d3a66", bezel: "plain", strap: "integrated", date: true, hands: "sword" },
+    guides: [["/guides/audemars-piguet-royal-oak-buying-guide", "Royal Oak buying guide"], ["/guides/box-and-papers-explained", "Box and papers explained"]] },
 ];
 
 export const WATCHES = W;
 export const BY_SLUG = new Map(W.map((w) => [w.slug, w]));
 export const watchName = (w: Watch) => `${w.brand} ${w.model}`;
 export const watchTitle = (w: Watch) => `${w.brand} ${w.model} ${w.ref}${w.cond === "preowned" ? ` (${w.year})` : ""}`;
-export const condLabel = (w: Watch) => (w.cond === "new" ? "New" : "Pre-owned");
+export const condLabel = (w: Watch) => (w.cond === "new" ? "New" : w.cond === "preowned" ? "Pre-owned" : "Available to order");
 /** Image URLs: real photos if present (public/photos/<slug>-1.webp), else the generated illustration. */
 export const PHOTOS: Record<string, number> = {}; // e.g. { "rolex-submariner-date-126610ln-2023": 4 }
 export const img = (w: Watch, i = 1) => (PHOTOS[w.slug] ? `/photos/${w.slug}-${i}.webp` : `/img/w/${w.slug}.svg`);
 /** Product page <title>, e.g. "Pre-Owned Rolex Submariner Date 126610LN (2023) for Sale". Brand and reference always stay;
  *  if it's over 65 chars, "for Sale", then the year, then trailing model words are dropped. */
 export const productTitle = (w: Watch) => {
-  const c = w.cond === "new" ? "New" : "Pre-Owned", y = w.cond === "preowned" ? ` (${w.year})` : "";
+  if (onRequest(w) && w.title) return w.title;
+  const c = w.cond === "new" ? "New " : w.cond === "preowned" ? "Pre-Owned " : "", y = w.cond === "preowned" ? ` (${w.year})` : "";
   const words = w.model.replace(/,/g, "").split(/\s+/);
   for (let n = words.length; n >= 1; n--) {
     if (n < words.length && /^(Co-Axial|Master|Chronometer|de)$/.test(words[n - 1]!)) continue; // don't end on a half phrase
-    const base = `${c} ${w.brand} ${n === words.length ? w.model : words.slice(0, n).join(" ")} ${w.ref}`;
+    const base = `${c}${w.brand} ${n === words.length ? w.model : words.slice(0, n).join(" ")} ${w.ref}`;
     const t = [`${base}${y} for Sale`, `${base}${y}`, base].find((x) => x.length <= 65);
     if (t) return t;
   }
   return `${w.brand} ${words[0]} ${w.ref}`;
 };
 /** Descriptive alt text for watch images (says "illustration" until real photos are added). */
-export const imgAlt = (w: Watch) => `${condLabel(w)} ${watchTitle(w)}${PHOTOS[w.slug] ? "" : ", illustration"}`;
+export const imgAlt = (w: Watch) => `${onRequest(w) ? "" : `${condLabel(w)} `}${watchTitle(w)}${PHOTOS[w.slug] ? "" : ", illustration"}`;
+/** Validates checkout items: only purchasable watches with a real price. Price-on-request pieces are refused (they go to an inquiry). */
+export function orderLines(slugs: string[]): { ok: true; items: { slug: string; name: string; price_usd: number }[] } | { ok: false; error: string } {
+  if (!slugs.length || slugs.length > 20) return { ok: false, error: "Your bag is empty." };
+  const items: { slug: string; name: string; price_usd: number }[] = [];
+  for (const s of slugs) {
+    const w = BY_SLUG.get(s);
+    if (w && onRequest(w)) return { ok: false, error: `The ${watchTitle(w)} is price on request — please ask us for a quote at /watch/${w.slug}.` };
+    if (!purchasable(w)) return { ok: false, error: "A watch in your bag is no longer available." };
+    items.push({ slug: w.slug, name: watchTitle(w), price_usd: w.price });
+  }
+  return { ok: true, items };
+}

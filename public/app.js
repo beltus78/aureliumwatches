@@ -70,9 +70,11 @@
       });
       var sorted = cards.slice();
       if (so) sorted.sort(function (a, b) {
-        if (so === "price-asc") return a.dataset.price - b.dataset.price;
-        if (so === "price-desc") return b.dataset.price - a.dataset.price;
-        return b.dataset.year - a.dataset.year;
+        // price-on-request cards (empty data-price / data-year) always sort last
+        var ap = a.dataset.price === "" ? null : +a.dataset.price, bp = b.dataset.price === "" ? null : +b.dataset.price;
+        if (so === "price-asc" || so === "price-desc") { if (ap === null || bp === null) return (ap === null) - (bp === null); return so === "price-asc" ? ap - bp : bp - ap; }
+        var ay = a.dataset.year === "" ? -1 : +a.dataset.year, by = b.dataset.year === "" ? -1 : +b.dataset.year;
+        return by - ay;
       });
       sorted.forEach(function (c) { list.appendChild(c); });
       out.textContent = shown.length + (shown.length === 1 ? " watch" : " watches");

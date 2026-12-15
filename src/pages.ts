@@ -1,4 +1,4 @@
-import { BRANDS, BY_SLUG, WATCHES, brandSlug, condLabel, img, imgAlt, productTitle, watchName, watchTitle, type Watch } from "./catalog";
+import { BRANDS, BY_SLUG, WATCHES, brandSlug, condLabel, img, imgAlt, onRequest, productTitle, purchasable, watchName, watchTitle, type Watch } from "./catalog";
 import { FAQ, POLICIES, md } from "./content";
 import { GUIDES, GUIDE_BY_SLUG } from "./guides";
 import { card, crumbLd, crumbs, esc, holdNote, type Page } from "./html";
@@ -119,16 +119,19 @@ export function brand(cur: Cur, slug: string): Out | null {
 export function watch(cur: Cur, slug: string): Out | null {
   const w = BY_SLUG.get(slug);
   if (!w) return null;
-  const rows: [string, string][] = [["Brand", w.brand], ["Model", w.model], ["Reference", w.ref], ["Year", w.cond === "new" ? `${w.year} (new)` : String(w.year)], ["Condition", w.cond === "new" ? "New, unworn" : `Pre-owned — ${w.grade}`], ["Box & papers", w.set], ["Case", `${w.caseMm} mm, ${w.material}`], ["Movement", w.movement], ["Dial", w.dial], ["Bracelet / strap", w.bracelet], ["Water resistance", w.water], ...(w.power ? [["Power reserve", w.power] as [string, string]] : [])];
-  const related = WATCHES.filter((x) => x.slug !== w.slug && !x.sold && (x.brand === w.brand || x.cond === w.cond)).slice(0, 4);
+  const por = onRequest(w);
+  const rows: [string, string][] = [["Brand", w.brand], ["Model", w.model], ["Reference", w.ref], ...(onRequest(w)
+    ? [["Condition", "Pre-owned or new — ask for current availability"], ["Year, box & papers", "Stated on your quote for the exact piece offered"]] as [string, string][]
+    : [["Year", w.cond === "new" ? `${w.year} (new)` : String(w.year)], ["Condition", w.cond === "new" ? "New, unworn" : `Pre-owned — ${w.grade}`], ["Box & papers", w.set]] as [string, string][]), ["Case", `${w.caseMm} mm, ${w.material}`], ["Movement", w.movement], ["Dial", w.dial], ["Bracelet / strap", w.bracelet], ["Water resistance", w.water], ...(w.power ? [["Power reserve", w.power] as [string, string]] : [])];
+  const related = WATCHES.filter((x) => x.slug !== w.slug && !x.sold && x.brand === w.brand).concat(WATCHES.filter((x) => x.slug !== w.slug && !x.sold && x.brand !== w.brand && x.cond === w.cond)).slice(0, 4);
   const bs = brandSlug(w.brand);
   const crumb: [string, string][] = [["/brands", "Brands"], [`/brands/${bs}`, w.brand], [`/watch/${w.slug}`, `${w.model} ${w.ref}`]];
   const wa = shown(SITE.whatsapp);
   const ask = `Hello, I'm interested in the ${watchTitle(w)} (${SITE.url}/watch/${w.slug}).`;
-  const productLd = {
+  const productLd = por ? null : {
     "@context": "https://schema.org", "@type": "Product", name: watchTitle(w), sku: w.slug, mpn: w.ref, brand: { "@type": "Brand", name: w.brand }, image: [`${SITE.url}${img(w)}`],
     description: w.blurb, color: w.dial, material: w.material,
-    offers: { "@type": "Offer", url: `${SITE.url}/watch/${w.slug}`, priceCurrency: "USD", price: w.price, availability: w.sold ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
+    offers: { "@type": "Offer", url: `${SITE.url}/watch/${w.slug}`, priceCurrency: "USD", price: w.price!, availability: w.sold ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
       itemCondition: w.cond === "new" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition", seller: { "@id": `${SITE.url}/#store` },
       shippingDetails: { "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "USD" }, shippingDestination: [{ "@type": "DefinedRegion", addressCountry: "US" }, { "@type": "DefinedRegion", addressCountry: "CA" }],
         deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitCode: "DAY" }, transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitCode: "DAY" } } },
@@ -137,19 +140,20 @@ export function watch(cur: Cur, slug: string): Out | null {
   return {
     path: `/watch/${w.slug}`, ogType: "product", image: img(w).endsWith(".svg") ? undefined : `${SITE.url}${img(w)}`,
     title: productTitle(w),
-    description: `${condLabel(w)} ${watchName(w)} ref. ${w.ref}${w.cond === "preowned" ? `, ${w.year}, ${w.grade?.toLowerCase()} condition` : ""}, ${w.set.toLowerCase()}. ${w.caseMm} mm ${w.material}. Authenticated, free insured shipping US & Canada.`,
-    jsonLd: [crumbLd(crumb), productLd],
+    description: onRequest(w) ? w.meta : `${condLabel(w)} ${watchName(w)} ref. ${w.ref}${w.cond === "preowned" ? `, ${w.year}, ${w.grade?.toLowerCase()} condition` : ""}, ${w.set.toLowerCase()}. ${w.caseMm} mm ${w.material}. Authenticated, free insured shipping US & Canada.`,
+    jsonLd: productLd ? [crumbLd(crumb), productLd] : [crumbLd(crumb)], // no Product markup without a real price/offer
     scriptData: { product: w.slug },
     body: `<section class="pdp"><div class="wrap">${crumbs(crumb)}<div class="pdp-in">
 <div class="pdp-media" data-reveal="zoom"><div class="pdp-img"><img src="${img(w)}" alt="${esc(imgAlt(w))}" width="400" height="560" fetchpriority="high"></div>${img(w).endsWith(".svg") ? `<p class="small muted">Illustration. Ask for real photos or a live video of this exact watch.</p>` : ""}</div>
-<div class="pdp-info"><p class="kicker"><a href="/brands/${bs}">${esc(w.brand)}</a> · ${condLabel(w)}</p><h1 class="h1 pdp-h">${esc(`${watchName(w)} ${w.ref}`)}</h1><p class="pdp-ref">Ref. ${esc(w.ref)} · ${w.cond === "new" ? "New" : w.year} · ${esc(w.set)}</p>
-<p class="pdp-price">${money(w.price)}${cur === "CAD" ? ` <small>${money(w.price, "CAD")}</small>` : ""}</p>
-${w.sold ? `<p class="sold-note">This watch has been sold. <a href="/contact">Ask us to find another →</a></p>` : `<div class="pdp-cta"><button class="btn btn-gold" type="button" data-add="${w.slug}" data-go="1">Buy now</button><button class="btn btn-line" type="button" data-add="${w.slug}">Add to bag</button></div>`}
+<div class="pdp-info"><p class="kicker"><a href="/brands/${bs}">${esc(w.brand)}</a> · ${condLabel(w)}</p><h1 class="h1 pdp-h">${esc(`${watchName(w)} ${w.ref}`)}</h1><p class="pdp-ref">Ref. ${esc(w.ref)} · ${onRequest(w) ? "Pre-owned or new — ask for current availability" : `${w.cond === "new" ? "New" : w.year} · ${esc(w.set)}`}</p>
+<p class="pdp-price">${onRequest(w) ? "Price on request" : `${money(w.price)}${cur === "CAD" ? ` <small>${money(w.price, "CAD")}</small>` : ""}`}</p>
+${onRequest(w) ? `<p class="pdp-ask">Sourced to order. Tell us the condition, year and set you want and we reply with current pieces, photos and a written price.</p><div class="pdp-cta"><a class="btn btn-gold" href="/contact?watch=${w.slug}">Request price &amp; availability</a></div>` : w.sold ? `<p class="sold-note">This watch has been sold. <a href="/contact">Ask us to find another →</a></p>` : `<div class="pdp-cta"><button class="btn btn-gold" type="button" data-add="${w.slug}" data-go="1">Buy now</button><button class="btn btn-line" type="button" data-add="${w.slug}">Add to bag</button></div>`}
 <p class="pdp-ask">${wa ? `<a href="https://wa.me/${wa.replace(/\D/g, "")}?text=${encodeURIComponent(ask)}">Ask on WhatsApp</a> · ` : ""}<a href="mailto:${SITE.email}?subject=${encodeURIComponent(watchTitle(w))}&amp;body=${encodeURIComponent(ask)}">Ask by email</a> · <a href="/contact">Request a live video</a></p>
-<ul class="pdp-trust"><li>Authenticity guaranteed — full refund if ever shown not genuine</li><li>${esc(P.shipping[0]!.toUpperCase() + P.shipping.slice(1))}</li><li>${P.returnDays}-day returns · ${esc(w.cond === "new" ? P.warrantyNew : P.warrantyPreowned)}</li><li>Pay by crypto (BTC, ETH, USDT, USDC) or bank wire</li></ul>
-<p class="pdp-blurb">${esc(w.blurb)}</p>
+<ul class="pdp-trust"><li>Authenticity guaranteed — full refund if ever shown not genuine</li><li>${esc(P.shipping[0]!.toUpperCase() + P.shipping.slice(1))}</li><li>${P.returnDays}-day returns · ${esc(w.cond === "new" ? P.warrantyNew : w.cond === "preowned" ? P.warrantyPreowned : `new: ${P.warrantyNew}; pre-owned: ${P.warrantyPreowned}`)}</li><li>Pay by crypto (BTC, ETH, USDT, USDC) or bank wire</li></ul>
+${w.blurb.split("\n\n").map((t) => `<p class="pdp-blurb">${esc(t)}</p>`).join("")}
 <table class="specs"><tbody>${rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
-${w.checks?.length ? `<h2 class="h3 pdp-checks-h">What to check on a ${esc(w.ref)}</h2><ul class="pdp-checks">${w.checks.map((c) => `<li>${esc(c)}</li>`).join("")}</ul><p class="pdp-checks-more">More in our <a href="/guides/how-to-tell-if-a-rolex-is-real">Rolex authentication checklist</a>.</p>` : ""}
+${w.checks?.length ? `<h2 class="h3 pdp-checks-h">What to check on a ${esc(w.ref)}</h2><ul class="pdp-checks">${w.checks.map((c) => `<li>${esc(c)}</li>`).join("")}</ul><p class="pdp-checks-more">${w.brand === "Rolex" ? `More in our <a href="/guides/how-to-tell-if-a-rolex-is-real">Rolex authentication checklist</a>.` : `How we check every watch: <a href="/authenticity">our authentication process</a>.`}</p>` : ""}
+${w.guides?.length ? `<p class="pdp-checks-more">Read next: ${w.guides.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join(" · ")}</p>` : ""}
 </div></div></div></section>
 ${related.length ? `<section class="sec"><div class="wrap"><div class="sec-h"><h2 class="h2">You may also like</h2></div><div class="grid" data-stagger>${related.map((x) => card(x, cur)).join("")}</div></div></section>` : ""}`,
   };
@@ -160,7 +164,7 @@ export function bag(): Out {
   const opts = (list: string[]) => list.map((s) => `<option>${s}</option>`).join("");
   return {
     path: "/bag", noindex: true, title: "Your bag", description: "Your shopping bag and secure checkout.",
-    scriptData: { catalog: Object.fromEntries(WATCHES.map((w) => [w.slug, { n: watchName(w), r: w.ref, p: w.price, i: img(w), c: condLabel(w), y: w.year, s: w.sold ? 1 : 0 }])), us: US_STATES, ca: CA_PROV },
+    scriptData: { catalog: Object.fromEntries(WATCHES.filter(purchasable).map((w) => [w.slug, { n: watchName(w), r: w.ref, p: w.price, i: img(w), c: condLabel(w), y: w.year, s: w.sold ? 1 : 0 }])), us: US_STATES, ca: CA_PROV },
     body: `<section class="page-hd"><div class="wrap"><p class="kicker">Checkout</p><h1 class="h1">Your bag</h1></div></section>
 <section class="sec sec-tight"><div class="wrap co">
 <div class="co-bag"><div data-bag><p class="muted">Loading…</p></div></div>
@@ -291,7 +295,9 @@ Our ${P.returnDays}-day [returns policy](/returns) applies to Canadian orders.
 
 [Shop pre-owned](/pre-owned) · [Shop new](/new) · [Wholesale for Canadian dealers](/wholesale)`));
 }
-export function contact(): Out {
+export function contact(watchSlug?: string | null): Out {
+  const pw = watchSlug ? BY_SLUG.get(watchSlug) : undefined;
+  const pre = pw ? `I'm interested in the ${watchTitle(pw)} (${SITE.url}/watch/${pw.slug}). Please let me know current availability, condition options and price.` : "";
   const phone = shown(SITE.phone), wa = shown(SITE.whatsapp);
   return {
     path: "/contact", title: "Contact Aurelium Watches", description: "Questions about a watch, a live video request, selling or trading in your watch, or sourcing a reference? Contact Aurelium Watches by email, phone or WhatsApp.",
@@ -303,8 +309,8 @@ export function contact(): Out {
 <p><b>Hours</b><br>${esc(SITE.hours)}</p>${[shown(SITE.address1), shown(SITE.address2)].filter(Boolean).length ? `<p><b>Office</b><br>${[shown(SITE.address1), shown(SITE.address2)].filter(Boolean).map(esc).join("<br>")}<br><span class="small muted">Viewing by appointment only.</span></p>` : ""}</div>
 <form class="co-form card-form" data-form="/api/contact" novalidate><h2 class="h3">Send a message</h2>
 <div class="row2"><label>Name<input name="name" required maxlength="120"></label><label>Email<input name="email" type="email" required maxlength="200"></label></div>
-<div class="row2"><label>Phone (optional)<input name="phone" type="tel" maxlength="40"></label><label>Topic<select name="topic"><option>A watch on the site</option><option>Live video request</option><option>Sell or trade in my watch</option><option>Find a reference for me</option><option>Order or payment</option><option>Other</option></select></label></div>
-<label>Message<textarea name="message" rows="5" required maxlength="3000"></textarea></label>
+<div class="row2"><label>Phone (optional)<input name="phone" type="tel" maxlength="40"></label><label>Topic<select name="topic"><option${pw && !onRequest(pw) ? " selected" : ""}>A watch on the site</option><option>Live video request</option><option>Sell or trade in my watch</option><option${pw && onRequest(pw) ? " selected" : ""}>Find a reference for me</option><option>Order or payment</option><option>Other</option></select></label></div>
+<label>Message<textarea name="message" rows="5" required maxlength="3000">${esc(pre)}</textarea></label>
 <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
 <p class="form-err" data-err role="alert" hidden></p><p class="form-ok" data-ok hidden>Thank you — we reply within one business day.</p>
 <button class="btn btn-gold btn-wide" type="submit">Send message</button></form></div></section>`,

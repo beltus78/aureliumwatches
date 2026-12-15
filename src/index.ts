@@ -1,4 +1,4 @@
-import { BRANDS, BY_SLUG, WATCHES, watchTitle } from "./catalog";
+import { BRANDS, BY_SLUG, WATCHES, orderLines, watchTitle } from "./catalog";
 import { GUIDES } from "./guides";
 import { esc, layout, setVerify, type Page } from "./html";
 import { PAY_DETAILS } from "./payments";
@@ -120,7 +120,7 @@ function route(cur: Cur, path: string, url: URL) {
     case "/how-to-pay": return P.howToPay();
     case "/faq": return P.faq();
     case "/about": return P.about();
-    case "/contact": return P.contact();
+    case "/contact": return P.contact(url.searchParams.get("watch"));
     case "/canada": return P.canada(cur);
     case "/terms": return P.terms();
     case "/privacy": return P.privacy();
@@ -185,8 +185,9 @@ async function order(req: Request, env: Env) {
     if (/\b(p\.?\s*o\.?\s*box|post office box)\b/i.test(o.address)) c.fail("We can't ship to P.O. boxes. Please enter a street address.");
     const raw = Array.isArray(d["items"]) ? (d["items"] as unknown[]) : [];
     const slugs = [...new Set(raw.map(String))];
-    if (!slugs.length || slugs.length > 20) c.fail("Your bag is empty.");
-    const items = slugs.map((s) => { const w = BY_SLUG.get(s); if (!w || w.sold) c.fail("A watch in your bag is no longer available."); return { slug: w!.slug, name: watchTitle(w!), price_usd: w!.price }; });
+    const lines = orderLines(slugs); // refuses sold, unknown and price-on-request watches
+    if (!lines.ok) c.fail(lines.error);
+    const items = (lines as Extract<typeof lines, { ok: true }>).items;
     const subtotal = items.reduce((s, i) => s + i.price_usd, 0);
     if (!allowedPay(subtotal).includes(o.payment)) c.fail("Please choose an available payment method.");
 

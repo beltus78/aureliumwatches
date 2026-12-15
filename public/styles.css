@@ -109,6 +109,7 @@ a:hover{color:var(--gold)}
 .card-p{margin:0;display:flex;flex-direction:column;line-height:1.2}
 .card-p b{font:600 1.2rem var(--sans);color:var(--ivory);letter-spacing:.01em}
 .card-p small{font-size:.72rem;color:var(--muted)}
+a.add{text-decoration:none;display:inline-block;white-space:nowrap}
 .add{background:none;border:1px solid var(--line);color:var(--ivory);font:600 .62rem var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:9px 12px;cursor:pointer;transition:all .25s}
 .add:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .add.done{background:var(--gold);color:var(--ink)}
