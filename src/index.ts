@@ -34,12 +34,17 @@ const BRAND_ALIASES: [RegExp, string][] = [
   [/^cartier/, "cartier"], [/^tudor/, "tudor"], [/^tag/, "tag-heuer"], [/^breitling/, "breitling"], [/^iwc/, "iwc"],
 ];
 const brandOf = (slug: string) => BRAND_ALIASES.find(([re]) => re.test(slug))?.[1];
+// Watch brands the old site listed that the catalog doesn't carry: send to /watches (closest live page).
+const OTHER_WATCH_BRANDS = /^(longines|oris|hublot|panerai|zenith|tissot|hamilton|seiko|grand-seiko|breguet|blancpain|chopard|jaeger|vacheron|a-lange|lange|richard-mille|bvlgari|bulgari|girard|ulysse|franck|frederique|bell-ross|rado|montblanc|citizen)(-|$)/;
 function legacyTarget(path: string): string | undefined {
-  const p = path.toLowerCase().replace(/\/+$/, "");
-  let m = p.match(/^\/product\/([a-z0-9-]+)$/);
+  // WordPress feed/embed/amp variants of old URLs resolve like the URL itself.
+  const p = path.toLowerCase().replace(/\/+$/, "").replace(/\/(feed|embed|amp)$/, "");
+  let m = p.match(/^\/brand\/([a-z0-9-]+)$/);
+  if (m) { const b = brandOf(m[1]!); return b ? `/brands/${b}` : OTHER_WATCH_BRANDS.test(m[1]!) ? "/watches" : undefined; }
+  m = p.match(/^\/product\/([a-z0-9-]+)$/);
   if (m) {
     const old = m[1]!, brand = brandOf(old);
-    if (!brand) return undefined;
+    if (!brand) return OTHER_WATCH_BRANDS.test(old) ? "/watches" : undefined;
     const name = BRANDS.find((b) => b.slug === brand)!.name.toLowerCase();
     const words = old.split("-").filter((t) => t.length > 1 && !name.split(/[\s-]+/).includes(t) && !["watch", "watches", "audemars", "piguet", "patek", "philippe", "tag", "heuer"].includes(t));
     let best: string | undefined, top = 0, tie = false;
