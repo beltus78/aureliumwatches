@@ -103,3 +103,5 @@ Every SEO change goes here (newest first): date, what changed, why.
 ## 2026-12-16 — Site check (Claude)
 - Legacy redirects (follow-up to SC-035, from GA4 landing pages): old `/product/<slug>/feed|embed|amp` URLs now resolve like `/product/<slug>`; old `/brand/<brand>` → `/brands/<brand>`; old `/product/` and `/brand/` URLs for watch brands not in the catalog (Longines, Oris, Hublot…) → `/watches`. Non-watch items (jewellery, cards, coins) stay 404. One hop, local check OK.
 - Guide titles that were cut off in the <title> (over 65 chars) shortened so the full title shows: crypto guide → "Buying a Rolex or Luxury Watch With Crypto: A Safe How-To" (adds 'Rolex' for 'buy Rolex with crypto' searches), box-and-papers, US-to-Canada guide. Slugs unchanged.
+
+- 2026-12-17: GA4 WhatsApp tracking — every click on a WhatsApp link (wa.me / api.whatsapp.com) or WhatsApp button now sends the event whatsapp_click (link_url, link_text, page_path). GA tag and consent setup unchanged.
