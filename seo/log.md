@@ -2,6 +2,15 @@
 
 Every SEO change goes here (newest first): date, what changed, why.
 
+## 2026-12-18 — New guide: Rolex Datejust buying guide (SD row 98)
+- Added /guides/rolex-datejust-buying-guide — "Rolex Datejust Buying Guide: 36 vs 41 and Which Reference" (keyword: rolex datejust buying guide; ~1,280 words + 4 FAQs with FAQPage schema). Covers how to read a Datejust reference (generation digits, bezel/metal last digit), Datejust 36 generations 16200/16234 → 116200/116234 → 126200/126234, Datejust II 116300/116334 (cal 3136, 2009–2016) vs Datejust 41 126300/126334/126333/126331 (cal 3235), 36 vs 41 sizing (20 vs 21 mm lugs), smooth vs fluted, Oyster vs Jubilee, Datejust vs Oyster Perpetual/Day-Date, 7-point pre-owned check. Links: /watch/rolex-datejust-41-126334-blue-2022, /watch/rolex-oyster-perpetual-41-124300, /watch/rolex-day-date-40-228238-champagne-2020, /brands/rolex, /pre-owned, /authenticity, /canada, /how-to-pay, /contact + 3 guides. The 126334 product page now links the guide (catalog `guides`).
+- Source: Search Demand row 98 (whole site rising, ~52 impressions in 28 days, only home and /pre-owned have impressions; action: model/reference guides linking each /watch/ page — Datejust first after the existing Submariner guide).
+- Competitor findings: Bob's Watches and WatchGuys rank with several separate Datejust pages (ultimate guide, 36 vs 41, Datejust II vs 41) built around price tables; European Watch and watchscanning run reference-list guides. Few combine the reference-number decoding, the Datejust II vs 41 distinction and a pre-owned inspection checklist in one page. No prices used.
+- Product gaps: only one Datejust listed (41 mm 126334). A Datejust 36 (126200/126234), a Datejust 41 smooth-bezel 126300 or a two-tone 126333 as price-on-request listings would match this guide.
+- Checks: npm run check + npm test pass; local: page 200, one h1, title/description/canonical OK, FAQPage schema, all 25 internal links 200, guide on /guides and in sitemap.
+- Still New for next runs: SD 95 + CW 66 (/brands/rolex as "pre-owned Rolex dealer (independent)" hub), SD 97 (alternateName + /canada brand mention), CW 67 (/canada hub), CW 68 (trust block on /watch/ pages).
+- Ideas next: GMT-Master II buying guide (126710BLRO + 126720VTNR listed), Daytona buying guide (126500LN), Patek Nautilus vs Aquanaut (5811/1G + 5167A listed).
+
 ## 2026-12-15 — Gap products added
 - Added 13 "sourced to order" listings (price on request, no year/set/stock claim; condition shown as "Pre-owned or new — ask for current availability"):
   Cartier Santos de Cartier Large WSSA0018, Santos Large two-tone W2SA0009, Santos-Dumont Extra-Large WSSA0032, Santos 100 Large W20073X8, Tank Française Medium WSTA0074, Ballon Bleu 40 mm WSBB0040; Rolex Explorer 124270, Oyster Perpetual 41 124300, GMT-Master II 126720VTNR, Submariner 124060; Omega Speedmaster Moonwatch sapphire 310.30.42.50.01.002, Seamaster Diver 300M black 210.30.42.20.01.001; Patek Philippe Nautilus 5811/1G-001.

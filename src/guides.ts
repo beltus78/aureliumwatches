@@ -1721,5 +1721,76 @@ Browse all [Cartier watches](/brands/cartier) and our [new watches](/new). Deliv
       ["Which movement is in the Santos de Cartier?", "The medium and large models use Cartier's automatic calibre 1847 MC. The small model is quartz."],
     ],
   },
+  {
+    slug: "rolex-datejust-buying-guide",
+    title: "Rolex Datejust Buying Guide: 36 vs 41 and Which Reference",
+    description: "Datejust 36 or 41? Compare the 16200, 116200, 126200, Datejust II 116300 and 126300/126334, and learn what to check before you buy a pre-owned Datejust.",
+    published: "2026-12-18",
+    keyword: "rolex datejust buying guide",
+    body: `The Datejust is the Rolex most people picture when they hear the name. It arrived in 1945 as the first self-winding, waterproof chronometer wristwatch to show the date in a window on the dial, and the formula has barely changed since: an Oyster case, a date at 3 o'clock under a magnifying cyclops lens, a smooth or fluted bezel and a choice of bracelets. With dozens of references, two main sizes and countless dials, generation differences are easy to miss in a listing photo. This guide explains the references you will meet in the US and Canada, how to choose between 36 mm and 41 mm, and what to check before you pay for a pre-owned Datejust.
+
+## How to read a Datejust reference
+The reference number engraved between the lugs at 12 o'clock tells you most of what you need to know.
+
+- **The first digits give the generation.** Five-digit references starting with 16 (such as 16200 or 16234) are the older 36 mm watches; six-digit references starting with 116 are the mid-2000s to 2010s generation; references starting with 126 are the current generation with the calibre 3235.
+- **The last digit gives the bezel and metal.** On the steel references, a 0 means a smooth steel bezel, a 4 means a fluted 18k white gold bezel (Rolex calls this combination White Rolesor), a 3 means steel with yellow gold (Yellow Rolesor) and a 1 means steel with Everose gold (Everose Rolesor).
+
+So a 126334 is a current-generation Datejust 41 in steel with a white gold fluted bezel, and a 126200 is a current Datejust 36 in steel with a smooth bezel. If the reference on the case does not fit the bezel, metal or size of the watch in front of you, stop and ask why.
+
+## Datejust 36: the classic size
+For most of its history the Datejust was a 36 mm watch, and many collectors still think this is the size it looks best in.
+
+### 16200 and 16234 (late 1980s to mid-2000s)
+The first generation with a sapphire crystal and the quickset date, powered by the calibre 3135. Expect lighter bracelets with hollow end links, and check service history carefully: many are now decades old.
+
+### 116200 and 116234 (mid-2000s to 2018)
+Still calibre 3135, but with a more solid bracelet, and solid end links. This generation also brought a wide choice of dials. It is a good middle ground between vintage feel and modern build.
+
+### 126200 and 126234 (2018 onward)
+The current Datejust 36, with the calibre 3235 and about 70 hours of power reserve. The case keeps the classic proportions; the movement, clasp and finishing are fully current.
+
+## Datejust 41: the modern size
+### Datejust II, 116300 and 116334 (2009 to 2016)
+Rolex's first move to 41 mm. The Datejust II used the calibre 3136 and has a wide bezel with large hour markers and hands. It is not the same watch as the later Datejust 41, even though both are 41 mm.
+
+### Datejust 41, 126300, 126334, 126333 and 126331 (2016 onward)
+The current 41 mm Datejust. Rolex slimmed the bezel, refined the lugs and returned to markers and hands in classic Datejust proportions, and fitted the calibre 3235 with about 70 hours of power reserve. The two-tone 126333 and 126331 arrived first, followed by the steel 126300 and 126334. Our [Datejust 41 126334](/watch/rolex-datejust-41-126334-blue-2022) is a 2022 example with a white gold fluted bezel and a blue dial on the Jubilee bracelet.
+
+## 36 mm or 41 mm?
+- **Measure your wrist.** As a rough guide, many buyers under about 7 inches prefer the 36 mm, and many above that prefer the 41 mm. The Datejust has short lugs, so it wears close to its stated size, but the 41 mm has more dial and a wider bracelet (21 mm at the lugs against 20 mm).
+- **Think about how you dress.** The 36 mm slides under a cuff and reads as classic and understated. The 41 mm has more presence, especially with a bright dial.
+- **Try the bracelet, not just the case.** A Jubilee makes either size look dressier and feel more flexible on the wrist; an Oyster bracelet makes it look sportier.
+- **Smaller sizes exist too.** The Datejust 31 (references starting 278) and Datejust 28 (starting 279) are worth a look for smaller wrists.
+
+## Smooth or fluted, Oyster or Jubilee
+The smooth steel bezel is quieter and more resistant to everyday knocks. The fluted bezel is the traditional Datejust look, but on steel models it is made of 18k white gold, which is softer: flutes can flatten or dent over time. The five-link Jubilee bracelet was created for the Datejust in 1945 and suits it naturally; the three-link Oyster is sturdier and easier to clean. On current models both close with a folding Oysterclasp with the Easylink extension, which adds about 5 mm of length for warm days.
+
+If you are deciding between a Datejust and its neighbors: the [Oyster Perpetual 41 124300](/watch/rolex-oyster-perpetual-41-124300) has no date and no cyclops, for a cleaner dial, and the [Day-Date 40](/watch/rolex-day-date-40-228238-champagne-2020) is made only in precious metals and adds the day of the week spelled out at 12 o'clock.
+
+## What to check on a pre-owned Datejust
+The Datejust is the most produced and most copied Rolex model, so a careful inspection matters more than the dial color.
+
+1. **Reference, serial and papers.** The reference sits between the lugs at 12 o'clock; on modern watches the serial is engraved on the rehaut at 6 o'clock. Both should match the warranty card. Read [what box and papers really prove](/guides/box-and-papers-explained).
+2. **Dial correctness.** Each reference was made with a specific list of dials. A dial that was never offered in that reference, uneven printing or markers that sit crooked suggest a replacement or aftermarket dial. Diamond dials and bezels need extra care: they should be factory Rolex, not added later.
+3. **Cyclops and date.** The cyclops should magnify the date about two and a half times so it fills the lens. The date should change cleanly around midnight.
+4. **Fluted bezel condition.** Look along the flutes under light. Rounded or dented flutes mean knocks or heavy polishing.
+5. **Case polishing.** A Datejust case has fine edges between brushed and polished surfaces. Over-polishing softens the lugs and can thin them, which matters for value.
+6. **Bracelet stretch.** Jubilee bracelets in particular stretch with years of wear. Hold the watch by the case: a tired bracelet sags in a curve. Check the clasp closes firmly.
+7. **Movement and timing.** The movement must match the reference (3135, 3136 or 3235). A watchmaker should open the case, confirm the calibre and check timing, power reserve and water resistance after any opening.
+
+For the full list of signs of a fake, read [how to tell if a Rolex is real](/guides/how-to-tell-if-a-rolex-is-real). Every watch we sell goes through these checks with a watchmaker; see [how we authenticate](/authenticity).
+
+## Pre-owned or new?
+Popular Datejust dial and bezel combinations can still mean a wait at retail, and older references such as the 16234 or the Datejust II are only available pre-owned. Our guide [is a pre-owned Rolex worth it](/guides/is-a-pre-owned-rolex-worth-it) weighs up both options.
+
+## Buying a Datejust from us
+Browse our [Rolex watches](/brands/rolex) and the full [pre-owned collection](/pre-owned). Delivery to the US and Canada is free, insured and signed for, and Canadian buyers can read [how duty and tax work](/canada). Payment is by crypto (BTC, ETH, USDT, USDC) or bank wire; see [how to pay](/how-to-pay). Looking for a specific Datejust reference, size or dial we do not list? [Contact us](/contact) with the reference and we will source it.`,
+    faq: [
+      ["What is the difference between the Datejust II and the Datejust 41?", "Both are 41 mm. The Datejust II (116300, 116334; 2009 to 2016) has a wider bezel, larger markers and hands and the calibre 3136. The Datejust 41 (126300, 126334 and two-tone versions; 2016 onward) has a slimmer bezel, classic proportions and the calibre 3235 with about 70 hours of power reserve."],
+      ["Should I buy a Datejust 36 or 41?", "It depends mostly on your wrist and style. Many buyers with wrists under about 7 inches prefer the 36 mm, which is the classic size; the 41 mm has more dial and a slightly wider bracelet. Try both bracelets, as a Jubilee dresses either size up."],
+      ["Is the fluted bezel on a steel Datejust real gold?", "Yes. On steel Datejust references ending in 4, such as the 126334 or 126234, the fluted bezel is 18k white gold. Gold is softer than steel, so check the flutes for dents or rounding."],
+      ["Which Datejust movement is best?", "The current calibre 3235 (126 references) has about 70 hours of power reserve and Rolex's latest escapement. The earlier 3135 and 3136 are proven movements with long service records; what matters most on a pre-owned watch is its service history and timing."],
+    ],
+  },
 ];
 export const GUIDE_BY_SLUG = new Map(GUIDES.map((g) => [g.slug, g]));
