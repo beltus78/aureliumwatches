@@ -1,4 +1,4 @@
-import { PROMISES, SITE, companyName } from "./site";
+import { PROMISES, SITE, companyName, shown } from "./site";
 
 const P = PROMISES;
 export const FAQ: [string, string][] = [
@@ -64,7 +64,7 @@ Each listing states exactly what is included: box and papers, papers only, or wa
 4. As soon as the payment is received, your watch is shipped ${P.shipping}.
 
 ## Safety
-Only send money to the details in the email from ${SITE.email} that carries your order number. We never change payment details by phone or by text message. If you are unsure, call or WhatsApp us before you pay.`,
+Only send money to the details in the email from ${SITE.email} that carries your order number. We never change payment details by phone or by text message. If you are unsure, ${shown(SITE.phone) || shown(SITE.whatsapp) ? "call or WhatsApp us" : `email us at ${SITE.email}`} before you pay.`,
   terms: `## Who we are
 ${SITE.name} is operated by ${companyName()}. Contact: ${SITE.email}.
 
