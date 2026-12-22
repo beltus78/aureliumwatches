@@ -140,10 +140,11 @@ function route(cur: Cur, path: string, url: URL) {
 
 // ---------- sitemap ----------
 const CONTENT_UPDATED = "2026-11-25";
+const BRAND_UPDATED: Record<string, string> = { rolex: "2026-12-22" }; // brand hub copy changed (BRAND_HUB in src/pages.ts)
 function sitemap() {
   const pages: [string, string][] = [
     ...["/", "/watches", "/pre-owned", "/new", "/brands", "/wholesale", "/authenticity", "/how-to-pay", "/shipping", "/returns", "/faq", "/about", "/contact", "/canada"].map((p) => [p, CONTENT_UPDATED] as [string, string]),
-    ...BRANDS.map((b) => [`/brands/${b.slug}`, CONTENT_UPDATED] as [string, string]),
+    ...BRANDS.map((b) => [`/brands/${b.slug}`, BRAND_UPDATED[b.slug] ?? CONTENT_UPDATED] as [string, string]),
     ...WATCHES.map((w) => [`/watch/${w.slug}`, CONTENT_UPDATED] as [string, string]),
     ["/guides", GUIDES.map((g) => g.updated ?? g.published).sort().at(-1)!],
     ...GUIDES.map((g) => [`/guides/${g.slug}`, g.updated ?? g.published] as [string, string]),

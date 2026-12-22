@@ -74,9 +74,9 @@ ${showCond ? `<label><span>Condition</span><select name="cond"><option value="">
 <label><span>Sort</span><select name="sort"><option value="">Recommended</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="year-desc">Newest year</option></select></label>
 <label class="f-q"><span>Search</span><input name="q" type="search" placeholder="Model, reference, dial…"></label><p class="f-count" data-count-out>${ws.length} watches</p></form>`;
 }
-function listing(o: { path: string; title: string; h1: string; kicker: string; intro: string; desc: string; ws: Watch[]; crumb: [string, string][]; showCond?: boolean; after?: string; cur: Cur }): Out {
+function listing(o: { path: string; title: string; h1: string; kicker: string; intro: string; desc: string; ws: Watch[]; crumb: [string, string][]; showCond?: boolean; after?: string; cur: Cur; extraLd?: object[]; rawTitle?: boolean }): Out {
   return {
-    path: o.path, title: o.title, description: o.desc, jsonLd: [crumbLd(o.crumb), itemList(o.ws)],
+    path: o.path, title: o.title, rawTitle: o.rawTitle, description: o.desc, jsonLd: [crumbLd(o.crumb), itemList(o.ws), ...(o.extraLd ?? [])],
     body: `<section class="page-hd"><div class="wrap">${crumbs(o.crumb)}<p class="kicker">${esc(o.kicker)}</p><h1 class="h1" data-split>${esc(o.h1)}</h1><p class="lead">${esc(o.intro)}</p></div></section>
 <section class="sec sec-tight"><div class="wrap">${filters(o.ws, o.showCond ?? true)}
 <div class="grid" data-list>${o.ws.map((w, i) => card(w, o.cur, i < 4)).join("")}</div><p class="empty" data-empty hidden>No watches match. <a href="/contact">Ask us to source one →</a></p></div></section>${o.after ?? ""}`,
@@ -104,10 +104,73 @@ export function brands(): Out {
 <section class="sec sec-tight"><div class="wrap brand-grid" data-stagger>${BRANDS.map((b) => { const n = WATCHES.filter((w) => brandSlug(w.brand) === b.slug).length; return `<a class="brand-card" href="/brands/${b.slug}"><h2>${esc(b.name)}</h2><p>${esc(b.line)}</p><span>${n} ${n === 1 ? "watch" : "watches"} →</span></a>`; }).join("")}</div></section>`,
   };
 }
+// Brand hub pages: extra copy, buying checklist and FAQ under the listing grid (sitemap lastmod: BRAND_UPDATED in src/index.ts).
+type Hub = { title: string; h1: string; kicker: string; intro: string; desc: string; body: string; faqTitle: string; faq: [string, string][] };
+const BRAND_HUB: Record<string, Hub> = {
+  rolex: {
+    title: "Pre-Owned Rolex for Sale — Independent Dealer, USA & Canada",
+    h1: "Pre-owned Rolex watches",
+    kicker: "Rolex · Independent dealer",
+    intro: "Pre-owned Rolex dealer (independent) for the US & Canada. Submariner, Datejust, GMT-Master II, Daytona and Day-Date — each opened and checked by a watchmaker, with the year, condition and box and papers stated on the listing.",
+    desc: "Pre-owned Rolex dealer (independent) for the US & Canada: Submariner, Datejust, GMT-Master II, Daytona and Day-Date, checked by a watchmaker, shipped insured.",
+    body: `## Buying a pre-owned Rolex from an independent dealer
+${SITE.name} is an independent watch dealer for buyers in the United States and Canada. We are not part of Rolex's official retail network and we are not affiliated with Rolex SA: we buy and sell pre-owned Rolex watches, and source new, unworn pieces on the secondary market. That is why you can buy a current reference here without joining a waitlist, and why every listing states the year on the papers, the condition grade and exactly what comes with the watch.
+
+Buying from an independent dealer also means you should check the dealer as carefully as the watch. The rest of this page explains how we check each Rolex, what you should look at before you pay, and what you are protected by after you buy.
+
+## How every Rolex is checked before it is listed
+- **Reference and serial:** the reference between the lugs and the serial on the rehaut are matched to each other, to the model and dial, and to the warranty card where there is one.
+- **Dial, hands, bezel and crystal:** printing, applied markers, lume and the date magnifier are inspected under magnification against Rolex's specification for that reference.
+- **Movement:** the calibre is identified, and rate, amplitude and power reserve are measured on a timing machine.
+- **Bracelet and clasp:** clasp codes, end links and bracelet type are checked for originality and fit to the case.
+- **Water resistance:** every watch is pressure-tested before it ships.
+
+If any watch we sell is ever shown not to be genuine, you get the full purchase price back, with no time limit. The full process is on our [authenticity page](/authenticity).
+
+## Your pre-owned Rolex buying checklist
+1. **Decide the reference, not just the model.** A Submariner 126610LN, a no-date 124060 and an older 116610LN wear and service differently. Our [Submariner buying guide](/guides/rolex-submariner-buying-guide) and [Datejust buying guide](/guides/rolex-datejust-buying-guide) explain the differences.
+2. **Match the numbers.** The serial and reference on the watch must match the papers. Our guide on [how to tell if a Rolex is real](/guides/how-to-tell-if-a-rolex-is-real) shows where to look.
+3. **Ask what is in the box.** Box and papers, papers only or watch only changes resale value, so it should be stated before you pay. See [box and papers explained](/guides/box-and-papers-explained).
+4. **Check the condition grade and polishing.** Sharp case edges and even brushing matter more to future value than a few hairline scratches.
+5. **Ask about service history.** Service papers are a plus; a watch that has never been serviced is not a problem if it times well and is pressure-tested.
+6. **Know your protection before you pay.** Read the returns window, the warranty and how the dealer handles a watch that is not as described.
+7. **Pay only to details sent for your order.** Never send money to payment details posted on a website, in a direct message or given by phone.
+
+Still deciding whether to buy pre-owned at all? Read [is a pre-owned Rolex worth it](/guides/is-a-pre-owned-rolex-worth-it), [how to get a Rolex without the waitlist](/guides/rolex-waitlist-how-to-get-a-rolex-without-waiting) and [where to buy a pre-owned Rolex online safely](/guides/where-to-buy-a-pre-owned-rolex-online-safely).
+
+## Rolex models we list and source
+- **Submariner:** the [Submariner Date 126610LN](/watch/rolex-submariner-date-126610ln-2023) and the no-date [Submariner 124060](/watch/rolex-submariner-124060), sourced to order.
+- **Datejust:** the [Datejust 41 126334](/watch/rolex-datejust-41-126334-blue-2022) with fluted bezel and Jubilee bracelet.
+- **GMT-Master II:** the [126710BLRO "Pepsi"](/watch/rolex-gmt-master-ii-126710blro-2021) and the left-handed [126720VTNR](/watch/rolex-gmt-master-ii-126720vtnr).
+- **Cosmograph Daytona:** the steel [126500LN](/watch/rolex-cosmograph-daytona-126500ln-white-2024) with ceramic bezel.
+- **Day-Date:** the 18k yellow gold [Day-Date 40 228238](/watch/rolex-day-date-40-228238-champagne-2020).
+- **Explorer and Oyster Perpetual:** the [Explorer 36 124270](/watch/rolex-explorer-36-124270) and [Oyster Perpetual 41 124300](/watch/rolex-oyster-perpetual-41-124300), sourced to order.
+
+Looking for a reference that is not listed? [Tell us the reference you want](/contact) and we will reply with what we can find, its year, condition and what comes with it. Dealers and jewelers can buy from ${P.wholesaleMinUnits} pieces through our [wholesale program](/wholesale).
+
+## Payment, delivery and returns
+You pay by Bitcoin, Ethereum, USDT, USDC or bank wire; the payment details are emailed for your order only ([how to pay](/how-to-pay)). Your watch is reserved for ${P.holdHours} hours while the payment arrives, then dispatched within ${P.dispatchDays} by ${P.shipping}, to all 50 states and every Canadian province ([shipping and insurance](/shipping)). You have ${P.returnDays} days from delivery to return a watch unworn and in the condition it was shipped ([returns](/returns)). Every pre-owned Rolex comes with our ${P.warrantyPreowned}.
+
+Buying from Canada? Prices are in US dollars with an approximate Canadian-dollar figure, and our [Canada page](/canada) explains duty and sales tax on delivery.`,
+    faqTitle: "Pre-owned Rolex questions",
+    faq: [
+      ["Are you affiliated with Rolex?", `No. ${SITE.name} is an independent dealer of pre-owned and new, unworn watches and is not affiliated with Rolex SA. Every Rolex we sell is checked by a watchmaker, and if one is ever shown not to be genuine you get the full purchase price back, with no time limit.`],
+      ["Is it safe to buy a pre-owned Rolex online?", `It is when the dealer states the reference, serial check, year, condition and box and papers before you pay, gives you a return window and a written warranty, and only sends payment details for your own order. We offer ${P.returnDays}-day returns from delivery and a ${P.warrantyPreowned} on every pre-owned watch.`],
+      ["Does a pre-owned Rolex still have the Rolex warranty?", "The Rolex guarantee runs from the purchase date on the original warranty card, so a recent watch may still be covered. Each listing states the year on the papers; ask us for a photo of the card before you buy. Our own mechanical warranty applies either way."],
+      ["Can I buy a pre-owned Rolex with crypto?", "Yes. We accept Bitcoin, Ethereum, USDT and USDC, as well as bank wire. The wallet address and exact amount are emailed for your order only and are never posted on the website."],
+      ["Do you ship Rolex watches to Canada?", `Yes, to every province and territory, by ${P.shipping}. Duty and sales tax are explained on our Canada page and in our province guides.`],
+    ],
+  },
+};
 export function brand(cur: Cur, slug: string): Out | null {
   const b = BRANDS.find((x) => x.slug === slug);
   if (!b) return null;
   const ws = WATCHES.filter((w) => brandSlug(w.brand) === slug);
+  const hub = BRAND_HUB[slug];
+  if (hub) return listing({ cur, path: `/brands/${slug}`, title: hub.title, rawTitle: true, h1: hub.h1, kicker: hub.kicker, intro: hub.intro, desc: hub.desc,
+    ws, crumb: [["/brands", "Brands"], [`/brands/${slug}`, b.name]], extraLd: [faqLd(hub.faq)],
+    after: `<section class="sec sec-ivory"><div class="wrap narrow prose">${md(hub.body)}</div></section>
+<section class="sec"><div class="wrap narrow"><p class="kicker">Questions</p><h2 class="h2" data-split>${esc(hub.faqTitle)}</h2>${faqHtml(hub.faq)}</div></section>` });
   return listing({ cur, path: `/brands/${slug}`, title: `${b.name} Watches for Sale — New & Pre-Owned`, h1: `${b.name} watches`, kicker: "Brand",
     intro: `${b.line} Authenticated, with free insured shipping to the US and Canada.`,
     desc: `Shop authenticated ${b.name} watches, new and pre-owned. ${b.line} Pay by crypto or bank wire, free insured overnight shipping.`,
