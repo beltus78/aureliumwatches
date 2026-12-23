@@ -44,6 +44,10 @@ export const BRANDS = [
   { slug: "tag-heuer", name: "TAG Heuer", line: "Carrera and Monaco chronographs." },
   { slug: "breitling", name: "Breitling", line: "Navitimer and Superocean pilots' and divers' watches." },
   { slug: "iwc", name: "IWC Schaffhausen", line: "Portugieser and Pilot's Watches." },
+  { slug: "grand-seiko", name: "Grand Seiko", line: "The Snowflake and other Spring Drive watches from Japan." },
+  { slug: "hublot", name: "Hublot", line: "Classic Fusion sport-dress watches." },
+  { slug: "longines", name: "Longines", line: "HydroConquest dive watches." },
+  { slug: "oris", name: "Oris", line: "Aquis dive watches." },
 ] as const;
 export const brandSlug = (name: string) => BRANDS.find((b) => b.name === name)!.slug;
 

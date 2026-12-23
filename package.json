@@ -6,7 +6,7 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "check": "tsc --noEmit",
-    "test": "esbuild test/price-on-request.test.ts --bundle --platform=node --format=esm --outfile=.test-build/por.test.mjs --log-level=warning && node --test .test-build/por.test.mjs"
+    "test": "esbuild test/price-on-request.test.ts test/items.test.ts --bundle --platform=node --format=esm --outdir=.test-build --out-extension:.js=.mjs --log-level=warning && node --test .test-build/price-on-request.test.mjs .test-build/items.test.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261119.1",

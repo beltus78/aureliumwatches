@@ -1,5 +1,7 @@
 import { BRANDS, BY_SLUG, WATCHES, orderLines, watchTitle } from "./catalog";
 import { GUIDES } from "./guides";
+import { ITEMS, ITEM_BY_SLUG, itemName, itemPath, type ItemKind } from "./items";
+import { itemSvg } from "./item-svg";
 import { esc, layout, setVerify, type Page } from "./html";
 import { PAY_DETAILS } from "./payments";
 import { CA_PROV, PAY_LABEL, PROMISES, SITE, US_STATES, allowedPay, companyName, money, shown, type Cur, type PayMethod } from "./site";
@@ -32,10 +34,11 @@ const cookieOf = (req: Request, k: string) => req.headers.get("cookie")?.match(n
 const BRAND_ALIASES: [RegExp, string][] = [
   [/^rolex/, "rolex"], [/^omega/, "omega"], [/^patek/, "patek-philippe"], [/^(audemars|ap-)/, "audemars-piguet"],
   [/^cartier/, "cartier"], [/^tudor/, "tudor"], [/^tag/, "tag-heuer"], [/^breitling/, "breitling"], [/^iwc/, "iwc"],
+  [/^longines/, "longines"], [/^hublot/, "hublot"], [/^oris(-|$)/, "oris"], [/^grand-seiko/, "grand-seiko"],
 ];
 const brandOf = (slug: string) => BRAND_ALIASES.find(([re]) => re.test(slug))?.[1];
 // Watch brands the old site listed that the catalog doesn't carry: send to /watches (closest live page).
-const OTHER_WATCH_BRANDS = /^(longines|oris|hublot|panerai|zenith|tissot|hamilton|seiko|grand-seiko|breguet|blancpain|chopard|jaeger|vacheron|a-lange|lange|richard-mille|bvlgari|bulgari|girard|ulysse|franck|frederique|bell-ross|rado|montblanc|citizen)(-|$)/;
+const OTHER_WATCH_BRANDS = /^(panerai|zenith|tissot|hamilton|seiko|breguet|blancpain|chopard|jaeger|vacheron|a-lange|lange|richard-mille|bvlgari|bulgari|girard|ulysse|franck|frederique|bell-ross|rado|montblanc|citizen)(-|$)/;
 function legacyTarget(path: string): string | undefined {
   // WordPress feed/embed/amp variants of old URLs resolve like the URL itself.
   const p = path.toLowerCase().replace(/\/+$/, "").replace(/\/(feed|embed|amp)$/, "");
@@ -43,7 +46,8 @@ function legacyTarget(path: string): string | undefined {
   if (m) { const b = brandOf(m[1]!); return b ? `/brands/${b}` : OTHER_WATCH_BRANDS.test(m[1]!) ? "/watches" : undefined; }
   m = p.match(/^\/product\/([a-z0-9-]+)$/);
   if (m) {
-    const old = m[1]!, brand = brandOf(old);
+    const old = m[1]!, brand = brandOf(old), item = ITEM_BY_SLUG.get(old);
+    if (item) return itemPath(item); // restored items keep their old slug
     if (!brand) return OTHER_WATCH_BRANDS.test(old) ? "/watches" : undefined;
     const name = BRANDS.find((b) => b.slug === brand)!.name.toLowerCase();
     const words = old.split("-").filter((t) => t.length > 1 && !name.split(/[\s-]+/).includes(t) && !["watch", "watches", "audemars", "piguet", "patek", "philippe", "tag", "heuer"].includes(t));
@@ -58,6 +62,8 @@ function legacyTarget(path: string): string | undefined {
   }
   m = p.match(/^\/product-category\/watches(?:\/([a-z0-9-]+))?(?:\/.*)?$/);
   if (m) { const b = m[1] ? brandOf(m[1]) : undefined; return b ? `/brands/${b}` : "/watches"; }
+  m = p.match(/^\/product-category\/(?:luxury-)?(jewelry|collectibles|accessories)(?:\/.*)?$/);
+  if (m) return `/${m[1]}`;
   if (/^\/(product-tag|category)(\/|$)/.test(p)) return "/watches";
   return undefined;
 }
@@ -91,8 +97,10 @@ export default {
     let m = path.match(/^\/img\/w\/([a-z0-9-]+)\.svg$/);
     if (m) {
       const w = BY_SLUG.get(m[1]!);
-      if (!w) return new Response("Not found", { status: 404 });
-      return new Response(watchSvg(w.look, "w", { title: watchTitle(w) }), { headers: { "content-type": "image/svg+xml", "cache-control": "public, max-age=604800" } });
+      const it = ITEM_BY_SLUG.get(m[1]!);
+      const svg = w ? watchSvg(w.look, "w", { title: watchTitle(w) }) : it?.look ? watchSvg(it.look, "w", { title: itemName(it) }) : it?.art ? itemSvg(it.art, itemName(it)) : null;
+      if (!svg) return new Response("Not found", { status: 404 });
+      return new Response(svg, { headers: { "content-type": "image/svg+xml", "cache-control": "public, max-age=604800" } });
     }
     if (/\.[a-z0-9]+$/i.test(path)) return env.ASSETS.fetch(req);
 
@@ -133,19 +141,23 @@ function route(cur: Cur, path: string, url: URL) {
   }
   let m;
   if ((m = path.match(/^\/brands\/([a-z0-9-]+)$/))) return P.brand(cur, m[1]!);
-  if ((m = path.match(/^\/watch\/([a-z0-9-]+)$/))) return P.watch(cur, m[1]!);
+  if ((m = path.match(/^\/watch\/([a-z0-9-]+)$/))) return P.watch(cur, m[1]!) ?? P.item(cur, m[1]!, true);
+  if ((m = path.match(/^\/shop\/([a-z0-9-]+)$/))) return P.item(cur, m[1]!, false);
+  if ((m = path.match(/^\/(jewelry|collectibles|accessories)$/))) return P.itemsPage(cur, m[1] as Exclude<ItemKind, "watch">);
   if ((m = path.match(/^\/guides\/([a-z0-9-]+)$/))) return P.guide(m[1]!);
   return null;
 }
 
 // ---------- sitemap ----------
 const CONTENT_UPDATED = "2026-11-25";
-const BRAND_UPDATED: Record<string, string> = { rolex: "2026-12-22" }; // brand hub copy changed (BRAND_HUB in src/pages.ts)
+const ITEMS_ADDED = "2026-12-23"; // restored items and their pages (src/items.ts)
+const BRAND_UPDATED: Record<string, string> = { rolex: ITEMS_ADDED, "patek-philippe": ITEMS_ADDED, iwc: ITEMS_ADDED, "grand-seiko": ITEMS_ADDED, hublot: ITEMS_ADDED, longines: ITEMS_ADDED, oris: ITEMS_ADDED }; // brand hub copy changed (BRAND_HUB in src/pages.ts)
 function sitemap() {
   const pages: [string, string][] = [
     ...["/", "/watches", "/pre-owned", "/new", "/brands", "/wholesale", "/authenticity", "/how-to-pay", "/shipping", "/returns", "/faq", "/about", "/contact", "/canada"].map((p) => [p, CONTENT_UPDATED] as [string, string]),
     ...BRANDS.map((b) => [`/brands/${b.slug}`, BRAND_UPDATED[b.slug] ?? CONTENT_UPDATED] as [string, string]),
     ...WATCHES.map((w) => [`/watch/${w.slug}`, CONTENT_UPDATED] as [string, string]),
+    ...["/jewelry", "/collectibles", "/accessories", ...ITEMS.map(itemPath)].map((p) => [p, ITEMS_ADDED] as [string, string]),
     ["/guides", GUIDES.map((g) => g.updated ?? g.published).sort().at(-1)!],
     ...GUIDES.map((g) => [`/guides/${g.slug}`, g.updated ?? g.published] as [string, string]),
   ];

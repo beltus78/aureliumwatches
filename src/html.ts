@@ -1,4 +1,5 @@
 import { BRANDS, brandSlug, condLabel, img, imgAlt, onRequest, watchName, watchTitle, type Watch } from "./catalog";
+import { itemAlt, itemBrandSlug, itemImg, itemName, itemPath, type Item } from "./items";
 import { PAY, PAY_LABEL, PROMISES, SITE, companyName, money, shown, type Cur } from "./site";
 
 export const esc = (v: unknown) =>
@@ -28,6 +29,15 @@ export function card(w: Watch, cur: Cur, eager = false) {
 <div class="card-f"><p class="card-p">${priceBlock(w, cur)}</p>${w.sold ? "" : onRequest(w) ? `<a class="add" href="/contact?watch=${w.slug}" aria-label="Ask about the ${esc(watchName(w))}">Ask availability</a>` : `<button class="add" type="button" data-add="${w.slug}" aria-label="Add ${esc(watchName(w))} to bag">Add to bag</button>`}</div></div></article>`;
 }
 
+/** Card for a restored item (src/items.ts): priced, but sold by inquiry, so no "Add to bag". */
+export function itemCard(i: Item, cur: Cur) {
+  return `<article class="card" data-w data-brand="${itemBrandSlug(i)}" data-cond="inquiry" data-price="${i.price}" data-year="" data-q="${esc(`${itemName(i)} ${i.type}`.toLowerCase())}">
+<a class="card-img" href="${itemPath(i)}" tabindex="-1" aria-hidden="true"><img src="${itemImg(i)}" alt="${esc(itemAlt(i))}" width="400" height="560" loading="lazy" decoding="async">${i.sold ? `<span class="chip c-sold">Sold</span>` : ""}</a>
+<div class="card-b"><p class="card-k">${esc(i.brand ?? "Watch accessories")}</p><h3 class="card-h"><a href="${itemPath(i)}">${esc(i.name)}</a></h3>
+<p class="card-m">${esc(i.type)} · Ask for details and photos</p>
+<div class="card-f"><p class="card-p"><b>${money(i.price)}</b>${cur === "CAD" ? `<small>${money(i.price, "CAD")}</small>` : ""}</p>${i.sold ? "" : `<a class="add" href="/contact?watch=${i.slug}" aria-label="Ask about the ${esc(itemName(i))}">Ask availability</a>`}</div></div></article>`;
+}
+
 export const crumbs = (items: [string, string][]) =>
   `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${items.map(([href, name], i) => (i === items.length - 1 ? ` <span>/</span> <span aria-current="page">${esc(name)}</span>` : ` <span>/</span> <a href="${href}">${esc(name)}</a>`)).join("")}</nav>`;
 export const crumbLd = (items: [string, string][]) => ({
@@ -54,7 +64,7 @@ export function layout(pg: Page) {
   const phone = shown(SITE.phone), wa = shown(SITE.whatsapp);
   const tel = phone.replace(/[^\d+]/g, "");
   const addr = [shown(SITE.address1), shown(SITE.address2)].filter(Boolean);
-  const orgLd = { "@context": "https://schema.org", "@type": "Store", "@id": `${SITE.url}/#store`, name: SITE.name, url: SITE.url, logo: `${SITE.url}/favicon.svg`, image: `${SITE.url}/og-default.jpg`, email: SITE.email,
+  const orgLd = { "@context": "https://schema.org", "@type": "Store", "@id": `${SITE.url}/#store`, name: SITE.name, alternateName: "Aurelium", url: SITE.url, logo: `${SITE.url}/favicon.svg`, image: `${SITE.url}/og-default.jpg`, email: SITE.email,
     ...(phone ? { telephone: phone } : {}), ...(addr.length ? { address: { "@type": "PostalAddress", streetAddress: addr[0], addressLocality: addr[1] ?? "", addressCountry: "US" } } : {}),
     areaServed: [{ "@type": "Country", name: "United States" }, { "@type": "Country", name: "Canada" }], currenciesAccepted: "USD", paymentAccepted: "Cryptocurrency, Bank wire" };
   return `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script async src="https://www.googletagmanager.com/gtag/js?id=G-JE2GC089YD"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JE2GC089YD');</script>
@@ -82,7 +92,7 @@ ${[orgLd, ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+json">$
 <div class="ft-top"><p class="ft-big">Every watch checked by a watchmaker.<br><em>Every parcel insured to your door.</em></p><a class="btn btn-gold" href="/watches">Shop the collection</a></div>
 <div class="ft-grid">
 <div>${LOGO}<p class="small">${[companyName(), ...addr].map(esc).join("<br>")}<br><a href="mailto:${SITE.email}">${SITE.email}</a>${phone ? `<br><a href="tel:${tel}">${esc(phone)}</a>` : ""}${wa ? `<br><a href="https://wa.me/${wa.replace(/\D/g, "")}">WhatsApp ${esc(wa)}</a>` : ""}<br>${esc(SITE.hours)}</p></div>
-<div><h4>Shop</h4><a href="/watches">All watches</a><a href="/pre-owned">Pre-owned watches</a><a href="/new">New watches</a><a href="/brands">All brands</a><a href="/wholesale">Wholesale for dealers</a></div>
+<div><h4>Shop</h4><a href="/watches">All watches</a><a href="/pre-owned">Pre-owned watches</a><a href="/new">New watches</a><a href="/brands">All brands</a><a href="/jewelry">Jewelry</a><a href="/collectibles">Collectibles</a><a href="/accessories">Watch accessories</a><a href="/wholesale">Wholesale for dealers</a></div>
 <div><h4>Brands</h4>${BRANDS.slice(0, 7).map((b) => `<a href="/brands/${b.slug}">${esc(b.name)}</a>`).join("")}</div>
 <div><h4>Service</h4><a href="/authenticity">Authenticity guarantee</a><a href="/how-to-pay">How to pay</a><a href="/shipping">Shipping &amp; insurance</a><a href="/returns">Returns &amp; warranty</a><a href="/faq">FAQ</a><a href="/canada">Shipping to Canada</a><a href="/guides">Watch guides</a></div>
 <div><h4>Company</h4><a href="/about">About us</a><a href="/contact">Contact</a><a href="/terms">Terms of sale</a><a href="/privacy">Privacy</a></div>

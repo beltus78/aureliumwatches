@@ -128,3 +128,10 @@ Every SEO change goes here (newest first): date, what changed, why.
 - Not done this run: Search Demand row 94 (no change needed — indexing task), rows 97/100/101 and Competitor Watch rows 67–69 stay for later runs.
 - Ideas next: /canada as a hub for the province guides (Competitor Watch row 67); a "How your watch is checked" block on /watch/ pages (row 68); Rolex GMT-Master II buying guide; Explorer vs Oyster Perpetual.
 - Checks: npm run check + npm test (5/5) pass; local /brands/rolex 200, one H1, title 59 chars, description 158 chars, canonical correct, JSON-LD (Store, BreadcrumbList, ItemList, FAQPage) parses, all 49 internal links 200, sitemap lastmod 2026-12-22.
+
+## 2026-12-23 — Restored products from the pre-rebuild store (Beltus's request)
+- Source: Beltus's product CSVs (24 watches and jewelry + 10 collectibles and accessories). 12 were already on the site and were left as they are (price, slug, page). 22 added in `src/items.ts`: 7 watches (/watch/<slug>), 5 jewelry, 7 collectibles, 3 accessories (/shop/<slug>), at the CSV sale price.
+- New pages: /jewelry, /collectibles, /accessories, and brand pages for Grand Seiko, Hublot, Longines and Oris. All in the sitemap.
+- Sold by inquiry, no Product JSON-LD: the CSV has no reference, year or condition. CSV copy was rewritten (it had raw "/shop" text, brand-site links, and warranty and investment claims).
+- Old /product/<slug> and /product-category/ URLs for these items now 301 to the new pages (Search Demand row 100).
+- Search Demand row 97: alternateName "Aurelium" in the Store JSON-LD; "Aurelium Watches" in the /canada intro.

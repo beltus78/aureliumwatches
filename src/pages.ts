@@ -1,7 +1,8 @@
 import { BRANDS, BY_SLUG, WATCHES, brandSlug, condLabel, img, imgAlt, onRequest, productTitle, purchasable, watchName, watchTitle, type Watch } from "./catalog";
 import { FAQ, POLICIES, md } from "./content";
 import { GUIDES, GUIDE_BY_SLUG } from "./guides";
-import { card, crumbLd, crumbs, esc, holdNote, type Page } from "./html";
+import { card, crumbLd, crumbs, esc, holdNote, itemCard, type Page } from "./html";
+import { ITEMS, ITEM_BY_SLUG, ITEM_PAGES, itemAlt, itemBrandSlug, itemImg, itemName, itemPath, watchItems, type Item, type ItemKind } from "./items";
 import { CA_PROV, PAY, PAY_LABEL, PAY_NOTE, PROMISES, SITE, US_STATES, companyName, money, shown, type Cur } from "./site";
 import { watchSvg } from "./watch-svg";
 
@@ -44,13 +45,15 @@ export function home(cur: Cur): Out {
     jsonLd: [{ "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url }, itemList(f)],
     body: `${story()}
 <section class="brands-strip" aria-label="Brands we carry"><div class="marquee"><div class="marquee-in">${[...BRANDS, ...BRANDS].map((b) => `<a href="/brands/${b.slug}">${esc(b.name)}</a>`).join("<span>✦</span>")}</div></div></section>
-<section class="sec"><div class="wrap"><div class="sec-h"><p class="kicker">Just in</p><h2 class="h2" data-split>Recently added watches</h2><a class="more" href="/watches">View all ${WATCHES.filter((w) => !w.sold).length} watches →</a></div>
+<section class="sec"><div class="wrap"><div class="sec-h"><p class="kicker">Just in</p><h2 class="h2" data-split>Recently added watches</h2><a class="more" href="/watches">View all ${[...WATCHES, ...watchItems].filter((w) => !w.sold).length} watches →</a></div>
 <div class="grid" data-stagger>${f.slice(0, 8).map((w, i) => card(w, cur, i < 4)).join("")}</div></div></section>
 <section class="doors"><div class="wrap doors-in" data-stagger>
 <a class="door" href="/pre-owned"><span class="door-n">01</span><h3>Pre-owned</h3><p>Checked, timed and pressure-tested. Year, condition grade and box &amp; papers stated on every listing.</p><span class="door-go">Shop pre-owned →</span></a>
 <a class="door" href="/new"><span class="door-n">02</span><h3>New</h3><p>Unworn watches with stickers and the brand's warranty card where the brand provides one.</p><span class="door-go">Shop new →</span></a>
 <a class="door" href="/wholesale"><span class="door-n">03</span><h3>Wholesale</h3><p>Trade supply for dealers, jewelers and resellers in the US and Canada, from ${P.wholesaleMinUnits} pieces.</p><span class="door-go">Request trade stock →</span></a>
 </div></section>
+<section class="sec"><div class="wrap"><div class="sec-h"><p class="kicker">Beyond watches</p><h2 class="h2" data-split>Jewelry, collectibles &amp; accessories</h2><a class="more" href="/jewelry">Jewelry →</a><a class="more" href="/collectibles">Collectibles →</a><a class="more" href="/accessories">Accessories →</a></div>
+<div class="grid" data-stagger>${["cartier-love-bracelet", "van-cleef-alhambra-necklace", "psa-graded-charizard-card", "luxury-watch-winder"].map((s) => itemCard(ITEM_BY_SLUG.get(s)!, cur)).join("")}</div></div></section>
 <section class="sec sec-ivory"><div class="wrap split">
 <div><p class="kicker">Our guarantee</p><h2 class="h2" data-split>Opened, checked and timed — before it's listed.</h2><p class="lead dark">If any watch we sell is ever shown not to be genuine, you get the full purchase price back. No time limit.</p><a class="btn btn-ink" href="/authenticity">How we authenticate</a></div>
 <ol class="steps" data-stagger><li><b>Reference &amp; serial</b><span>Matched to the model, dial and papers.</span></li><li><b>Dial, hands &amp; case</b><span>Inspected under magnification against the brand's specification.</span></li><li><b>Movement</b><span>Calibre identified; rate and amplitude measured on a timing machine.</span></li><li><b>Water resistance</b><span>Pressure-tested before it ships.</span></li></ol>
@@ -67,25 +70,25 @@ export function home(cur: Cur): Out {
 const guideCard = (g: (typeof GUIDES)[number]) => `<a class="g-card" href="/guides/${g.slug}"><span class="g-k">Guide</span><h3>${esc(g.title)}</h3><p>${esc(g.description)}</p><span class="g-go">Read →</span></a>`;
 
 // ---------- listings ----------
-function filters(ws: Watch[], showCond: boolean) {
-  const brands = BRANDS.filter((b) => ws.some((w) => brandSlug(w.brand) === b.slug));
+function filters(ws: Watch[], showCond: boolean, items: Item[]) {
+  const brands = BRANDS.filter((b) => ws.some((w) => brandSlug(w.brand) === b.slug) || items.some((i) => itemBrandSlug(i) === b.slug));
   return `<form class="filters" data-filters onsubmit="return false"><label><span>Brand</span><select name="brand"><option value="">All brands</option>${brands.map((b) => `<option value="${b.slug}">${esc(b.name)}</option>`).join("")}</select></label>
 ${showCond ? `<label><span>Condition</span><select name="cond"><option value="">New &amp; pre-owned</option><option value="new">New</option><option value="preowned">Pre-owned</option></select></label>` : ""}
 <label><span>Sort</span><select name="sort"><option value="">Recommended</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="year-desc">Newest year</option></select></label>
-<label class="f-q"><span>Search</span><input name="q" type="search" placeholder="Model, reference, dial…"></label><p class="f-count" data-count-out>${ws.length} watches</p></form>`;
+<label class="f-q"><span>Search</span><input name="q" type="search" placeholder="Model, reference, dial…"></label><p class="f-count" data-count-out>${ws.length + items.length} watches</p></form>`;
 }
-function listing(o: { path: string; title: string; h1: string; kicker: string; intro: string; desc: string; ws: Watch[]; crumb: [string, string][]; showCond?: boolean; after?: string; cur: Cur; extraLd?: object[]; rawTitle?: boolean }): Out {
+function listing(o: { path: string; title: string; h1: string; kicker: string; intro: string; desc: string; ws: Watch[]; items?: Item[]; crumb: [string, string][]; showCond?: boolean; after?: string; cur: Cur; extraLd?: object[]; rawTitle?: boolean }): Out {
   return {
     path: o.path, title: o.title, rawTitle: o.rawTitle, description: o.desc, jsonLd: [crumbLd(o.crumb), itemList(o.ws), ...(o.extraLd ?? [])],
     body: `<section class="page-hd"><div class="wrap">${crumbs(o.crumb)}<p class="kicker">${esc(o.kicker)}</p><h1 class="h1" data-split>${esc(o.h1)}</h1><p class="lead">${esc(o.intro)}</p></div></section>
-<section class="sec sec-tight"><div class="wrap">${filters(o.ws, o.showCond ?? true)}
-<div class="grid" data-list>${o.ws.map((w, i) => card(w, o.cur, i < 4)).join("")}</div><p class="empty" data-empty hidden>No watches match. <a href="/contact">Ask us to source one →</a></p></div></section>${o.after ?? ""}`,
+<section class="sec sec-tight"><div class="wrap">${filters(o.ws, o.showCond ?? true, o.items ?? [])}
+<div class="grid" data-list>${o.ws.map((w, i) => card(w, o.cur, i < 4)).join("")}${(o.items ?? []).map((i) => itemCard(i, o.cur)).join("")}</div><p class="empty" data-empty hidden>No watches match. <a href="/contact">Ask us to source one →</a></p></div></section>${o.after ?? ""}`,
   };
 }
 export const all = (cur: Cur) => listing({ cur, path: "/watches", title: "Luxury Watches for Sale — New & Pre-Owned", h1: "All watches", kicker: "The collection",
   intro: "Every watch is authenticated, priced in US dollars and shipped free, insured overnight to the US and Canada.",
   desc: "Shop authenticated new and pre-owned luxury watches: Rolex, Patek Philippe, Audemars Piguet, Omega, Cartier, Tudor and more. Free insured shipping in the US and Canada.",
-  ws: WATCHES, crumb: [["/watches", "All watches"]] });
+  ws: WATCHES, items: watchItems, crumb: [["/watches", "All watches"]] });
 export const preowned = (cur: Cur) => listing({ cur, path: "/pre-owned", title: "Pre-Owned Luxury Watches — Authenticated", h1: "Pre-owned watches", kicker: "Pre-owned", showCond: false,
   intro: "Opened, timed and pressure-tested by a watchmaker. Every listing states the year, the condition grade and exactly what comes with it.",
   desc: "Authenticated pre-owned Rolex, Patek Philippe, Audemars Piguet, Omega and Breitling watches with box and papers. Full-refund authenticity guarantee, insured overnight shipping.",
@@ -98,10 +101,10 @@ export const newWatches = (cur: Cur) => listing({ cur, path: "/new", title: "New
 
 export function brands(): Out {
   return {
-    path: "/brands", title: "Watch Brands — Rolex, Patek Philippe, AP, Omega & More", description: "Browse authenticated new and pre-owned watches by brand: Rolex, Patek Philippe, Audemars Piguet, Omega, Cartier, Tudor, TAG Heuer, Breitling and IWC.",
+    path: "/brands", title: "Watch Brands — Rolex, Patek Philippe, AP, Omega & More", description: "Browse authenticated new and pre-owned watches by brand: Rolex, Patek Philippe, Audemars Piguet, Omega, Cartier, Tudor, TAG Heuer, Breitling, IWC, Longines and Oris.",
     jsonLd: [crumbLd([["/brands", "Brands"]])],
     body: `<section class="page-hd"><div class="wrap">${crumbs([["/brands", "Brands"]])}<p class="kicker">Brands</p><h1 class="h1" data-split>Shop by brand</h1></div></section>
-<section class="sec sec-tight"><div class="wrap brand-grid" data-stagger>${BRANDS.map((b) => { const n = WATCHES.filter((w) => brandSlug(w.brand) === b.slug).length; return `<a class="brand-card" href="/brands/${b.slug}"><h2>${esc(b.name)}</h2><p>${esc(b.line)}</p><span>${n} ${n === 1 ? "watch" : "watches"} →</span></a>`; }).join("")}</div></section>`,
+<section class="sec sec-tight"><div class="wrap brand-grid" data-stagger>${BRANDS.map((b) => { const n = WATCHES.filter((w) => brandSlug(w.brand) === b.slug).length + watchItems.filter((i) => itemBrandSlug(i) === b.slug).length; return `<a class="brand-card" href="/brands/${b.slug}"><h2>${esc(b.name)}</h2><p>${esc(b.line)}</p><span>${n} ${n === 1 ? "watch" : "watches"} →</span></a>`; }).join("")}</div></section>`,
   };
 }
 // Brand hub pages: extra copy, buying checklist and FAQ under the listing grid (sitemap lastmod: BRAND_UPDATED in src/index.ts).
@@ -165,17 +168,17 @@ Buying from Canada? Prices are in US dollars with an approximate Canadian-dollar
 export function brand(cur: Cur, slug: string): Out | null {
   const b = BRANDS.find((x) => x.slug === slug);
   if (!b) return null;
-  const ws = WATCHES.filter((w) => brandSlug(w.brand) === slug);
+  const ws = WATCHES.filter((w) => brandSlug(w.brand) === slug), items = watchItems.filter((i) => itemBrandSlug(i) === slug);
   const hub = BRAND_HUB[slug];
   if (hub) return listing({ cur, path: `/brands/${slug}`, title: hub.title, rawTitle: true, h1: hub.h1, kicker: hub.kicker, intro: hub.intro, desc: hub.desc,
-    ws, crumb: [["/brands", "Brands"], [`/brands/${slug}`, b.name]], extraLd: [faqLd(hub.faq)],
+    ws, items, crumb: [["/brands", "Brands"], [`/brands/${slug}`, b.name]], extraLd: [faqLd(hub.faq)],
     after: `<section class="sec sec-ivory"><div class="wrap narrow prose">${md(hub.body)}</div></section>
 <section class="sec"><div class="wrap narrow"><p class="kicker">Questions</p><h2 class="h2" data-split>${esc(hub.faqTitle)}</h2>${faqHtml(hub.faq)}</div></section>` });
   return listing({ cur, path: `/brands/${slug}`, title: `${b.name} Watches for Sale — New & Pre-Owned`, h1: `${b.name} watches`, kicker: "Brand",
     intro: `${b.line} Authenticated, with free insured shipping to the US and Canada.`,
     desc: `Shop authenticated ${b.name} watches, new and pre-owned. ${b.line} Pay by crypto or bank wire, free insured overnight shipping.`,
-    ws, crumb: [["/brands", "Brands"], [`/brands/${slug}`, b.name]],
-    after: ws.length ? "" : `<section class="sec"><div class="wrap narrow"><p class="lead">New ${esc(b.name)} pieces arrive often. <a href="/contact">Tell us the reference you want →</a></p></div></section>` });
+    ws, items, crumb: [["/brands", "Brands"], [`/brands/${slug}`, b.name]],
+    after: ws.length || items.length ? "" : `<section class="sec"><div class="wrap narrow"><p class="lead">New ${esc(b.name)} pieces arrive often. <a href="/contact">Tell us the reference you want →</a></p></div></section>` });
 }
 
 // ---------- product ----------
@@ -219,6 +222,39 @@ ${w.checks?.length ? `<h2 class="h3 pdp-checks-h">What to check on a ${esc(w.ref
 ${w.guides?.length ? `<p class="pdp-checks-more">Read next: ${w.guides.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join(" · ")}</p>` : ""}
 </div></div></div></section>
 ${related.length ? `<section class="sec"><div class="wrap"><div class="sec-h"><h2 class="h2">You may also like</h2></div><div class="grid" data-stagger>${related.map((x) => card(x, cur)).join("")}</div></div></section>` : ""}`,
+  };
+}
+
+// ---------- restored items (src/items.ts): priced, sold by inquiry ----------
+export function itemsPage(cur: Cur, kind: Exclude<ItemKind, "watch">): Out {
+  const p = ITEM_PAGES[kind], items = ITEMS.filter((i) => i.kind === kind), crumb: [string, string][] = [[`/${kind}`, p.label]];
+  const others = (Object.keys(ITEM_PAGES) as (keyof typeof ITEM_PAGES)[]).filter((k) => k !== kind);
+  return {
+    path: `/${kind}`, title: p.title, description: p.desc,
+    jsonLd: [crumbLd(crumb), { "@context": "https://schema.org", "@type": "ItemList", itemListElement: items.map((i, n) => ({ "@type": "ListItem", position: n + 1, url: SITE.url + itemPath(i), name: itemName(i) })) }],
+    body: `<section class="page-hd"><div class="wrap">${crumbs(crumb)}<p class="kicker">Beyond watches</p><h1 class="h1" data-split>${esc(p.h1)}</h1><p class="lead">${esc(p.intro)} Ask us for photos and details of any piece.</p></div></section>
+<section class="sec sec-tight"><div class="wrap"><div class="grid">${items.map((i) => itemCard(i, cur)).join("")}</div><p>${others.map((k) => `<a class="more" href="/${k}">${esc(ITEM_PAGES[k].label)} →</a>`).join(" &nbsp; ")} &nbsp; <a class="more" href="/watches">All watches →</a></p></div></section>`,
+  };
+}
+export function item(cur: Cur, slug: string, watchUrl: boolean): Out | null {
+  const i = ITEM_BY_SLUG.get(slug);
+  if (!i || (i.kind === "watch") !== watchUrl) return null;
+  const name = itemName(i), bs = itemBrandSlug(i), svg = itemImg(i).endsWith(".svg");
+  const crumb: [string, string][] = i.kind === "watch" ? [["/brands", "Brands"], [`/brands/${bs}`, i.brand!], [itemPath(i), i.name]] : [[`/${i.kind}`, ITEM_PAGES[i.kind].label], [itemPath(i), i.name]];
+  const related = ITEMS.filter((x) => x.kind === i.kind && x.slug !== i.slug && !x.sold).slice(0, 4);
+  const up = crumb[crumb.length - 2]!;
+  return {
+    path: itemPath(i), ogType: "product", image: svg ? undefined : SITE.url + itemImg(i),
+    title: name, description: `${name} for ${money(i.price)}, for buyers in the US and Canada. Ask us to confirm ${i.ask} before you order.`,
+    jsonLd: [crumbLd(crumb)], // no Product markup until condition and availability are confirmed
+    body: `<section class="pdp"><div class="wrap">${crumbs(crumb)}<div class="pdp-in">
+<div class="pdp-media" data-reveal="zoom"><div class="pdp-img"><img src="${itemImg(i)}" alt="${esc(itemAlt(i))}" width="400" height="560" fetchpriority="high"></div>${svg ? `<p class="small muted">Illustration, not a photo. Ask for real photos of this piece.</p>` : ""}</div>
+<div class="pdp-info"><p class="kicker"><a href="${up[0]}">${esc(up[1])}</a> · ${esc(i.type)}</p><h1 class="h1 pdp-h">${esc(name)}</h1>
+<p class="pdp-price">${money(i.price)}${cur === "CAD" ? ` <small>${money(i.price, "CAD")}</small>` : ""}</p>
+${i.sold ? `<p class="sold-note">This piece has been sold. <a href="/contact">Ask us to find another →</a></p>` : `<p class="pdp-ask">Before you order, ask us to confirm ${esc(i.ask)}.</p><div class="pdp-cta"><a class="btn btn-gold" href="/contact?watch=${i.slug}">Ask about this piece</a></div>`}
+<ul class="pdp-trust">${i.kind === "watch" ? `<li>Authenticity guaranteed — full refund if ever shown not genuine</li>` : ""}<li>For buyers in the US and Canada</li><li>Pay by crypto (BTC, ETH, USDT, USDC) or bank wire</li></ul>
+<p class="pdp-blurb">${esc(i.blurb)}</p></div></div></div></section>
+${related.length ? `<section class="sec"><div class="wrap"><div class="sec-h"><h2 class="h2">You may also like</h2></div><div class="grid" data-stagger>${related.map((x) => itemCard(x, cur)).join("")}</div></div></section>` : ""}`,
   };
 }
 
@@ -338,7 +374,7 @@ We buy watches and take trade-ins, source specific references on request and sup
 ${companyName()} · ${[shown(SITE.address1), shown(SITE.address2)].filter(Boolean).join(", ") || "United States"} · [${SITE.email}](mailto:${SITE.email})`));
 export function canada(cur: Cur): Out {
   return info("/canada", "Luxury Watches Shipped to Canada — Insured, All Provinces", "Shipping luxury watches to Canada", "Canada", "Buy authenticated Rolex, Omega, Cartier and more from Aurelium Watches with free insured delivery to every Canadian province. Customs, GST/HST and payment explained.",
-    md(`We ship to every Canadian province and territory — free, fully insured, with adult signature. Prices on the site show an approximate Canadian-dollar figure${cur === "CAD" ? " (you're seeing it now)" : ""}; orders are charged in US dollars.
+    md(`Aurelium Watches ships to every Canadian province and territory — free, fully insured, with adult signature. Prices on the site show an approximate Canadian-dollar figure${cur === "CAD" ? " (you're seeing it now)" : ""}; orders are charged in US dollars.
 
 ## Customs, duty and GST/HST
 Every parcel goes with a commercial invoice showing the true value and the country of manufacture. GST or HST, and any duty that applies, is collected by the carrier at delivery. Read our guide: [buying a luxury watch from the US in Canada](/guides/buying-a-luxury-watch-from-the-us-in-canada).
@@ -359,8 +395,8 @@ Our ${P.returnDays}-day [returns policy](/returns) applies to Canadian orders.
 [Shop pre-owned](/pre-owned) · [Shop new](/new) · [Wholesale for Canadian dealers](/wholesale)`));
 }
 export function contact(watchSlug?: string | null): Out {
-  const pw = watchSlug ? BY_SLUG.get(watchSlug) : undefined;
-  const pre = pw ? `I'm interested in the ${watchTitle(pw)} (${SITE.url}/watch/${pw.slug}). Please let me know current availability, condition options and price.` : "";
+  const pw = watchSlug ? BY_SLUG.get(watchSlug) : undefined, pi = watchSlug ? ITEM_BY_SLUG.get(watchSlug) : undefined;
+  const pre = pw ? `I'm interested in the ${watchTitle(pw)} (${SITE.url}/watch/${pw.slug}). Please let me know current availability, condition options and price.` : pi ? `I'm interested in the ${itemName(pi)} (${SITE.url}${itemPath(pi)}). Please confirm availability and ${pi.ask}.` : "";
   const phone = shown(SITE.phone), wa = shown(SITE.whatsapp);
   return {
     path: "/contact", title: "Contact Aurelium Watches", description: "Questions about a watch, a live video request, selling or trading in your watch, or sourcing a reference? Contact Aurelium Watches by email, phone or WhatsApp.",
