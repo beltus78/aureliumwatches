@@ -135,3 +135,4 @@ Every SEO change goes here (newest first): date, what changed, why.
 - Sold by inquiry, no Product JSON-LD: the CSV has no reference, year or condition. CSV copy was rewritten (it had raw "/shop" text, brand-site links, and warranty and investment claims).
 - Old /product/<slug> and /product-category/ URLs for these items now 301 to the new pages (Search Demand row 100).
 - Search Demand row 97: alternateName "Aurelium" in the Store JSON-LD; "Aurelium Watches" in the /canada intro.
+- Photos (from Beltus, 2026-12-23): PSA Charizard (2), NBA rookie cards (3) and watch winder (2) now show real images in place of the illustration (`PHOTOS` in catalog.ts, files in public/photos).

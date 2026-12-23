@@ -1,5 +1,5 @@
 import { BRANDS, brandSlug, condLabel, img, imgAlt, onRequest, watchName, watchTitle, type Watch } from "./catalog";
-import { itemAlt, itemBrandSlug, itemImg, itemName, itemPath, type Item } from "./items";
+import { itemAlt, itemBrandSlug, itemImg, itemName, itemPath, itemPhotos, type Item } from "./items";
 import { PAY, PAY_LABEL, PROMISES, SITE, companyName, money, shown, type Cur } from "./site";
 
 export const esc = (v: unknown) =>
@@ -32,7 +32,7 @@ export function card(w: Watch, cur: Cur, eager = false) {
 /** Card for a restored item (src/items.ts): priced, but sold by inquiry, so no "Add to bag". */
 export function itemCard(i: Item, cur: Cur) {
   return `<article class="card" data-w data-brand="${itemBrandSlug(i)}" data-cond="inquiry" data-price="${i.price}" data-year="" data-q="${esc(`${itemName(i)} ${i.type}`.toLowerCase())}">
-<a class="card-img" href="${itemPath(i)}" tabindex="-1" aria-hidden="true"><img src="${itemImg(i)}" alt="${esc(itemAlt(i))}" width="400" height="560" loading="lazy" decoding="async">${i.sold ? `<span class="chip c-sold">Sold</span>` : ""}</a>
+<a class="card-img${itemPhotos(i) ? " is-photo" : ""}" href="${itemPath(i)}" tabindex="-1" aria-hidden="true"><img src="${itemImg(i)}" alt="${esc(itemAlt(i))}" width="400" height="560" loading="lazy" decoding="async">${i.sold ? `<span class="chip c-sold">Sold</span>` : ""}</a>
 <div class="card-b"><p class="card-k">${esc(i.brand ?? "Watch accessories")}</p><h3 class="card-h"><a href="${itemPath(i)}">${esc(i.name)}</a></h3>
 <p class="card-m">${esc(i.type)} · Ask for details and photos</p>
 <div class="card-f"><p class="card-p"><b>${money(i.price)}</b>${cur === "CAD" ? `<small>${money(i.price, "CAD")}</small>` : ""}</p>${i.sold ? "" : `<a class="add" href="/contact?watch=${i.slug}" aria-label="Ask about the ${esc(itemName(i))}">Ask availability</a>`}</div></div></article>`;
@@ -75,7 +75,7 @@ ${pg.noindex ? `<meta name="robots" content="noindex,follow">` : `<link rel="can
 ${VERIFY.google ? `<meta name="google-site-verification" content="${esc(VERIFY.google)}">` : ""}${VERIFY.bing ? `<meta name="msvalidate.01" content="${esc(VERIFY.bing)}">` : ""}
 <meta name="theme-color" content="#0A0D14"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2">
+<link rel="stylesheet" href="/styles.css?v=3">
 ${[orgLd, ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("")}
 </head><body>
 <a class="skip" href="#main">Skip to content</a>

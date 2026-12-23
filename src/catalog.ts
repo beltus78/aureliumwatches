@@ -211,7 +211,7 @@ export const watchName = (w: Watch) => `${w.brand} ${w.model}`;
 export const watchTitle = (w: Watch) => `${w.brand} ${w.model} ${w.ref}${w.cond === "preowned" ? ` (${w.year})` : ""}`;
 export const condLabel = (w: Watch) => (w.cond === "new" ? "New" : w.cond === "preowned" ? "Pre-owned" : "Available to order");
 /** Image URLs: real photos if present (public/photos/<slug>-1.webp), else the generated illustration. */
-export const PHOTOS: Record<string, number> = {}; // e.g. { "rolex-submariner-date-126610ln-2023": 4 }
+export const PHOTOS: Record<string, number> = { "psa-graded-charizard-card": 2, "nba-rookie-card-collection": 3, "luxury-watch-winder": 2 }; // e.g. { "rolex-submariner-date-126610ln-2023": 4 }
 export const img = (w: Watch, i = 1) => (PHOTOS[w.slug] ? `/photos/${w.slug}-${i}.webp` : `/img/w/${w.slug}.svg`);
 /** Product page <title>, e.g. "Pre-Owned Rolex Submariner Date 126610LN (2023) for Sale". Brand and reference always stay;
  *  if it's over 65 chars, "for Sale", then the year, then trailing model words are dropped. */

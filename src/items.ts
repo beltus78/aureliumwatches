@@ -75,7 +75,9 @@ export const ITEMS: Item[] = [
 export const ITEM_BY_SLUG = new Map(ITEMS.map((i) => [i.slug, i]));
 export const itemName = (i: Item) => (i.brand && i.brand !== "Coins" && i.brand !== "Sports cards" && i.brand !== "Pokémon" || i.slug.startsWith("pokemon") ? `${i.brand} ${i.name}` : i.name);
 export const itemPath = (i: Item) => `/${i.kind === "watch" ? "watch" : "shop"}/${i.slug}`;
-export const itemImg = (i: Item) => (PHOTOS[i.slug] ? `/photos/${i.slug}-1.webp` : `/img/w/${i.slug}.svg`);
+export const itemImg = (i: Item, n = 1) => (PHOTOS[i.slug] ? `/photos/${i.slug}-${n}.webp` : `/img/w/${i.slug}.svg`);
+/** Number of real photos (0 = illustration only). */
+export const itemPhotos = (i: Item) => PHOTOS[i.slug] ?? 0;
 export const itemAlt = (i: Item) => `${itemName(i)}${PHOTOS[i.slug] ? "" : ", illustration"}`;
 export const itemBrandSlug = (i: Item) => BRANDS.find((b) => b.name === i.brand && i.kind === "watch")?.slug ?? "";
 export const watchItems = ITEMS.filter((i) => i.kind === "watch");

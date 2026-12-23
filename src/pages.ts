@@ -2,7 +2,7 @@ import { BRANDS, BY_SLUG, WATCHES, brandSlug, condLabel, img, imgAlt, onRequest,
 import { FAQ, POLICIES, md } from "./content";
 import { GUIDES, GUIDE_BY_SLUG } from "./guides";
 import { card, crumbLd, crumbs, esc, holdNote, itemCard, type Page } from "./html";
-import { ITEMS, ITEM_BY_SLUG, ITEM_PAGES, itemAlt, itemBrandSlug, itemImg, itemName, itemPath, watchItems, type Item, type ItemKind } from "./items";
+import { ITEMS, ITEM_BY_SLUG, ITEM_PAGES, itemAlt, itemBrandSlug, itemImg, itemName, itemPath, itemPhotos, watchItems, type Item, type ItemKind } from "./items";
 import { CA_PROV, PAY, PAY_LABEL, PAY_NOTE, PROMISES, SITE, US_STATES, companyName, money, shown, type Cur } from "./site";
 import { watchSvg } from "./watch-svg";
 
@@ -239,7 +239,7 @@ export function itemsPage(cur: Cur, kind: Exclude<ItemKind, "watch">): Out {
 export function item(cur: Cur, slug: string, watchUrl: boolean): Out | null {
   const i = ITEM_BY_SLUG.get(slug);
   if (!i || (i.kind === "watch") !== watchUrl) return null;
-  const name = itemName(i), bs = itemBrandSlug(i), svg = itemImg(i).endsWith(".svg");
+  const name = itemName(i), bs = itemBrandSlug(i), photos = itemPhotos(i), svg = !photos;
   const crumb: [string, string][] = i.kind === "watch" ? [["/brands", "Brands"], [`/brands/${bs}`, i.brand!], [itemPath(i), i.name]] : [[`/${i.kind}`, ITEM_PAGES[i.kind].label], [itemPath(i), i.name]];
   const related = ITEMS.filter((x) => x.kind === i.kind && x.slug !== i.slug && !x.sold).slice(0, 4);
   const up = crumb[crumb.length - 2]!;
@@ -248,7 +248,7 @@ export function item(cur: Cur, slug: string, watchUrl: boolean): Out | null {
     title: name, description: `${name} for ${money(i.price)}, for buyers in the US and Canada. Ask us to confirm ${i.ask} before you order.`,
     jsonLd: [crumbLd(crumb)], // no Product markup until condition and availability are confirmed
     body: `<section class="pdp"><div class="wrap">${crumbs(crumb)}<div class="pdp-in">
-<div class="pdp-media" data-reveal="zoom"><div class="pdp-img"><img src="${itemImg(i)}" alt="${esc(itemAlt(i))}" width="400" height="560" fetchpriority="high"></div>${svg ? `<p class="small muted">Illustration, not a photo. Ask for real photos of this piece.</p>` : ""}</div>
+<div class="pdp-media" data-reveal="zoom"><div class="pdp-img${svg ? "" : " is-photo"}"><img src="${itemImg(i)}" alt="${esc(itemAlt(i))}" width="400" height="560" fetchpriority="high"></div>${photos > 1 ? `<div class="pdp-more">${Array.from({ length: photos - 1 }, (_, k) => `<a href="${itemImg(i, k + 2)}"><img src="${itemImg(i, k + 2)}" alt="${esc(`${name}, photo ${k + 2}`)}" width="400" height="560" loading="lazy"></a>`).join("")}</div>` : ""}${svg ? `<p class="small muted">Illustration, not a photo. Ask for real photos of this piece.</p>` : `<p class="small muted">Ask us to confirm exactly what is included before you order.</p>`}</div>
 <div class="pdp-info"><p class="kicker"><a href="${up[0]}">${esc(up[1])}</a> · ${esc(i.type)}</p><h1 class="h1 pdp-h">${esc(name)}</h1>
 <p class="pdp-price">${money(i.price)}${cur === "CAD" ? ` <small>${money(i.price, "CAD")}</small>` : ""}</p>
 ${i.sold ? `<p class="sold-note">This piece has been sold. <a href="/contact">Ask us to find another →</a></p>` : `<p class="pdp-ask">Before you order, ask us to confirm ${esc(i.ask)}.</p><div class="pdp-cta"><a class="btn btn-gold" href="/contact?watch=${i.slug}">Ask about this piece</a></div>`}

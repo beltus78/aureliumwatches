@@ -1,7 +1,8 @@
 // Restored items: priced but never purchasable online, and never clashing with the main catalog.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BRANDS, BY_SLUG, orderLines } from "../src/catalog";
+import { existsSync } from "node:fs";
+import { BRANDS, BY_SLUG, PHOTOS, orderLines } from "../src/catalog";
 import { ITEMS, ITEM_BY_SLUG, itemBrandSlug } from "../src/items";
 
 test("items have unique slugs, a price and an illustration", () => {
@@ -16,4 +17,8 @@ test("items have unique slugs, a price and an illustration", () => {
 
 test("checkout refuses items", () => {
   for (const i of ITEMS) assert.equal(orderLines([i.slug]).ok, false, i.slug);
+});
+
+test("every photo switched on in PHOTOS exists in public/photos", () => {
+  for (const [slug, n] of Object.entries(PHOTOS)) for (let i = 1; i <= n; i++) assert.ok(existsSync(`public/photos/${slug}-${i}.webp`), `${slug}-${i}`);
 });

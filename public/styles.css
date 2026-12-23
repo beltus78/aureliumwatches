@@ -298,3 +298,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
 .no-motion [data-reveal],.no-motion [data-stagger]>*{opacity:1!important;transform:none!important}
 .no-motion .story{height:auto}.no-motion .story-stage{position:relative;height:auto;min-height:100vh}.no-motion .chap:not(:first-child){display:none}.no-motion .chap{position:relative;top:auto;translate:none}
 @media (prefers-reduced-motion:reduce){.marquee-in{animation:none}.hero-watch .hs{animation:none}}
+
+/* real product photos (restored items): show the whole photo, whatever its shape */
+.card-img.is-photo img,.pdp-img.is-photo img{width:100%;height:100%;max-width:100%;object-fit:contain;padding:6%}
+.card-img.is-photo img{left:0;top:0;translate:none}
+.pdp-more{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.pdp-more a{aspect-ratio:4/5;background:#131824;border:1px solid var(--line2);display:block}
+.pdp-more img{width:100%;height:100%;object-fit:contain;padding:6%}
