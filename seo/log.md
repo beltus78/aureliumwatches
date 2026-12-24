@@ -157,3 +157,4 @@ Every SEO change goes here (newest first): date, what changed, why.
 - /canada links all province guides (Competitor Watch 67); "How your watch is checked" on watch pages, from /authenticity (Competitor Watch 68).
 - SC-051: /brand/hermes, /brand/tiffany*, /brand/van-cleef* → /jewelry; /brand/aurelium-accessories → /accessories; /shop-2(/page/N) → /watches; other unknown /brand/<x> → /brands.
 - Fact notes: Patek's site now rates the Aquanaut 5167A at 30 m (our 2019 listing says 120 m, as in older papers). Canada's 2026 surtax follows US origin, not shipping route.
+- Aquanaut 5167A-001 listing: water resistance corrected from 120 m to 30 m, as on Patek's page for that reference. The Aquanaut vs Nautilus guide explains the older 120 m figure and stays as is.

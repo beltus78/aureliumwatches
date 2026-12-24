@@ -83,7 +83,7 @@ const W: Watch[] = [
     blurb: "The Moonwatch, new and unworn, with Hesalite crystal and the manual-wind calibre 3861. Full warranty.",
     look: { shape: "round", metal: "steel", dial: "#0e0f12", bezel: "tachy", bezelColor: "#0c0c0e", strap: "oyster", subdials: 3, hands: "sword" } },
   { slug: "patek-philippe-aquanaut-5167a-2019", brand: "Patek Philippe", model: "Aquanaut", ref: "5167A-001", year: 2019, cond: "preowned", grade: "Excellent", set: "Box & papers", price: 38950,
-    caseMm: 40.8, material: "Stainless steel", movement: "Automatic, calibre 324 S C", dial: "Black gradient, embossed pattern", bracelet: "Tropical composite strap", water: "120 m", power: "45 hours",
+    caseMm: 40.8, material: "Stainless steel", movement: "Automatic, calibre 324 S C", dial: "Black gradient, embossed pattern", bracelet: "Tropical composite strap", water: "30 m", power: "45 hours",
     blurb: "Aquanaut 5167A from 2019 with its black embossed dial and composite strap. Complete with box, Certificate of Origin and spare strap.",
     look: { shape: "cushion", metal: "steel", dial: "#1b1d21", bezel: "plain", strap: "rubber", strapColor: "#1c1e22", date: true, hands: "sword" }, featured: true,
     guides: [["/guides/patek-philippe-aquanaut-vs-nautilus", "Aquanaut vs Nautilus"]] },
