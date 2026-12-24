@@ -229,8 +229,49 @@ export const PHOTOS: Record<string, number> = {
   "psa-graded-charizard-card": 2,
   "rolex-datejust-41-silver-dial": 1,
   "rolex-gmt-master-ii-126710blro-2021": 2,
+  "rolex-submariner-date-126610ln-2023": 1,
+  "rolex-cosmograph-daytona-126500ln-white-2024": 2,
+  "omega-speedmaster-moonwatch-professional-new": 1,
+  "tag-heuer-carrera-chronograph-cbn2011-new": 1,
+  "breitling-navitimer-b01-43-ab0138-2022": 1,
+  "patek-philippe-nautilus-5811-1g-001": 1,
+  "audemars-piguet-royal-oak-15510st-blue-2023": 1,
+  "tudor-black-bay-58-m79030n-new": 2,
+  "patek-philippe-calatrava": 1,
+  "iwc-big-pilot": 1,
+  "oris-aquis-date": 1,
+  "van-cleef-alhambra-necklace": 1,
+  "tiffany-t-bracelet": 1,
+  "premium-watch-storage-box": 1,
+  "nfl-patrick-mahomes-card": 1,
+  "canadian-maple-leaf-gold-coin": 1,
+  "yu-gi-oh-blue-eyes-white-dragon": 1,
 };
+/** Photos that may not show the exact version listed. The note names the known difference and shows under the photo; delete the entry once a photo of the real piece is in. */
+export const REF_NOTES: Record<string, string> = {
+  "rolex-submariner-date-126610ln-2023": "It may show an earlier Submariner Date than the 126610LN listed here.",
+  "rolex-cosmograph-daytona-126500ln-white-2024": "It shows a white-dial Daytona and may be the earlier 116500LN, not the 126500LN listed here.",
+  "omega-speedmaster-moonwatch-professional-new": "It may show an earlier Speedmaster Professional than the reference listed here.",
+  "tag-heuer-carrera-chronograph-cbn2011-new": "It shows a black dial on a rubber strap. This listing is the blue dial on a steel bracelet.",
+  "breitling-navitimer-b01-43-ab0138-2022": "It shows an earlier black-dial Navitimer on a steel bracelet, so dial details differ from the reference listed here.",
+  "patek-philippe-nautilus-5811-1g-001": "It shows an earlier Nautilus. This listing is the 5811/1G in white gold.",
+  "audemars-piguet-royal-oak-15510st-blue-2023": "It shows an earlier blue-dial Royal Oak with a different dial logo from the 15510ST listed here.",
+  "tudor-black-bay-58-m79030n-new": "It shows the watch on leather and fabric straps. This listing comes on the steel bracelet.",
+  "patek-philippe-calatrava": "It shows one Calatrava version, in yellow gold.",
+  "iwc-big-pilot": "It shows one Big Pilot version, with a black dial and a brown strap.",
+  "oris-aquis-date": "It shows one Aquis Date version, with a green dial.",
+  "van-cleef-alhambra-necklace": "It shows one Alhambra version, a single white motif in yellow gold.",
+  "tiffany-t-bracelet": "It shows one Tiffany T version, a thin white-metal wire bracelet.",
+  "premium-watch-storage-box": "It shows a green ten-slot box. The box you receive may differ.",
+  "nfl-patrick-mahomes-card": "It shows a 2017 Donruss Optic card graded PSA 10. The card, grade and certification number may differ.",
+  "canadian-maple-leaf-gold-coin": "It shows the 1/2 oz coin, dated 2022. Ask us to confirm the weight and year.",
+  "yu-gi-oh-blue-eyes-white-dragon": "It is a card image, not a photo of the card for sale. The set code and edition may differ.",
+};
+/** Photo caption on a product page. */
+export const refCaption = (slug: string) => `Reference photo. ${REF_NOTES[slug]} Ask us for photos of the exact piece before you buy.`;
 export const img = (w: Watch, i = 1) => (PHOTOS[w.slug] ? `/photos/${w.slug}-${i}.webp` : `/img/w/${w.slug}.svg`);
+/** Image for places with no caption (structured data, social cards, home hero, bag): never a reference photo. */
+export const exactImg = (w: Watch) => (REF_NOTES[w.slug] ? `/img/w/${w.slug}.svg` : img(w));
 /** Product page <title>, e.g. "Pre-Owned Rolex Submariner Date 126610LN (2023) for Sale". Brand and reference always stay;
  *  if it's over 65 chars, "for Sale", then the year, then trailing model words are dropped. */
 export const productTitle = (w: Watch) => {
@@ -247,7 +288,7 @@ export const productTitle = (w: Watch) => {
 };
 /** Descriptive alt text for watch images (says "illustration" until real photos are added). */
 export const photoCount = (w: Watch) => PHOTOS[w.slug] ?? 0;
-export const imgAlt = (w: Watch) => `${onRequest(w) ? "" : `${condLabel(w)} `}${watchTitle(w)}${PHOTOS[w.slug] ? "" : ", illustration"}`;
+export const imgAlt = (w: Watch) => `${onRequest(w) ? "" : `${condLabel(w)} `}${watchTitle(w)}${REF_NOTES[w.slug] ? ", reference photo" : PHOTOS[w.slug] ? "" : ", illustration"}`;
 /** Validates checkout items: only purchasable watches with a real price. Price-on-request pieces are refused (they go to an inquiry). */
 export function orderLines(slugs: string[]): { ok: true; items: { slug: string; name: string; price_usd: number }[] } | { ok: false; error: string } {
   if (!slugs.length || slugs.length > 20) return { ok: false, error: "Your bag is empty." };

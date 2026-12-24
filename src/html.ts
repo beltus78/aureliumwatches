@@ -1,4 +1,4 @@
-import { BRANDS, brandSlug, condLabel, img, imgAlt, onRequest, photoCount, watchName, watchTitle, type Watch } from "./catalog";
+import { BRANDS, REF_NOTES, brandSlug, condLabel, img, imgAlt, onRequest, photoCount, watchName, watchTitle, type Watch } from "./catalog";
 import { itemAlt, itemBrandSlug, itemImg, itemName, itemPath, itemPhotos, type Item } from "./items";
 import { PAY, PAY_LABEL, PROMISES, SITE, companyName, money, shown, type Cur } from "./site";
 
@@ -20,10 +20,12 @@ export const price = (usd: number, cur: Cur) => money(usd, cur);
 const priceBlock = (w: Watch, cur: Cur) => onRequest(w) ? `<b>Price on request</b>` :
   `<b>${money(w.price)}</b>${cur === "CAD" ? `<small>${money(w.price, "CAD")}</small>` : ""}`;
 
+const refChip = (slug: string) => REF_NOTES[slug] ? `<span class="chip c-ref">Reference photo</span>` : "";
+
 /** Catalog card used in every listing. */
 export function card(w: Watch, cur: Cur, eager = false) {
   return `<article class="card" data-w data-brand="${brandSlug(w.brand)}" data-cond="${w.cond}" data-price="${w.price ?? ""}" data-year="${w.year ?? ""}" data-q="${esc(`${watchTitle(w)} ${w.dial} ${w.material}`.toLowerCase())}">
-<a class="card-img${photoCount(w) ? " is-photo" : ""}" href="/watch/${w.slug}" tabindex="-1" aria-hidden="true"><img src="${img(w)}" alt="${esc(imgAlt(w))}" width="400" height="560"${eager ? "" : ' loading="lazy"'} decoding="async"><span class="chip c-${w.cond}">${condLabel(w)}</span>${w.sold ? `<span class="chip c-sold">Sold</span>` : ""}</a>
+<a class="card-img${photoCount(w) ? " is-photo" : ""}" href="/watch/${w.slug}" tabindex="-1" aria-hidden="true"><img src="${img(w)}" alt="${esc(imgAlt(w))}" width="400" height="560"${eager ? "" : ' loading="lazy"'} decoding="async"><span class="chip c-${w.cond}">${condLabel(w)}</span>${refChip(w.slug)}${w.sold ? `<span class="chip c-sold">Sold</span>` : ""}</a>
 <div class="card-b"><p class="card-k">${esc(w.brand)}</p><h3 class="card-h"><a href="/watch/${w.slug}">${esc(w.model)}</a></h3>
 <p class="card-m">Ref. ${esc(w.ref)} · ${onRequest(w) ? "New or pre-owned · Sourced to order" : `${w.cond === "new" ? "New" : w.year} · ${esc(w.set)}`}</p>
 <div class="card-f"><p class="card-p">${priceBlock(w, cur)}</p>${w.sold ? "" : onRequest(w) ? `<a class="add" href="/contact?watch=${w.slug}" aria-label="Ask about the ${esc(watchName(w))}">Ask availability</a>` : `<button class="add" type="button" data-add="${w.slug}" aria-label="Add ${esc(watchName(w))} to bag">Add to bag</button>`}</div></div></article>`;
@@ -32,7 +34,7 @@ export function card(w: Watch, cur: Cur, eager = false) {
 /** Card for a restored item (src/items.ts): priced, but sold by inquiry, so no "Add to bag". */
 export function itemCard(i: Item, cur: Cur) {
   return `<article class="card" data-w data-brand="${itemBrandSlug(i)}" data-cond="inquiry" data-price="${i.price}" data-year="" data-q="${esc(`${itemName(i)} ${i.type}`.toLowerCase())}">
-<a class="card-img${itemPhotos(i) ? " is-photo" : ""}" href="${itemPath(i)}" tabindex="-1" aria-hidden="true"><img src="${itemImg(i)}" alt="${esc(itemAlt(i))}" width="400" height="560" loading="lazy" decoding="async">${i.sold ? `<span class="chip c-sold">Sold</span>` : ""}</a>
+<a class="card-img${itemPhotos(i) ? " is-photo" : ""}" href="${itemPath(i)}" tabindex="-1" aria-hidden="true"><img src="${itemImg(i)}" alt="${esc(itemAlt(i))}" width="400" height="560" loading="lazy" decoding="async">${refChip(i.slug)}${i.sold ? `<span class="chip c-sold">Sold</span>` : ""}</a>
 <div class="card-b"><p class="card-k">${esc(i.brand ?? "Watch accessories")}</p><h3 class="card-h"><a href="${itemPath(i)}">${esc(i.name)}</a></h3>
 <p class="card-m">${esc(i.type)} · Ask for details and photos</p>
 <div class="card-f"><p class="card-p"><b>${money(i.price)}</b>${cur === "CAD" ? `<small>${money(i.price, "CAD")}</small>` : ""}</p>${i.sold ? "" : `<a class="add" href="/contact?watch=${i.slug}" aria-label="Ask about the ${esc(itemName(i))}">Ask availability</a>`}</div></div></article>`;
@@ -75,7 +77,7 @@ ${pg.noindex ? `<meta name="robots" content="noindex,follow">` : `<link rel="can
 ${VERIFY.google ? `<meta name="google-site-verification" content="${esc(VERIFY.google)}">` : ""}${VERIFY.bing ? `<meta name="msvalidate.01" content="${esc(VERIFY.bing)}">` : ""}
 <meta name="theme-color" content="#0A0D14"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=3">
+<link rel="stylesheet" href="/styles.css?v=4">
 ${[orgLd, ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("")}
 </head><body>
 <a class="skip" href="#main">Skip to content</a>

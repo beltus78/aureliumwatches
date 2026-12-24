@@ -2,7 +2,7 @@
 // Prices are the CSV "Sale Price". The CSV gives no reference, year, condition or set, so none is stated here and these
 // items are not purchasable online: the page shows the price and routes to an inquiry. Once an item's details are known,
 // move a watch into WATCHES (catalog.ts) with the same slug. Slugs match the old /product/<slug> URLs.
-import { BRANDS, PHOTOS, type Look } from "./catalog";
+import { BRANDS, PHOTOS, REF_NOTES, type Look } from "./catalog";
 import type { Art } from "./item-svg";
 
 export type ItemKind = "watch" | "jewelry" | "collectibles" | "accessories";
@@ -78,7 +78,7 @@ export const itemPath = (i: Item) => `/${i.kind === "watch" ? "watch" : "shop"}/
 export const itemImg = (i: Item, n = 1) => (PHOTOS[i.slug] ? `/photos/${i.slug}-${n}.webp` : `/img/w/${i.slug}.svg`);
 /** Number of real photos (0 = illustration only). */
 export const itemPhotos = (i: Item) => PHOTOS[i.slug] ?? 0;
-export const itemAlt = (i: Item) => `${itemName(i)}${PHOTOS[i.slug] ? "" : ", illustration"}`;
+export const itemAlt = (i: Item) => `${itemName(i)}${REF_NOTES[i.slug] ? ", reference photo" : PHOTOS[i.slug] ? "" : ", illustration"}`;
 export const itemBrandSlug = (i: Item) => BRANDS.find((b) => b.name === i.brand && i.kind === "watch")?.slug ?? "";
 export const watchItems = ITEMS.filter((i) => i.kind === "watch");
 

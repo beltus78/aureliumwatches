@@ -142,3 +142,6 @@ Every SEO change goes here (newest first): date, what changed, why.
 - Real photos now replace the illustration on 17 of the 34 original products (`PHOTOS` in catalog.ts, files in public/photos). Only photos that fit the listing's model, color and strap were used, one version per product.
 - Catalog watches with photos now get the photo card style and a thumbnail gallery, with a note to ask for photos or a live video of the exact watch.
 - Still illustrated because no supplied photo clearly fits: Submariner, Daytona, Speedmaster, Carrera, Navitimer, Nautilus, Royal Oak, Black Bay Fifty-Eight, Calatrava, Big Pilot, Aquis, Alhambra, Tiffany T, storage box, Mahomes card, Maple Leaf, Blue-Eyes.
+
+## 2026-12-24 — Reference photos on the remaining 17 products (Beltus: finish it with the photos we have)
+- Closest client photo used on each. A "Reference photo" label on cards and a caption on product pages name the known difference (`REF_NOTES` in catalog.ts). These photos are not used in Product JSON-LD or social cards.

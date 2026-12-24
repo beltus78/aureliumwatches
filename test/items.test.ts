@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { BRANDS, BY_SLUG, PHOTOS, orderLines } from "../src/catalog";
+import { BRANDS, BY_SLUG, PHOTOS, REF_NOTES, orderLines } from "../src/catalog";
 import { ITEMS, ITEM_BY_SLUG, itemBrandSlug } from "../src/items";
 
 test("items have unique slugs, a price and an illustration", () => {
@@ -21,4 +21,8 @@ test("checkout refuses items", () => {
 
 test("every photo switched on in PHOTOS exists in public/photos", () => {
   for (const [slug, n] of Object.entries(PHOTOS)) for (let i = 1; i <= n; i++) assert.ok(existsSync(`public/photos/${slug}-${i}.webp`), `${slug}-${i}`);
+});
+
+test("reference notes only exist for products with photos", () => {
+  for (const slug of Object.keys(REF_NOTES)) assert.ok(PHOTOS[slug] && (BY_SLUG.has(slug) || ITEM_BY_SLUG.has(slug)), slug);
 });

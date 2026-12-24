@@ -1,4 +1,4 @@
-import { BRANDS, BY_SLUG, WATCHES, brandSlug, condLabel, img, imgAlt, onRequest, photoCount, productTitle, purchasable, watchName, watchTitle, type Watch } from "./catalog";
+import { BRANDS, REF_NOTES, BY_SLUG, WATCHES, brandSlug, condLabel, exactImg, img, imgAlt, onRequest, photoCount, productTitle, purchasable, refCaption, watchName, watchTitle, type Watch } from "./catalog";
 import { FAQ, POLICIES, md } from "./content";
 import { GUIDES, GUIDE_BY_SLUG } from "./guides";
 import { card, crumbLd, crumbs, esc, holdNote, itemCard, type Page } from "./html";
@@ -32,7 +32,7 @@ function story() {
 ${i === 0 ? `<h1 class="h-hero">${title(h)}</h1>` : `<h2 class="h-hero">${title(h)}</h2>`}<p class="lead">${esc(p)}</p>
 ${cta ? `<p class="links">${i === 0 ? `<a class="btn btn-gold" href="/watches">Shop the collection</a><a class="btn btn-line" href="/wholesale">Wholesale for dealers</a>` : `<a class="btn btn-gold" href="/pre-owned">Pre-owned</a><a class="btn btn-line" href="/new">New watches</a>`}</p>` : ""}</div>`).join("")}</div>
 <div class="story-visual"><div class="hero-watch" aria-hidden="true">${watchSvg(hero.look, "hero", { animated: true })}</div>
-${flyPool.map((pair, i) => pair.map((slug, j) => { const w = BY_SLUG.get(slug)!, s = spots[j]!; return `<div class="fly-pos" style="left:${s.x}%;top:${s.y}%;width:${s.w}%"><a class="fly" data-fly="${i}" href="/watch/${w.slug}" tabindex="-1"><img src="${img(w)}" alt="${esc(imgAlt(w))}" width="400" height="560" loading="${i === 0 ? "eager" : "lazy"}"><i>${esc(w.brand)}</i></a></div>`; }).join("")).join("")}
+${flyPool.map((pair, i) => pair.map((slug, j) => { const w = BY_SLUG.get(slug)!, s = spots[j]!; return `<div class="fly-pos" style="left:${s.x}%;top:${s.y}%;width:${s.w}%"><a class="fly" data-fly="${i}" href="/watch/${w.slug}" tabindex="-1"><img src="${exactImg(w)}" alt="${esc(imgAlt(w))}" width="400" height="560" loading="${i === 0 ? "eager" : "lazy"}"><i>${esc(w.brand)}</i></a></div>`; }).join("")).join("")}
 </div></div><p class="story-hint" aria-hidden="true">Scroll</p></div></section>`;
 }
 
@@ -197,7 +197,7 @@ export function watch(cur: Cur, slug: string): Out | null {
   const wa = shown(SITE.whatsapp);
   const ask = `Hello, I'm interested in the ${watchTitle(w)} (${SITE.url}/watch/${w.slug}).`;
   const productLd = por ? null : {
-    "@context": "https://schema.org", "@type": "Product", name: watchTitle(w), sku: w.slug, mpn: w.ref, brand: { "@type": "Brand", name: w.brand }, image: [`${SITE.url}${img(w)}`],
+    "@context": "https://schema.org", "@type": "Product", name: watchTitle(w), sku: w.slug, mpn: w.ref, brand: { "@type": "Brand", name: w.brand }, image: [`${SITE.url}${exactImg(w)}`],
     description: w.blurb, color: w.dial, material: w.material,
     offers: { "@type": "Offer", url: `${SITE.url}/watch/${w.slug}`, priceCurrency: "USD", price: w.price!, availability: w.sold ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
       itemCondition: w.cond === "new" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition", seller: { "@id": `${SITE.url}/#store` },
@@ -206,13 +206,13 @@ export function watch(cur: Cur, slug: string): Out | null {
       hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: ["US", "CA"], returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: P.returnDays, returnMethod: "https://schema.org/ReturnByMail", returnFees: "https://schema.org/ReturnShippingFees" } },
   };
   return {
-    path: `/watch/${w.slug}`, ogType: "product", image: img(w).endsWith(".svg") ? undefined : `${SITE.url}${img(w)}`,
+    path: `/watch/${w.slug}`, ogType: "product", image: exactImg(w).endsWith(".svg") ? undefined : `${SITE.url}${exactImg(w)}`,
     title: productTitle(w),
     description: onRequest(w) ? w.meta : `${condLabel(w)} ${watchName(w)} ref. ${w.ref}${w.cond === "preowned" ? `, ${w.year}, ${w.grade?.toLowerCase()} condition` : ""}, ${w.set.toLowerCase()}. ${w.caseMm} mm ${w.material}. Authenticated, free insured shipping US & Canada.`,
     jsonLd: productLd ? [crumbLd(crumb), productLd] : [crumbLd(crumb)], // no Product markup without a real price/offer
     scriptData: { product: w.slug },
     body: `<section class="pdp"><div class="wrap">${crumbs(crumb)}<div class="pdp-in">
-<div class="pdp-media" data-reveal="zoom"><div class="pdp-img${photoCount(w) ? " is-photo" : ""}"><img src="${img(w)}" alt="${esc(imgAlt(w))}" width="400" height="560" fetchpriority="high"></div>${morePhotos(watchTitle(w), photoCount(w), (n) => img(w, n))}<p class="small muted">${photoCount(w) ? "Photos show this model. Ask for photos or a live video of this exact watch before you buy." : "Illustration. Ask for real photos or a live video of this exact watch."}</p></div>
+<div class="pdp-media" data-reveal="zoom"><div class="pdp-img${photoCount(w) ? " is-photo" : ""}"><img src="${img(w)}" alt="${esc(imgAlt(w))}" width="400" height="560" fetchpriority="high"></div>${morePhotos(watchTitle(w), photoCount(w), (n) => img(w, n))}<p class="small muted">${REF_NOTES[w.slug] ? esc(refCaption(w.slug)) : photoCount(w) ? "Photos show this model. Ask for photos or a live video of this exact watch before you buy." : "Illustration. Ask for real photos or a live video of this exact watch."}</p></div>
 <div class="pdp-info"><p class="kicker"><a href="/brands/${bs}">${esc(w.brand)}</a> · ${condLabel(w)}</p><h1 class="h1 pdp-h">${esc(`${watchName(w)} ${w.ref}`)}</h1><p class="pdp-ref">Ref. ${esc(w.ref)} · ${onRequest(w) ? "Pre-owned or new — ask for current availability" : `${w.cond === "new" ? "New" : w.year} · ${esc(w.set)}`}</p>
 <p class="pdp-price">${onRequest(w) ? "Price on request" : `${money(w.price)}${cur === "CAD" ? ` <small>${money(w.price, "CAD")}</small>` : ""}`}</p>
 ${onRequest(w) ? `<p class="pdp-ask">Sourced to order. Tell us the condition, year and set you want and we reply with current pieces, photos and a written price.</p><div class="pdp-cta"><a class="btn btn-gold" href="/contact?watch=${w.slug}">Request price &amp; availability</a></div>` : w.sold ? `<p class="sold-note">This watch has been sold. <a href="/contact">Ask us to find another →</a></p>` : `<div class="pdp-cta"><button class="btn btn-gold" type="button" data-add="${w.slug}" data-go="1">Buy now</button><button class="btn btn-line" type="button" data-add="${w.slug}">Add to bag</button></div>`}
@@ -246,11 +246,11 @@ export function item(cur: Cur, slug: string, watchUrl: boolean): Out | null {
   const related = ITEMS.filter((x) => x.kind === i.kind && x.slug !== i.slug && !x.sold).slice(0, 4);
   const up = crumb[crumb.length - 2]!;
   return {
-    path: itemPath(i), ogType: "product", image: svg ? undefined : SITE.url + itemImg(i),
+    path: itemPath(i), ogType: "product", image: svg || REF_NOTES[i.slug] ? undefined : SITE.url + itemImg(i),
     title: name, description: `${name} for ${money(i.price)}, for buyers in the US and Canada. Ask us to confirm ${i.ask} before you order.`,
     jsonLd: [crumbLd(crumb)], // no Product markup until condition and availability are confirmed
     body: `<section class="pdp"><div class="wrap">${crumbs(crumb)}<div class="pdp-in">
-<div class="pdp-media" data-reveal="zoom"><div class="pdp-img${svg ? "" : " is-photo"}"><img src="${itemImg(i)}" alt="${esc(itemAlt(i))}" width="400" height="560" fetchpriority="high"></div>${morePhotos(name, photos, (n) => itemImg(i, n))}${svg ? `<p class="small muted">Illustration, not a photo. Ask for real photos of this piece.</p>` : `<p class="small muted">Versions differ. Ask us to confirm the exact piece and what is included before you order.</p>`}</div>
+<div class="pdp-media" data-reveal="zoom"><div class="pdp-img${svg ? "" : " is-photo"}"><img src="${itemImg(i)}" alt="${esc(itemAlt(i))}" width="400" height="560" fetchpriority="high"></div>${morePhotos(name, photos, (n) => itemImg(i, n))}${svg ? `<p class="small muted">Illustration, not a photo. Ask for real photos of this piece.</p>` : `<p class="small muted">${REF_NOTES[i.slug] ? esc(refCaption(i.slug)) : "Versions differ. Ask us to confirm the exact piece and what is included before you order."}</p>`}</div>
 <div class="pdp-info"><p class="kicker"><a href="${up[0]}">${esc(up[1])}</a> · ${esc(i.type)}</p><h1 class="h1 pdp-h">${esc(name)}</h1>
 <p class="pdp-price">${money(i.price)}${cur === "CAD" ? ` <small>${money(i.price, "CAD")}</small>` : ""}</p>
 ${i.sold ? `<p class="sold-note">This piece has been sold. <a href="/contact">Ask us to find another →</a></p>` : `<p class="pdp-ask">Before you order, ask us to confirm ${esc(i.ask)}.</p><div class="pdp-cta"><a class="btn btn-gold" href="/contact?watch=${i.slug}">Ask about this piece</a></div>`}
@@ -265,7 +265,7 @@ export function bag(): Out {
   const opts = (list: string[]) => list.map((s) => `<option>${s}</option>`).join("");
   return {
     path: "/bag", noindex: true, title: "Your bag", description: "Your shopping bag and secure checkout.",
-    scriptData: { catalog: Object.fromEntries(WATCHES.filter(purchasable).map((w) => [w.slug, { n: watchName(w), r: w.ref, p: w.price, i: img(w), c: condLabel(w), y: w.year, s: w.sold ? 1 : 0 }])), us: US_STATES, ca: CA_PROV },
+    scriptData: { catalog: Object.fromEntries(WATCHES.filter(purchasable).map((w) => [w.slug, { n: watchName(w), r: w.ref, p: w.price, i: exactImg(w), c: condLabel(w), y: w.year, s: w.sold ? 1 : 0 }])), us: US_STATES, ca: CA_PROV },
     body: `<section class="page-hd"><div class="wrap"><p class="kicker">Checkout</p><h1 class="h1">Your bag</h1></div></section>
 <section class="sec sec-tight"><div class="wrap co">
 <div class="co-bag"><div data-bag><p class="muted">Loading…</p></div></div>
