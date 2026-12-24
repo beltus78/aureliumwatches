@@ -215,7 +215,7 @@ export const PHOTOS: Record<string, number> = {
   "american-eagle-silver-coin": 2,
   "bvlgari-serpenti-bracelet": 1,
   "cartier-love-bracelet": 2,
-  "cartier-santos-de-cartier-large-wssa0018": 3,
+  "cartier-santos-de-cartier-large-wssa0018": 1,
   "cartier-tank-must-large-new": 2,
   "grand-seiko-snowflake": 4,
   "hermes-clic-h-bracelet": 1,

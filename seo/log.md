@@ -145,3 +145,7 @@ Every SEO change goes here (newest first): date, what changed, why.
 
 ## 2026-12-24 — Reference photos on the remaining 17 products (Beltus: finish it with the photos we have)
 - Closest client photo used on each. A "Reference photo" label on cards and a caption on product pages name the known difference (`REF_NOTES` in catalog.ts). These photos are not used in Product JSON-LD or social cards.
+
+## 2026-12-24 — Santos Large photos corrected
+- Removed photos 2 and 3 from the Santos de Cartier Large page: the caseback is stamped 4075 and the wrist photo has no date, which points to the medium size. The remaining photo shows the Large (date at 6).
+- Checked the original shop backup: its product photos are the set already in use, and it has no closer match for the listings labelled "Reference photo", so those labels stay.
