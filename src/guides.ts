@@ -11,8 +11,18 @@ export const GUIDES: Guide[] = [
     title: "How to Tell if a Rolex Is Real: A Buyer's Checklist",
     description: "The checks a watchmaker uses to authenticate a Rolex — serial and reference, dial printing, cyclops, rehaut, bracelet codes and movement — before you buy pre-owned.",
     published: "2026-11-25",
+    updated: "2026-12-24",
     keyword: "how to tell if a rolex is real",
-    body: `Counterfeit Rolex watches have become very good from a distance. Up close, and with the right checks, they still give themselves away. This is the checklist we use before any pre-owned Rolex is listed on [our pre-owned page](/pre-owned).
+    body: `Counterfeit Rolex watches have become very good from a distance. Up close, and with the right checks, they still give themselves away.
+
+**The five-point check:**
+- **Numbers:** the reference and serial exist, fit the model and match the papers.
+- **Inner ring:** the ROLEX engraving is crisp and lines up with the minute markers.
+- **Date lens:** it magnifies the date about 2.5 times, so the date fills the lens.
+- **Movement:** a watchmaker opens the case and confirms the right calibre.
+- **Papers:** the card matches the watch. Papers alone prove nothing.
+
+Each step is explained below. Shopping now? See our [pre-owned watches](/pre-owned) and [how we authenticate](/authenticity).
 
 ## 1. Match the reference and the serial
 Every modern Rolex has a model reference engraved between the lugs at 12 o'clock and a serial number engraved on the rehaut (the inner ring between dial and crystal) at 6 o'clock. The reference must match the model, dial and bezel in front of you, and the serial should match the warranty card if the watch has papers. A reference that does not exist for that dial colour, or a serial that differs from the papers, is the first red flag.
@@ -35,8 +45,20 @@ This is the only check that is conclusive. A watchmaker opens the caseback and i
 ## 7. Box and papers are helpful, not proof
 Papers can be faked as well. They add value and history, but they only count when the serial and reference match the watch. Read [what "box and papers" means](/guides/box-and-papers-explained).
 
+## 8. "Super fakes": when the outside looks right
+The best copies have the right weight, a clean dial and a ceramic bezel, and some carry a serial number taken from a real watch. Photos will not settle it. Three things help:
+- **Open the watch.** Copied movements can look close, but a watchmaker who knows the calibre will see differences in finishing, engraving and parts.
+- **Test the functions.** On a GMT-Master II the local hour hand should jump on its own. On a Daytona the counters should run and reset exactly.
+- **Check the seller, not just the watch.** Ask for live video, written terms and a refund if an independent watchmaker disagrees.
+
 ## Buy from someone who guarantees it
 The simplest protection is a seller who opens the watch, puts the result in writing and refunds you in full if it is ever shown not to be genuine. Every Rolex in our collection comes with that guarantee — browse [pre-owned Rolex watches](/brands/rolex) or ask us for a live video of any piece.`,
+    faq: [
+      ["Is my Rolex real if the serial number checks out?", "Not necessarily. Counterfeiters copy serial numbers from genuine watches. The serial has to fit the model, year and papers, and a watchmaker should confirm the movement."],
+      ["Does a real Rolex tick?", "A mechanical Rolex has a seconds hand that sweeps in small, quick steps instead of ticking once per second. Some fakes sweep too, so this rules out only the crudest copies."],
+      ["Can a jeweler tell if a Rolex is fake?", "A watchmaker who works on Rolex can, by opening the case and identifying the movement. A general jeweler may only be able to check the outside."],
+      ["Do real Rolex watches have a clear caseback?", "Almost all have a solid metal back. A few recent models, such as the platinum Daytona and the Perpetual 1908, have a display back. A clear back on a Submariner or Datejust is a warning sign."],
+    ],
   },
   {
     slug: "buying-a-luxury-watch-with-crypto",
@@ -1790,6 +1812,490 @@ Browse our [Rolex watches](/brands/rolex) and the full [pre-owned collection](/p
       ["Should I buy a Datejust 36 or 41?", "It depends mostly on your wrist and style. Many buyers with wrists under about 7 inches prefer the 36 mm, which is the classic size; the 41 mm has more dial and a slightly wider bracelet. Try both bracelets, as a Jubilee dresses either size up."],
       ["Is the fluted bezel on a steel Datejust real gold?", "Yes. On steel Datejust references ending in 4, such as the 126334 or 126234, the fluted bezel is 18k white gold. Gold is softer than steel, so check the flutes for dents or rounding."],
       ["Which Datejust movement is best?", "The current calibre 3235 (126 references) has about 70 hours of power reserve and Rolex's latest escapement. The earlier 3135 and 3136 are proven movements with long service records; what matters most on a pre-owned watch is its service history and timing."],
+    ],
+  },
+  {
+    slug: "rolex-gmt-master-ii-buying-guide",
+    title: "Rolex GMT-Master II Buying Guide: Pepsi, Batman, Sprite",
+    description: "The steel Pepsi left the Rolex range in 2026. Compare every modern GMT-Master II, from the 16710 to the 126710 and 126720VTNR, and what to check pre-owned.",
+    published: "2026-12-24",
+    keyword: "rolex gmt-master ii buying guide",
+    body: `Rolex dropped the red and blue "Pepsi" GMT-Master II from its range at Watches and Wonders in spring 2026. That covers the steel 126710BLRO and the white gold 126719BLRO, so both are now pre-owned watches only. If you want one, or you are choosing between the colors that remain, this guide explains which reference is which and what to check before you pay.
+
+## What a GMT-Master II does
+A GMT-Master II shows a second time zone with an extra hand that goes around the dial once every 24 hours, read against a 24-hour bezel. The normal hour hand jumps forward or back in one-hour steps without stopping the watch, so when you land you change the local hour and leave home time alone. Turn the bezel and you can read a third zone.
+
+That jumping hour hand separates the GMT-Master II from the older GMT-Master, such as the 1675 and 16700.
+
+## The colors and their nicknames
+Collectors use nicknames. Rolex uses letters at the end of the reference, taken from the French color names.
+
+- **BLRO, "Pepsi":** blue and red. Discontinued in 2026.
+- **BLNR, "Batman" or "Batgirl":** blue and black.
+- **GRNR, "Bruce Wayne":** gray and black, added in steel in 2024.
+- **VTNR, "Sprite":** green and black, with the crown on the left.
+- **CHNR, "Root Beer":** brown and black, made with Everose gold.
+- **LN:** all black. The steel 116710LN ended around 2019.
+
+## Which generation to buy
+### 16710 (1989 to 2007)
+The long-running 40 mm version with an aluminum bezel insert in black, red and blue, or red and black ("Coke"). It uses the calibre 3185, with the 3186 in some late pieces. The case is slimmer on the wrist than today's watches. Aluminum fades and scratches, and inserts are easy to swap, so ask whether the insert is original to the watch.
+
+### 116710LN and 116710BLNR (2007 to 2019)
+The first steel generation with a ceramic Cerachrom bezel, a larger-looking case and a solid bracelet with a better clasp. The black LN came first and the blue and black BLNR followed in 2013. Both use the calibre 3186 and came on the Oyster bracelet. This is often the sensible middle choice: modern build without the newest reference number.
+
+### 126710BLRO, 126710BLNR and 126710GRNR (2018 onward)
+The current generation has the calibre 3285, with about 70 hours of power reserve. The steel Pepsi arrived in 2018 and the BLNR in 2019, both on the five-link Jubilee bracelet, with the three-link Oyster added in 2021. Our [126710BLRO listing](/watch/rolex-gmt-master-ii-126710blro-2021) shows the Pepsi on Jubilee.
+
+### 126720VTNR (2022 onward)
+The left-handed GMT. The crown sits at 9 o'clock and the date moves to the left side of the dial. It suits people who wear a watch on the right wrist, and anyone whose crown digs into the back of the hand. We source the [126720VTNR](/watch/rolex-gmt-master-ii-126720vtnr) to order.
+
+## Oyster or Jubilee?
+The Jubilee is lighter-feeling and dressier. The Oyster looks sportier and shows fewer fine scratches between its links. Rolex has offered the steel models on either, so check that the bracelet on a pre-owned watch matches the one on its warranty card. A swapped bracelet is not a fault, but it should be disclosed and reflected in the price.
+
+## Is a discontinued Pepsi a good buy?
+Buy it because you want to wear it. Asking prices on discontinued Rolex models can rise on the news and settle again later, and nobody can tell you what one will be worth in five years. What you can control is the watch itself: condition, a full set and a seller who puts everything in writing.
+
+## What to check on a pre-owned GMT-Master II
+1. **The jumping hour hand.** Pull the crown to the first position and turn it. The local hour hand should click cleanly in one-hour steps while the seconds keep running. Many fakes move the 24-hour hand instead.
+2. **The bezel.** It should turn both ways with firm, even clicks. On ceramic bezels look for chips at the edge, and for a clean line where the two colors meet.
+3. **The 24-hour hand.** Set home time, then confirm that it points to the correct hour on the bezel.
+4. **Reference, serial and card.** The reference is engraved between the lugs at 12 o'clock and the serial on the inner ring at 6 o'clock. Both must match the warranty card.
+5. **The movement.** A 126710 should have a calibre 3285, a 116710 a 3186. A mismatch means a mixed or fake watch.
+6. **The case.** Look for sharp lug edges. Heavy polishing rounds them off for good.
+
+Our guide on [how to tell if a Rolex is real](/guides/how-to-tell-if-a-rolex-is-real) covers the general checks, and [box and papers explained](/guides/box-and-papers-explained) shows what a full set should contain.
+
+## Find the right GMT-Master II
+Tell us the color, bracelet, oldest year you would accept and whether you need box and papers. Use the form below and we will reply with what we can offer, with photos and a written price. You can also browse all [Rolex watches](/brands/rolex).`,
+    faq: [
+      ["Is the Rolex Pepsi discontinued?", "Yes. The steel 126710BLRO and the white gold 126719BLRO left the Rolex range at Watches and Wonders in spring 2026. They are now available only on the pre-owned market."],
+      ["What is the difference between a Batman and a Batgirl?", "Both are the blue and black GMT-Master II. Collectors usually say Batman for the watch on the Oyster bracelet and Batgirl for the one on the Jubilee. Rolex does not use either name."],
+      ["What is the difference between a GMT-Master and a GMT-Master II?", "On a GMT-Master II the local hour hand jumps on its own in one-hour steps, so you can change time zones without stopping the watch and read a third zone with the bezel. On the older GMT-Master the hour hand and 24-hour hand are linked."],
+      ["Can you swim with a GMT-Master II?", "Modern references are rated to 100 m, which is enough for swimming when the crown is screwed down. Have a pre-owned watch pressure-tested first, because seals age."],
+    ],
+  },
+  {
+    slug: "rolex-daytona-buying-guide",
+    title: "Rolex Daytona Buying Guide: 116500LN vs 126500LN and Older",
+    description: "Compare the automatic steel Rolex Daytona references, 16520, 116520, 116500LN and 126500LN: movements, bezels, how to tell them apart and what to check first.",
+    published: "2026-12-24",
+    keyword: "rolex daytona buying guide",
+    body: `The Daytona is among the hardest Rolex models to buy at retail and one of the most copied. The good news for a pre-owned buyer is that the automatic steel versions come down to four references. Learn how to tell them apart and most bad listings give themselves away.
+
+## The four automatic steel Daytonas
+### 16520 (1988 to 2000)
+The first automatic Daytona. Its calibre 4030 was based on the Zenith El Primero and heavily reworked by Rolex, which is why collectors call it the "Zenith Daytona". It has a steel bezel and sapphire crystal. Small dial differences change the value a lot, so this is a watch to buy with expert help.
+
+### 116520 (2000 to 2016)
+The first with Rolex's own chronograph movement, the calibre 4130, with about 72 hours of power reserve. The steel bezel stays. A quick way to tell it from a 16520: the running seconds move from the 9 o'clock counter to the 6 o'clock counter.
+
+### 116500LN (2016 to 2023)
+The same calibre 4130 with a black Cerachrom ceramic bezel, which resists scratches far better than steel. The white dial with black-ringed counters is the one people call the "Panda".
+
+### 126500LN (2023 onward)
+The current steel model, with the calibre 4131 and about 72 hours of reserve. At first glance it looks like the 116500LN, so the next section matters. Our [126500LN listing](/watch/rolex-cosmograph-daytona-126500ln-white-2024) is the white dial version.
+
+## 116500LN vs 126500LN: how to tell them apart
+- **Bezel edge:** the 126500LN has a thin steel rim around the ceramic. On the 116500LN the ceramic runs to the edge.
+- **Hour markers:** slimmer on the 126500LN, broader on the 116500LN.
+- **Counter rings:** thinner on the 126500LN.
+- **Case and lugs:** redrawn on the 126500LN with a more even taper.
+- **Movement:** calibre 4131 against 4130.
+
+Both are 40 mm, rated to 100 m and offered with a black or white dial. In daily use they perform the same. Choose the 126500LN if you want the current watch, and the 116500LN if you prefer the bolder dial or find a better example.
+
+## Black dial or white?
+The white dial draws the most demand and usually costs more. The black dial is easier to read at a glance and often the better value for the same reference and condition. If you do not have a strong preference, ask for prices on both.
+
+## Steel, two-tone or gold?
+Two-tone and gold Daytonas use the same movements and case design as the steel watches of their era. Because demand concentrates on steel, some two-tone and older gold pieces can be easier to find than you might expect. Gold is softer and heavier, so check the case and bracelet more closely for dents and polishing.
+
+## What to check before you buy
+1. **Reference against details.** Compare the bezel edge, markers and counters with the list above. A "126500LN" with ceramic to the edge is not a 126500LN.
+2. **Chronograph.** Unscrew the pushers, then start, stop and reset several times. The hands should start without a jump, stop at once and return exactly to zero.
+3. **Counters.** Let the chronograph run and confirm that the minute and hour counters advance. On many fakes the counters do not work, or show something else.
+4. **Pushers and crown.** All three should screw down smoothly. They keep water out only when they are closed.
+5. **Movement.** Photos of the open caseback should show the right calibre. Ask for them, or for a watchmaker's report.
+6. **Serial and card.** The serial on the inner ring at 6 o'clock must match the warranty card.
+7. **Service history.** A chronograph costs more to service than a three-hand watch. Ask when it was last done and by whom.
+
+## Why sellers want payment before shipping, and how to stay safe
+A Daytona is a favorite tool of scammers: a real-looking photo, a price that is too good and pressure to pay today. Before you send money to any dealer, including us, ask for a live video of the exact watch with the serial visible and get the condition, set and return terms in writing. Our [10 checks for buying a pre-owned Rolex online](/guides/where-to-buy-a-pre-owned-rolex-online-safely) walks through the rest.
+
+## Ask us for a Daytona
+Tell us the reference or era, the dial color and your delivery state or province in the form below. We will reply with what is available, photos and a written price. You can also see [every Rolex we list](/brands/rolex) or read [how to get a Rolex without the waitlist](/guides/rolex-waitlist-how-to-get-a-rolex-without-waiting).`,
+    faq: [
+      ["What is the difference between the 116500LN and 126500LN?", "The 126500LN, launched in 2023, has a thin steel rim around the ceramic bezel, slimmer hour markers, thinner counter rings, a redrawn case and the calibre 4131. The 116500LN, made from 2016 to 2023, has ceramic to the bezel edge and the calibre 4130. Both have about 72 hours of power reserve."],
+      ["Which Daytona has the Zenith movement?", "The 16520, made from 1988 to 2000. Its calibre 4030 was based on the Zenith El Primero and modified by Rolex. From the 116520 in 2000 onward, steel Daytonas use Rolex's own chronograph movements."],
+      ["Is the Daytona an everyday watch?", "It can be. It is rated to 100 m with the crown and pushers screwed down. It has no date, and the steel-bezel versions show scratches more easily than the ceramic ones."],
+    ],
+  },
+  {
+    slug: "tudor-black-bay-58-vs-rolex-submariner",
+    title: "Tudor Black Bay 58 vs Rolex Submariner: Which to Buy",
+    description: "Tudor Black Bay 58 (79030N and the slimmer 2026 version) against the Rolex Submariner 124060: size, movement, clasp, water resistance and who each one suits.",
+    published: "2026-12-24",
+    keyword: "tudor black bay 58 vs rolex submariner",
+    body: `Both are black-dial Swiss dive watches from the same family of companies, and one costs several times more than the other. The Tudor Black Bay Fifty-Eight is not a cheap Submariner, though. It is smaller, more vintage in style and, for many wrists, the better fit. Here is how to choose, including which Black Bay 58 to look for now that Tudor has updated it.
+
+## The short answer
+- **Choose the Black Bay 58** if you like a 39 mm case, warm gilt details and a watch you will not worry about wearing.
+- **Choose the Submariner** if you want the modern 41 mm shape, ceramic bezel, finer clasp adjustment and the Rolex name, and are happy to pay for them.
+
+## Side by side
+### Size
+The Black Bay 58 is 39 mm wide with 20 mm lugs. The current Submariner is 41 mm. On a wrist under about 7 inches the Tudor usually looks more balanced.
+
+### Movement
+The Black Bay 58 79030N uses the calibre MT5402, a chronometer-certified movement with about 70 hours of reserve. The no-date [Submariner 124060](/watch/rolex-submariner-124060) uses the calibre 3230, also with about 70 hours. Either will run through a weekend off the wrist.
+
+### Bezel
+The 79030N has an aluminum insert with gilt markings. It can scratch and fade, which some owners enjoy. The Submariner's ceramic insert keeps its color and resists scratches, but a hard knock can chip it.
+
+### Bracelet and clasp
+This is where the Rolex pulls ahead. The Submariner's Glidelock clasp extends in small steps without tools. The 79030N came on a rivet-style steel bracelet, a leather strap or a fabric strap, and its clasp does not have that quick adjustment.
+
+### Water resistance
+300 m for the Submariner and 200 m for the Tudor. Both are far beyond what swimmers and snorkelers need.
+
+## 79030N or the 2026 Black Bay 58?
+In April 2026 Tudor launched an updated black Black Bay 58, reference M7939A1A0NU. The differences that matter:
+
+- **Thickness:** 11.7 mm, down from 11.9 mm.
+- **Movement:** calibre MT5400-U, certified as a Master Chronometer by METAS, with about 65 hours of reserve.
+- **Clasp:** Tudor's T-fit quick-adjust clasp.
+- **Bracelets:** three-link, five-link or rubber.
+
+If you adjust your bracelet through the day, the new version is worth seeking out. If you prefer the original look, or want better value, the 79030N remains an excellent watch. Our [Black Bay Fifty-Eight 79030N](/watch/tudor-black-bay-58-m79030n-new) is the earlier reference on the steel bracelet. Check the reference in any listing, because sellers often write only "BB58".
+
+## Which holds its value better?
+The Submariner has a longer record of strong resale demand. The Tudor costs less to begin with, so there is less money tied up in it. Treat either as something to wear rather than an investment, and keep the box and papers. They help when you sell or trade.
+
+## What to check on a pre-owned example
+**Black Bay 58**
+1. The reference on the card matches the watch: 79030N is black, 79030B is blue.
+2. The bezel turns one way with firm clicks and the pip lines up at 12.
+3. The date of purchase on the warranty card. Tudor's guarantee runs five years and is transferable, so a recent watch may still be covered.
+
+**Submariner**
+1. The clasp slides and locks at each step.
+2. The ceramic bezel has no chips at the edge.
+3. The serial at 6 o'clock matches the card.
+
+The [Submariner buying guide](/guides/rolex-submariner-buying-guide) compares all the modern Submariner references, including the date version, the [126610LN](/watch/rolex-submariner-date-126610ln-2023).
+
+## Still not sure?
+Send us your wrist size, budget and which look you prefer, using the form below. We will suggest a specific reference and tell you what we can offer. You can also browse [Tudor](/brands/tudor) and [Rolex](/brands/rolex).`,
+    faq: [
+      ["Is the Tudor Black Bay 58 made by Rolex?", "No. Tudor and Rolex are sister brands founded by Hans Wilsdorf, but the Black Bay 58 is a Tudor watch with its own design and a different movement from the Submariner."],
+      ["Is the Tudor 79030N discontinued?", "Tudor launched a new black Black Bay 58, the M7939A1A0NU, in April 2026. The 79030N is the earlier version and is still easy to find from dealers. Check the reference number in the listing to be sure which one you are buying."],
+      ["Can you dive with a Black Bay 58?", "Yes. It is rated to 200 m, has a one-way bezel and a screw-down crown. Have any pre-owned dive watch pressure-tested before taking it in the water."],
+    ],
+  },
+  {
+    slug: "breitling-navitimer-b01-43-buying-guide",
+    title: "Breitling Navitimer B01 43 Guide: AB0138 Dials and Checks",
+    description: "Which Breitling Navitimer B01 Chronograph 43 to buy: AB0138 dial colors and reference codes, 41 vs 43 vs 46 mm, how the slide rule works and what to check.",
+    published: "2026-12-24",
+    keyword: "breitling navitimer b01 43 ab0138",
+    body: `The Navitimer is the pilot's chronograph with the busy dial and the rotating slide rule. Breitling redesigned it in 2022 for the model's 70th anniversary, and that generation is the one most buyers want. This guide covers the 43 mm version, reference AB0138: the dial colors, how to read the code and what to inspect on a pre-owned one.
+
+## What changed in 2022
+- The slide-rule ring became flat instead of sloped, which helped make the case thinner.
+- The winged AOPA logo of the Aircraft Owners and Pilots Association returned below 12 o'clock.
+- The tachymeter scale was dropped, for a cleaner dial.
+- The caseback became sapphire, so you can see the calibre B01.
+- The date sits inside the counter at 6 o'clock.
+
+If a seller describes a watch as the "new" Navitimer, check for the wings logo and the display back.
+
+## How to read an AB0138 reference
+The full code tells you the dial and the strap. For the steel 43 mm watches:
+
+- **AB0138211B1:** black dial
+- **AB0138241G1:** silver dial
+- **AB0138241C1:** ice blue dial
+- **AB0138241K1:** copper dial
+- **AB0138241L1:** mint green dial
+
+After that, **A1** means a steel bracelet and **P1** an alligator strap. So AB0138211B1A1 is a black dial on steel, the version in our [Navitimer listing](/watch/breitling-navitimer-b01-43-ab0138-2022). If the code on the card does not fit the dial or strap in the photos, ask why. Straps are often changed, which is fine when it is disclosed.
+
+## 41, 43 or 46 mm?
+All three share the calibre B01 and nearly the same thickness, from 13.6 to 13.95 mm.
+
+- **41 mm** suits smaller wrists, and anyone who finds the Navitimer dial loud.
+- **43 mm** is the middle choice, with the dial still easy to read. It measures 13.69 mm thick and about 49 mm from lug to lug.
+- **46 mm** gives the slide rule the most room and wears large.
+
+Measure across the flat top of your wrist. If it is less than about 50 mm, try the 41 first.
+
+## How the slide rule works
+The outer ring turns against a fixed scale, like the slide rule pilots once used for fuel and distance. The everyday use is multiplication. To work out a 20% tip, set 20 on the outer ring against the 10 on the inner scale. Then find your bill on the inner scale and read the tip opposite, on the outer ring. The slide rule does not show the decimal point, so you place it yourself.
+
+## Living with it
+The calibre B01 has about 70 hours of power reserve and a smooth column-wheel chronograph. The main limit is water: the Navitimer is rated to 3 bar, or 30 m, and the crown does not screw down. That covers rain and hand washing, not swimming. If you need a chronograph for the pool, look at another model.
+
+## What to check on a pre-owned Navitimer
+1. **The bezel.** It should turn smoothly both ways without slipping, since it carries the slide rule.
+2. **Chronograph.** Start, stop and reset several times. All hands should return exactly to zero.
+3. **Date change.** Advance the time past midnight and watch the date switch.
+4. **Crystal.** It is curved sapphire with anti-reflective coating on both sides. The outside coating can show fine scratches, so ask for a photo at an angle.
+5. **Bracelet.** Count the links in the photos and ask for the largest wrist it fits. Extra links are costly.
+6. **Papers.** The reference and serial on the card should match the caseback.
+
+Not sure how much papers should matter? Read [box and papers explained](/guides/box-and-papers-explained).
+
+## Want a dial we do not list?
+Tell us the color, size and strap in the form below. We will let you know whether we can source it, with photos and a written price. See also our [Breitling page](/brands/breitling) and the [Omega Speedmaster guide](/guides/omega-speedmaster-moonwatch-buying-guide) if you are comparing chronographs.`,
+    faq: [
+      ["What does AB0138 mean on a Breitling?", "It is the reference family for the steel Navitimer B01 Chronograph 43 introduced in 2022. The characters that follow give the dial color and the strap or bracelet."],
+      ["Is the Breitling Navitimer waterproof?", "It is rated to 3 bar (30 m), which covers splashes and rain. It is not a watch for swimming or diving."],
+      ["Does the Breitling B01 movement need winding?", "It is automatic, so wearing it keeps it wound. Fully wound, it runs for about 70 hours off the wrist."],
+    ],
+  },
+  {
+    slug: "patek-philippe-aquanaut-vs-nautilus",
+    title: "Patek Philippe Aquanaut vs Nautilus: Which Should You Buy?",
+    description: "Aquanaut 5167A or Nautilus 5711 and 5811? Compare size, bracelet, movement and water resistance, see what is discontinued, and learn what to check pre-owned.",
+    published: "2026-12-24",
+    keyword: "patek philippe aquanaut vs nautilus",
+    body: `The Nautilus and the Aquanaut are Patek Philippe's two sports watches. They share movements and a rounded, porthole-like outline, yet they feel different on the wrist and sit far apart in availability. If you are deciding between them, start with one question: do you want a metal bracelet or a rubber-style strap?
+
+## Where they come from
+The **Nautilus** was introduced in 1976, designed by Gérald Genta, with hinge-like "ears" on the sides of the case and a bracelet that flows out of it. The **Aquanaut** followed in 1997 as a younger, simpler relative, with a rounded octagonal bezel, an embossed checkerboard dial and a composite strap.
+
+## The references to know
+### Aquanaut 5167A
+Steel, 40.8 mm, 8.1 mm thin, with a black dial, date and black "Tropical" composite strap. It has been in the range since 2007 and is still listed by Patek Philippe. Our [Aquanaut 5167A](/watch/patek-philippe-aquanaut-5167a-2019) is a 2019 piece. The version on a steel bracelet, the 5167/1A, has been discontinued.
+
+### Nautilus 5711/1A
+The steel time-and-date Nautilus most people picture, made from 2006 to 2021. It is only available pre-owned, and it is one of the most sought-after and most copied modern watches.
+
+### Nautilus 5811/1G
+The 2022 successor, in white gold instead of steel: 41 mm, 8.2 mm thin, with a blue dial. We source the [5811/1G-001](/watch/patek-philippe-nautilus-5811-1g-001) to order.
+
+For the Nautilus's 50th anniversary in 2026, Patek Philippe released limited editions in platinum and white gold. None is in steel.
+
+## How they compare in daily use
+- **Comfort:** the Aquanaut's strap is light and shrugs off sweat. The Nautilus bracelet is thinner and dressier, and heavier in white gold.
+- **Fit:** the Aquanaut strap can be cut to size. That matters when you buy pre-owned: a strap cut for a small wrist cannot be lengthened, so ask for its measurement.
+- **Dress code:** the Nautilus passes under a suit cuff more naturally. The Aquanaut is happier with a T-shirt.
+- **Scratches:** brushed and polished bracelet surfaces mark easily. The Aquanaut has less metal to worry about.
+- **Attention:** more people recognize a Nautilus. Many owners see the Aquanaut's lower profile as a plus.
+
+## A note on water resistance
+Older Aquanaut papers and listings say 120 m. Patek Philippe's own page for the 5167A now says 30 m, the same as the Nautilus 5811. For a pre-owned watch of any age, what counts is a recent pressure test. Ask for the result before you swim with it.
+
+## Movement: 324 or 26-330?
+Earlier 5167A and 5711 watches use the calibre 324 S C. The current 5167A and the 5811 use the newer 26-330 S C. Both are automatic with date and a power reserve of roughly 35 to 45 hours, so expect to reset the watch after a weekend off. The movement should fit the age of the watch and the reference on its Certificate of Origin.
+
+## What to check before you buy
+1. **Certificate of Origin.** It should show the reference, case number and movement number. At this level, a missing certificate affects value more than on most brands.
+2. **Case edges.** Both designs depend on crisp contrasts between brushed and polished surfaces. Rounded edges mean heavy polishing.
+3. **Dial.** The embossing should be even and the date window clean.
+4. **Strap or bracelet.** Confirm the length, number of links and that the clasp is original.
+5. **Service history.** Ask for dates and invoices.
+6. **The seller's written terms.** Get the authenticity guarantee, returns and condition in writing before you pay.
+
+## So which one?
+Buy the **Aquanaut** if you want a Patek Philippe you can wear every day, in steel, from a reference that is still made. Buy the **Nautilus** if the bracelet and the 1976 design are the reason you want a Patek at all. If you also like the Royal Oak, our [Audemars Piguet Royal Oak guide](/guides/audemars-piguet-royal-oak-buying-guide) covers Genta's other famous design.
+
+Tell us which reference you want, the set you need and your budget in the form below, and we will reply with what is available. See also our [Patek Philippe page](/brands/patek-philippe).`,
+    faq: [
+      ["Is the Aquanaut cheaper than the Nautilus?", "In general a steel Aquanaut 5167A asks for less than a steel Nautilus 5711, which is discontinued. Prices move with condition, year and papers, so compare quotes for specific watches."],
+      ["Is the Patek Philippe Nautilus 5711 discontinued?", "Yes. The steel 5711/1A was made from 2006 to 2021. The white gold 5811/1G replaced it in 2022."],
+      ["Is the Aquanaut 5167A still in production?", "It was still shown on Patek Philippe's website in December 2026, with a black dial and composite strap. The steel bracelet version, 5167/1A, has been discontinued."],
+    ],
+  },
+  {
+    slug: "cartier-love-bracelet-size-guide",
+    title: "Cartier Love Bracelet Size Guide and Pre-Owned Checks",
+    description: "How to measure for a Cartier Love bracelet, sizes 15 to 21, classic vs small vs medium width, old and new screws, and what to check on a pre-owned bracelet.",
+    published: "2026-12-24",
+    keyword: "cartier love bracelet size guide",
+    body: `The Cartier Love bracelet is an oval bangle in two halves that closes with screws. It cannot be stretched or shortened, so the size has to be right the first time. That matters even more pre-owned, where you may not have the option of an easy exchange. Here is how to measure, which width to choose and what to ask a seller.
+
+## How to measure your wrist
+1. Wrap a soft tape, or a strip of paper, around your wrist just below the wrist bone.
+2. Keep it snug but not tight, and read the size in centimeters.
+3. Add 1 cm for a close fit or 2 cm for a looser one. This is Cartier's own advice.
+
+A 16 cm wrist therefore takes a size 17 for a close fit or an 18 for a loose one. Measure late in the day, when wrists are slightly larger, and measure the wrist you will wear it on.
+
+## The sizes
+The number is the inside circumference in centimeters.
+
+- **15:** 5.9 in
+- **16:** 6.3 in
+- **17:** 6.7 in
+- **18:** 7.1 in
+- **19:** 7.5 in
+- **20:** 7.9 in
+- **21:** 8.3 in
+
+The size is the same across widths, so a 17 in the small model has the same inside measurement as a 17 in the classic.
+
+### Between two sizes?
+Advice differs from dealer to dealer. Decide by how you will wear it. Go closer if you want it to stay put on its own, and looser if you plan to stack it, or if your hands swell in the heat. Because the bracelet is oval, one that is too large turns on the wrist and knocks against things.
+
+## Which width?
+- **Classic, 6.1 mm:** the original 1969 design by Aldo Cipullo. It closes with two screws, and the two halves come apart.
+- **Small, 3.65 mm:** lighter and easy to stack. It has a hinge on one side and one screw.
+- **Medium, 4.8 mm:** a recent addition between the two, also hinged with one screw.
+
+If you want one bracelet to wear alone, the classic has the most presence. If you already wear a watch on the same wrist, the small model sits beside it more easily.
+
+## Old screws or new screws?
+On older classic bracelets the screws come right out when you open it. On newer ones, from about 2011, they stay attached to the bracelet, so you cannot drop one. Neither is better made. With the older system, ask whether the screws are original and still tighten fully.
+
+Only use the Cartier screwdriver meant for the bracelet, and check from time to time that the screws are tight. A different tool can damage the slots.
+
+## What to check on a pre-owned Love bracelet
+1. **Engravings inside.** Look for the Cartier signature, the size, the gold mark (750 for 18k gold, 950 for platinum) and a serial number. They should be crisp and even.
+2. **Screw motifs.** The pattern around the outside should be sharp and evenly spaced.
+3. **The join.** On the classic, the two halves should meet flush with no gap or step.
+4. **The screws.** They should turn smoothly and hold. Ask for a short video of the bracelet being opened and closed.
+5. **Weight.** Solid gold feels heavy for its size. A light bracelet is a warning sign.
+6. **Polishing.** Scratches are normal. Repeated polishing softens the motifs, which cannot be undone.
+7. **What comes with it.** Ask about the box, certificate and screwdriver.
+
+Papers help, but they can be faked too. For a purchase at this level, have the bracelet checked by an independent jeweler or Cartier boutique soon after it arrives, and agree the seller's return terms in writing before you pay.
+
+## Ask about a Love bracelet
+We list a [Cartier Love bracelet](/shop/cartier-love-bracelet) for buyers in the US and Canada. Before you order, ask us to confirm the size, metal, condition and what is included. Send your wrist measurement in the form below and we will tell you whether it fits. You can also see all our [designer jewelry](/jewelry) or our [Cartier watches](/brands/cartier).`,
+    faq: [
+      ["Can a Cartier Love bracelet be resized?", "No. It is a rigid oval bangle, so you need to buy the right size. Measure your wrist and add 1 cm for a close fit or 2 cm for a loose one."],
+      ["Can you wear a Love bracelet with a watch?", "Yes, but gold and steel scratch each other. Wear them on different wrists, or accept some marks on both."],
+      ["Does the Love bracelet come off?", "Yes. It opens with the screwdriver supplied with it. It is easier with a second person, especially on the classic model with two separate halves."],
+      ["How do I know if a pre-owned Love bracelet is real?", "Check the engravings, gold mark, serial number, screw motifs, weight and how the halves meet. For certainty, have it inspected by an independent jeweler or by Cartier."],
+    ],
+  },
+  {
+    slug: "how-to-buy-a-pre-owned-watch-in-canada",
+    title: "How to Buy a Pre-Owned Watch in Canada: 2027 Guide",
+    description: "Buying a pre-owned Rolex, Omega or Cartier in Canada: local dealer, private sale or a US seller, what duty and tax add, and the checks to make before you pay.",
+    published: "2026-12-24",
+    keyword: "buy pre-owned watch in canada",
+    body: `Canadian buyers have three realistic ways to get a pre-owned luxury watch: a dealer in Canada, a private seller, or a dealer in the US who ships north. Each has a different total cost and a different level of risk. This guide compares them, then gives you a checklist that works for all three. Tax details were checked in December 2026.
+
+## Option 1: a dealer in Canada
+You see the price in Canadian dollars, pay your province's sales tax at checkout and have no customs step. You may be able to try the watch on. The trade-off is choice, because the Canadian market is smaller and specific references can take time to appear.
+
+**Ask:** who did the authentication, what the warranty covers, and what the return terms are.
+
+## Option 2: a private seller
+Often the lowest asking price, and the highest risk. There is usually no warranty and no return. If the watch turns out to be fake or stolen, getting your money back is hard.
+
+**Protect yourself:** meet at a watchmaker's shop or a bank, have the watch opened and checked before you pay, compare the serial with the papers, and get a signed bill of sale with the seller's identification.
+
+## Option 3: a US dealer who ships to Canada
+More choice, with extra steps. You pay in US dollars, and the courier collects the charges due at the border.
+
+- **Duty:** Canada's 2026 tariff lists a 5% rate on wrist watches. A Swiss-made watch does not become duty-free because it ships from the US. CUSMA only covers goods that originate in Canada, the US or Mexico.
+- **Sales tax:** GST or HST on the value including duty, and provincial tax in some provinces.
+- **Brokerage:** the courier's fee for clearing the parcel. Ask for it in advance.
+- **Exchange rate:** your bank's rate is usually less favorable than the one you see online.
+
+### Does the 2026 Canadian surtax on US goods apply?
+Canada introduced a new surtax on listed US goods on September 8, 2026. It depends on where the goods **originate**, not where they are shipped from, so a watch made in Switzerland is not a US-origin good. The invoice should state the country of manufacture. The border agency (CBSA) has the final word, so confirm with the courier or a broker if you are unsure.
+
+## A simple way to compare offers
+Turn every offer into one figure, in Canadian dollars, delivered to your door:
+
+1. Convert the price at your bank's real rate.
+2. For a watch from outside Canada, add 5% duty.
+3. Add your sales tax to the total so far.
+4. Add shipping, insurance and brokerage.
+5. Set aside money for a service if the watch has no recent service record.
+
+A US price that looks lower can end up level with a Canadian one, or the other way around. Our [duty and sales tax guide by province](/guides/canada-watch-import-duty-and-sales-tax-by-province) has the rate for each province and territory.
+
+## Checks before you pay anyone
+1. **A real, recent photo or live video** of the exact watch, with the serial visible.
+2. **Reference and serial** that match the papers.
+3. **Condition in words:** polished or not, replaced parts, water-resistance test, last service.
+4. **What is included:** full set, papers only or watch only.
+5. **Authenticity terms in writing,** including who pays if the watch fails an independent check.
+6. **Returns to where?** Sending a watch back across the border costs money and needs the right paperwork. Ask how a refund of duty and tax would work.
+7. **Payment you understand.** Wires and crypto cannot be reversed. Confirm the details from the email with your order number, and never accept changed details by text.
+8. **Honest customs value.** Refuse any offer to declare a lower value. It is illegal, and it can leave you underinsured.
+
+## Buying from us in Canada
+We ship to every province and territory, insured and signed for. Prices are in US dollars with an approximate Canadian figure, and you pay the duty and tax at delivery. Details are on our [Canada page](/canada), and local guides cover [Ontario](/guides/buying-a-luxury-watch-in-ontario), [Quebec](/guides/buying-a-luxury-watch-in-quebec), [British Columbia](/guides/buying-a-luxury-watch-in-british-columbia) and [Alberta](/guides/buying-a-luxury-watch-in-alberta).
+
+Tell us the watch you want and your province in the form below. We will reply with availability, photos and a written price in US dollars.`,
+    faq: [
+      ["Is it cheaper to buy a watch in the US and ship it to Canada?", "Sometimes. Add the exchange rate, 5% duty, your GST, HST or provincial tax and the courier's brokerage fee to the US price, then compare it with a Canadian offer including tax."],
+      ["Do I pay duty on a used watch shipped to Canada?", "Being used does not make a watch duty-free. Duty depends on the type of goods and where they were made, and tax is charged on the value. CBSA decides the final amount."],
+      ["Is it safe to buy a pre-owned Rolex online in Canada?", "It can be, if you see live video of the exact watch, match the serial to the papers, and get the authenticity and return terms in writing before you pay."],
+      ["Does the Canadian surtax on US goods apply to Swiss watches?", "The surtax that began on September 8, 2026 applies to listed goods that originate in the US. A Swiss-made watch does not originate in the US, even when it is shipped from there. Confirm with CBSA or your courier for your parcel."],
+    ],
+  },
+  {
+    slug: "resale-certificate-for-watch-dealers",
+    title: "Resale Certificates for Watch Dealers: US and Canada Guide",
+    description: "What a resale certificate does, how US watch dealers, jewelers and pawn shops get one, buying from another state, and what Canadian dealers use when importing.",
+    published: "2026-12-24",
+    keyword: "resale certificate for watch dealers",
+    body: `If you buy watches to resell, you should not normally pay sales tax on your stock. The document that makes this work in the US is a resale certificate. Suppliers ask for it when you open a trade account, and a missing or outdated one can delay an order. This guide explains how it works for watch dealers, jewelers, pawn shops and online resellers, and what the Canadian equivalent looks like.
+
+This is general information checked in December 2026, not tax advice. Rules differ by state, so confirm yours with the state revenue department or an accountant.
+
+## What a resale certificate does
+Sales tax is meant to be paid once, by the final customer. A resale certificate is your signed statement to the supplier that you are buying goods to resell. The supplier keeps it on file and does not charge you sales tax. You then collect tax from your own customer where it applies.
+
+It covers stock only. If you take a watch out of inventory to wear or give away, you generally owe use tax on it. Using the certificate for personal purchases can lead to back taxes and penalties.
+
+## How to get one
+1. **Set up your business.** Register your company or trade name, and get an EIN from the IRS if you need one.
+2. **Register for a sales tax permit** with your state's revenue department. Your permit number is what makes the certificate valid.
+3. **Fill in the certificate** with your business name, address, permit number and a description of what you buy, such as "watches and jewelry for resale".
+4. **Send it to each supplier** and keep a copy.
+
+Some states have their own form. Examples:
+
+- **California:** CDTFA-230
+- **Texas:** Form 01-339
+- **New York:** Form ST-120
+- **Illinois:** Form CRT-61
+- **Florida:** an Annual Resale Certificate, which expires every December 31
+
+If you buy in Florida, put the renewal in your calendar. Send your suppliers the new certificate each January.
+
+## Buying from a supplier in another state
+This is where dealers get caught out. Many states accept a certificate based on your home-state permit, but not all do. TaxJar's 2026 list of places that do not accept out-of-state certificates names Alabama, California, Florida, Hawaii, Illinois, Louisiana, Maryland, Massachusetts, Vermont, Virginia, Washington State and Washington, D.C. The details vary by state and sources do not always agree, so check with the state itself.
+
+The **Uniform Sales and Use Tax Resale Certificate** from the Multistate Tax Commission can save paperwork. The Commission says 36 states have indicated that it can be used as a resale certificate, with conditions noted on the form. Your supplier can still ask for a state form.
+
+## Canadian dealers: what you need instead
+Canada has no US-style resale certificate for GST/HST. If you are registered, you normally pay the tax on stock and claim it back as an input tax credit.
+
+When you import stock from the US as a business, you need:
+
+- **A business number** from the Canada Revenue Agency, with an import-export (RM) account.
+- **Registration in the CARM Client Portal,** the border agency's system for duties and taxes. You must register your own business. A customs broker cannot do it for you.
+- **A clear commercial invoice** with the true value, the country of manufacture and the reference of each watch.
+
+GST paid at the border can generally be claimed back to the extent you use the goods in your business. Duty cannot be claimed that way, so build it into your cost. The provincial part of HST is generally not collected at the border on commercial goods, though you may need to self-assess it. Provincial sales taxes have their own exemption rules. Our [duty and tax guide by province](/guides/canada-watch-import-duty-and-sales-tax-by-province) covers the rates.
+
+## Other licenses to check
+A resale certificate is about tax only. Many states, provinces and cities also license secondhand dealers, precious metal dealers and pawnbrokers. Those rules can include keeping records, holding items for a set time and reporting to police, mostly when you buy from the public. Call your city or county licensing office before you start buying over the counter.
+
+## Checklist before you open a trade account
+- Registered business name and address that match your documents
+- Sales tax permit and current resale certificate, or Canadian business number
+- Name and ID of the person allowed to place orders
+- Business bank account for wires
+- A list of the references, conditions and quantities you want
+
+## Open a dealer account with us
+We supply new and pre-owned watches to registered dealers in the US and Canada, from 5 pieces per order in any mix of brands. [Send a trade request](/wholesale) with your resale certificate or business number and the references you need, and we will reply with current stock and trade pricing. New to sourcing? Start with [how to buy luxury watches wholesale](/guides/how-to-buy-luxury-watches-wholesale).`,
+    faq: [
+      ["Is a resale certificate the same as a sales tax permit?", "No. The permit is your registration with the state to collect sales tax. The resale certificate is the form you give a supplier, usually quoting that permit number, so that you are not charged tax on goods you will resell."],
+      ["Do I need a resale certificate to buy watches wholesale?", "In the US, a supplier normally needs one to sell to you without sales tax, and many require it to open a trade account. Canadian dealers give their business number instead."],
+      ["Does a resale certificate expire?", "It depends on the state. Florida's expires every December 31, while others last for years or have no set end date. Check with your state revenue department."],
+      ["Can I use my resale certificate to buy a watch for myself?", "No. It is only for goods you intend to resell. If you keep a watch for personal use, you generally owe use tax on it."],
     ],
   },
 ];

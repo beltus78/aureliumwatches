@@ -9,7 +9,7 @@ export type ItemKind = "watch" | "jewelry" | "collectibles" | "accessories";
 export type Item = {
   slug: string; kind: ItemKind; brand?: string; name: string; price: number; // USD
   type: string; blurb: string; ask: string; // ask: what the buyer should have confirmed for this kind of piece
-  look?: Look; art?: Art; sold?: boolean;
+  look?: Look; art?: Art; sold?: boolean; guides?: [string, string][];
 };
 
 const WATCH_ASK = "the exact reference, year, condition, and box and papers";
@@ -39,7 +39,8 @@ export const ITEMS: Item[] = [
     look: { shape: "round", metal: "steel", dial: "#12484a", bezel: "dive", bezelColor: "#123c3e", strap: "integrated", date: true, hands: "sword" } },
 
   { slug: "cartier-love-bracelet", kind: "jewelry", brand: "Cartier", name: "Love Bracelet", price: 5500, type: "Bracelet", ask: JEWEL_ASK, art: "bangle-gold",
-    blurb: "The Love bracelet dates from 1969: an oval bangle in two halves, closed with screws and marked with a screw-head motif. It is worn close to the wrist, so the size matters. Measure your wrist before you ask." },
+    blurb: "The Love bracelet dates from 1969: an oval bangle in two halves, closed with screws and marked with a screw-head motif. It is worn close to the wrist, so the size matters. Measure your wrist before you ask.",
+    guides: [["/guides/cartier-love-bracelet-size-guide", "Cartier Love bracelet size guide"]] },
   { slug: "van-cleef-alhambra-necklace", kind: "jewelry", brand: "Van Cleef & Arpels", name: "Alhambra Necklace", price: 4800, type: "Necklace", ask: "the motif size, stone, metal, chain length, and box and papers", art: "necklace",
     blurb: "The Alhambra line dates from 1968 and is built around a four-leaf clover motif, a symbol of luck, framed in beaded gold. The motif comes in different sizes and stones." },
   { slug: "tiffany-t-bracelet", kind: "jewelry", brand: "Tiffany & Co.", name: "T Bracelet", price: 2400, type: "Bracelet", ask: JEWEL_ASK, art: "cuff",

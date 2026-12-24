@@ -95,7 +95,7 @@ export const preowned = (cur: Cur) => listing({ cur, path: "/pre-owned", title: 
   intro: "Opened, timed and pressure-tested by a watchmaker. Every listing states the year, the condition grade and exactly what comes with it.",
   desc: "Authenticated pre-owned Rolex, Patek Philippe, Audemars Piguet, Omega and Breitling watches with box and papers. Full-refund authenticity guarantee, insured overnight shipping.",
   ws: WATCHES.filter((w) => w.cond === "preowned"), crumb: [["/pre-owned", "Pre-owned watches"]],
-  after: `<section class="sec sec-ivory"><div class="wrap narrow prose">${md(`## How we grade pre-owned watches\n- **Unworn:** never worn; may still have protective stickers.\n- **Excellent:** light signs of wear visible only up close; no dents or deep scratches.\n- **Very good:** normal light wear such as hairlines on the bracelet or case.\n\nEvery pre-owned watch comes with our ${P.warrantyPreowned} and our [authenticity guarantee](/authenticity).`)}</div></section>` });
+  after: `<section class="sec sec-ivory"><div class="wrap narrow prose">${md(`## How we grade pre-owned watches\n- **Unworn:** never worn; may still have protective stickers.\n- **Excellent:** light signs of wear visible only up close; no dents or deep scratches.\n- **Very good:** normal light wear such as hairlines on the bracelet or case.\n\nEvery pre-owned watch comes with our ${P.warrantyPreowned} and our [authenticity guarantee](/authenticity).\n\nBuying online for the first time? Read [where to buy a pre-owned Rolex safely](/guides/where-to-buy-a-pre-owned-rolex-online-safely).`)}</div></section>` });
 export const newWatches = (cur: Cur) => listing({ cur, path: "/new", title: "New Luxury Watches — Unworn, With Warranty", h1: "New watches", kicker: "New", showCond: false,
   intro: "Unworn watches with stickers, full box and the brand's warranty card where the brand provides one.",
   desc: "Buy new, unworn Omega, Cartier, Tudor and TAG Heuer watches with warranty. Pay by crypto or bank wire; free insured overnight shipping across the US and Canada.",
@@ -221,6 +221,7 @@ ${onRequest(w) ? `<p class="pdp-ask">Sourced to order. Tell us the condition, ye
 ${w.blurb.split("\n\n").map((t) => `<p class="pdp-blurb">${esc(t)}</p>`).join("")}
 <table class="specs"><tbody>${rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
 ${w.checks?.length ? `<h2 class="h3 pdp-checks-h">What to check on a ${esc(w.ref)}</h2><ul class="pdp-checks">${w.checks.map((c) => `<li>${esc(c)}</li>`).join("")}</ul><p class="pdp-checks-more">${w.brand === "Rolex" ? `More in our <a href="/guides/how-to-tell-if-a-rolex-is-real">Rolex authentication checklist</a>.` : `How we check every watch: <a href="/authenticity">our authentication process</a>.`}</p>` : ""}
+<h2 class="h3 pdp-checks-h">How your watch is checked</h2><ul class="pdp-checks"><li>Reference and serial compared with the papers, where available.</li><li>Case, dial and hands checked under magnification.</li><li>Movement identified and timed, and the watch pressure-tested before shipping.</li></ul><p class="pdp-checks-more"><a href="/authenticity">Our authentication process</a> · <a href="/returns">Returns and warranty</a></p>
 ${w.guides?.length ? `<p class="pdp-checks-more">Read next: ${w.guides.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join(" · ")}</p>` : ""}
 </div></div></div></section>
 ${related.length ? `<section class="sec"><div class="wrap"><div class="sec-h"><h2 class="h2">You may also like</h2></div><div class="grid" data-stagger>${related.map((x) => card(x, cur)).join("")}</div></div></section>` : ""}`,
@@ -255,7 +256,7 @@ export function item(cur: Cur, slug: string, watchUrl: boolean): Out | null {
 <p class="pdp-price">${money(i.price)}${cur === "CAD" ? ` <small>${money(i.price, "CAD")}</small>` : ""}</p>
 ${i.sold ? `<p class="sold-note">This piece has been sold. <a href="/contact">Ask us to find another →</a></p>` : `<p class="pdp-ask">Before you order, ask us to confirm ${esc(i.ask)}.</p><div class="pdp-cta"><a class="btn btn-gold" href="/contact?watch=${i.slug}">Ask about this piece</a></div>`}
 <ul class="pdp-trust">${i.kind === "watch" ? `<li>Authenticity guaranteed — full refund if ever shown not genuine</li>` : ""}<li>For buyers in the US and Canada</li><li>Pay by crypto (BTC, ETH, USDT, USDC) or bank wire</li></ul>
-<p class="pdp-blurb">${esc(i.blurb)}</p></div></div></div></section>
+<p class="pdp-blurb">${esc(i.blurb)}</p>${i.guides?.length ? `<p class="pdp-checks-more">Read next: ${i.guides.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join(" · ")}</p>` : ""}</div></div></div></section>
 ${related.length ? `<section class="sec"><div class="wrap"><div class="sec-h"><h2 class="h2">You may also like</h2></div><div class="grid" data-stagger>${related.map((x) => itemCard(x, cur)).join("")}</div></div></section>` : ""}`,
   };
 }
@@ -331,7 +332,7 @@ export function wholesale(): Out {
 <h2 class="h3">How a dealer account works</h2>
 ${md(TRADE_TERMS)}
 ${faqHtml(items)}
-<p class="pdp-checks-more">New to sourcing wholesale? Read our guide: <a href="/guides/how-to-buy-luxury-watches-wholesale">how to buy luxury watches wholesale</a>. Canadian dealers: see <a href="/guides/canada-watch-import-duty-and-sales-tax-by-province">import duty and sales tax by province</a>.</p></div>
+<p class="pdp-checks-more">New to sourcing wholesale? Read our guide: <a href="/guides/how-to-buy-luxury-watches-wholesale">how to buy luxury watches wholesale</a>. Need the paperwork? See <a href="/guides/resale-certificate-for-watch-dealers">resale certificates for watch dealers</a>. Canadian dealers: see <a href="/guides/canada-watch-import-duty-and-sales-tax-by-province">import duty and sales tax by province</a>.</p></div>
 <form class="co-form card-form" data-form="/api/wholesale" novalidate><h2 class="h3">Request trade stock</h2>
 <div class="row2"><label>Company<input name="company" required maxlength="160"></label><label>Contact name<input name="name" required maxlength="120"></label></div>
 <div class="row2"><label>Email<input name="email" type="email" required maxlength="200"></label><label>Phone / WhatsApp<input name="phone" type="tel" required maxlength="40"></label></div>
@@ -386,6 +387,11 @@ You do, as the importer. The courier clears the watch through the Canada Border 
 - **Duty:** the 2026 Canadian tariff lists a 5% Most-Favoured-Nation rate on wrist watches. CUSMA removes duty only on goods that originate in Canada, the US or Mexico, so a Swiss-made watch shipped from the US is not duty-free just because it ships from the US.
 - **Sales tax:** 5% GST everywhere, or HST in Ontario (13%), Nova Scotia (14%), New Brunswick, Newfoundland and Labrador and Prince Edward Island (15%). British Columbia, Manitoba, Saskatchewan and Quebec add their own provincial tax.
 
+### Guides for your province
+[Ontario](/guides/buying-a-luxury-watch-in-ontario) · [Quebec](/guides/buying-a-luxury-watch-in-quebec) · [British Columbia](/guides/buying-a-luxury-watch-in-british-columbia) · [Alberta](/guides/buying-a-luxury-watch-in-alberta) · [Manitoba and Saskatchewan](/guides/buying-a-luxury-watch-in-manitoba-and-saskatchewan) · [Atlantic Canada](/guides/buying-a-luxury-watch-in-atlantic-canada) · [Yukon, NWT and Nunavut](/guides/buying-a-luxury-watch-in-the-canadian-territories)
+
+Comparing a Canadian dealer, a private seller and a US dealer? Read [how to buy a pre-owned watch in Canada](/guides/how-to-buy-a-pre-owned-watch-in-canada).
+
 See every province in [watch import duty and sales tax by province](/guides/canada-watch-import-duty-and-sales-tax-by-province). CBSA has the final word on classification and rates.
 
 ## Paying from Canada
@@ -427,16 +433,29 @@ export function guides(): Out {
 <section class="sec sec-tight"><div class="wrap guides" data-stagger>${[...GUIDES].reverse().map(guideCard).join("")}</div></section>`,
   };
 }
+const TRADE_GUIDES = new Set(["how-to-buy-luxury-watches-wholesale", "resale-certificate-for-watch-dealers"]);
+/** Inquiry form under every buyer guide. The topic names the guide, so the sales email shows which article brought the lead. */
+const guideAsk = (slug: string) => `<section class="sec sec-tight" id="ask"><div class="wrap narrow"><form class="co-form card-form" data-form="/api/contact" novalidate><h2 class="h3">Ask us about a piece</h2>
+<p class="small muted">Tell us what you are looking for. We reply by email within one business day.</p>
+<div class="row2"><label>Name<input name="name" required autocomplete="name" maxlength="120"></label><label>Email<input name="email" type="email" required autocomplete="email" maxlength="200"></label></div>
+<label>What are you looking for?<textarea name="message" rows="4" required maxlength="3000" placeholder="Model or reference, budget, and your state or province"></textarea></label>
+<input type="hidden" name="topic" value="${esc(`Guide: ${slug}`.slice(0, 60))}">
+<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="form-err" data-err role="alert" hidden></p><p class="form-ok" data-ok hidden>Thank you. We reply within one business day.</p>
+<button class="btn btn-gold btn-wide" type="submit">Send</button></form></div></section>`;
+const tradeAsk = `<section class="sec sec-tight" id="ask"><div class="wrap narrow"><div class="card-form"><h2 class="h3">Buying for your business?</h2><p>Tell us the references, condition and quantity you need. We reply with current stock and trade pricing within one business day.</p><p><a class="btn btn-gold" href="/wholesale">Request trade stock</a></p></div></div></section>`;
 export function guide(slug: string): Out | null {
   const g = GUIDE_BY_SLUG.get(slug);
   if (!g) return null;
   const crumb: [string, string][] = [["/guides", "Guides"], [`/guides/${g.slug}`, g.title]];
   const others = GUIDES.filter((x) => x.slug !== g.slug).slice(-3);
+  const trade = TRADE_GUIDES.has(g.slug);
   return {
     path: `/guides/${g.slug}`, ogType: "article", title: g.title, description: g.description,
     jsonLd: [crumbLd(crumb), { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, datePublished: g.published, dateModified: g.updated ?? g.published, author: { "@type": "Organization", name: SITE.name }, publisher: { "@id": `${SITE.url}/#store` }, mainEntityOfPage: `${SITE.url}/guides/${g.slug}` }, ...(g.faq?.length ? [faqLd(g.faq)] : [])],
     body: `<article><section class="page-hd"><div class="wrap narrow">${crumbs(crumb)}<p class="kicker">Guide · <time datetime="${g.updated ?? g.published}">${new Date(g.updated ?? g.published).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time></p><h1 class="h1">${esc(g.title)}</h1><p class="lead">${esc(g.description)}</p></div></section>
 <section class="sec sec-tight"><div class="wrap narrow prose">${md(g.body)}${g.faq?.length ? `<h2>Frequently asked questions</h2>${faqHtml(g.faq)}` : ""}</div></section></article>
+${trade ? tradeAsk : guideAsk(g.slug)}
 <section class="sec sec-ink2"><div class="wrap"><div class="sec-h"><h2 class="h2">From the collection</h2><a class="more" href="/watches">All watches →</a></div><div class="grid" data-stagger>${feat().slice(0, 4).map((w) => card(w, "USD")).join("")}</div></div></section>
 <section class="sec"><div class="wrap"><div class="sec-h"><h2 class="h2">More guides</h2></div><div class="guides">${others.map(guideCard).join("")}</div></div></section>`,
   };

@@ -43,7 +43,14 @@ function legacyTarget(path: string): string | undefined {
   // WordPress feed/embed/amp variants of old URLs resolve like the URL itself.
   const p = path.toLowerCase().replace(/\/+$/, "").replace(/\/(feed|embed|amp)$/, "");
   let m = p.match(/^\/brand\/([a-z0-9-]+)$/);
-  if (m) { const b = brandOf(m[1]!); return b ? `/brands/${b}` : OTHER_WATCH_BRANDS.test(m[1]!) ? "/watches" : undefined; }
+  if (m) {
+    const s = m[1]!, b = brandOf(s);
+    if (b) return `/brands/${b}`;
+    if (/^(hermes|tiffany|van-cleef)/.test(s)) return "/jewelry";
+    if (/^aurelium-accessories/.test(s)) return "/accessories";
+    return OTHER_WATCH_BRANDS.test(s) ? "/watches" : "/brands";
+  }
+  if (/^\/shop-2(\/page\/\d+)?$/.test(p)) return "/watches";
   m = p.match(/^\/product\/([a-z0-9-]+)$/);
   if (m) {
     const old = m[1]!, brand = brandOf(old), item = ITEM_BY_SLUG.get(old);
@@ -150,11 +157,13 @@ function route(cur: Cur, path: string, url: URL) {
 
 // ---------- sitemap ----------
 const CONTENT_UPDATED = "2026-11-25";
+const CANADA_UPDATED = "2026-12-24"; // /canada became the hub for the province guides
 const ITEMS_ADDED = "2026-12-23"; // restored items and their pages (src/items.ts)
 const BRAND_UPDATED: Record<string, string> = { rolex: ITEMS_ADDED, "patek-philippe": ITEMS_ADDED, iwc: ITEMS_ADDED, "grand-seiko": ITEMS_ADDED, hublot: ITEMS_ADDED, longines: ITEMS_ADDED, oris: ITEMS_ADDED }; // brand hub copy changed (BRAND_HUB in src/pages.ts)
 function sitemap() {
   const pages: [string, string][] = [
-    ...["/", "/watches", "/pre-owned", "/new", "/brands", "/wholesale", "/authenticity", "/how-to-pay", "/shipping", "/returns", "/faq", "/about", "/contact", "/canada"].map((p) => [p, CONTENT_UPDATED] as [string, string]),
+    ...["/", "/watches", "/pre-owned", "/new", "/brands", "/wholesale", "/authenticity", "/how-to-pay", "/shipping", "/returns", "/faq", "/about", "/contact"].map((p) => [p, CONTENT_UPDATED] as [string, string]),
+    ["/canada", CANADA_UPDATED],
     ...BRANDS.map((b) => [`/brands/${b.slug}`, BRAND_UPDATED[b.slug] ?? CONTENT_UPDATED] as [string, string]),
     ...WATCHES.map((w) => [`/watch/${w.slug}`, CONTENT_UPDATED] as [string, string]),
     ...["/jewelry", "/collectibles", "/accessories", ...ITEMS.map(itemPath)].map((p) => [p, ITEMS_ADDED] as [string, string]),

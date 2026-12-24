@@ -149,3 +149,11 @@ Every SEO change goes here (newest first): date, what changed, why.
 ## 2026-12-24 — Santos Large photos corrected
 - Removed photos 2 and 3 from the Santos de Cartier Large page: the caseback is stamped 4075 and the wrist photo has no date, which points to the medium size. The remaining photo shows the Large (date at 6).
 - Checked the original shop backup: its product photos are the set already in use, and it has no closer match for the listings labelled "Reference photo", so those labels stay.
+
+## 2026-12-24 — 8 new articles + inquiry form on guides (Beltus: articles to get more leads)
+- New guides: rolex-gmt-master-ii-buying-guide (Pepsi discontinued spring 2026), rolex-daytona-buying-guide, tudor-black-bay-58-vs-rolex-submariner, breitling-navitimer-b01-43-buying-guide, patek-philippe-aquanaut-vs-nautilus, cartier-love-bracelet-size-guide, how-to-buy-a-pre-owned-watch-in-canada, resale-certificate-for-watch-dealers. All have an FAQ + FAQPage schema and are linked from the matching product, /canada or /wholesale pages.
+- Every buyer guide now ends with a short inquiry form (/api/contact). The topic is "Guide: <slug>", so the sales email shows which article brought the lead. Dealer guides end with a button to /wholesale.
+- Rolex authentication guide: five-point check at the top, "super fakes" section, FAQ (Search Demand 197, Competitor Watch 115).
+- /canada links all province guides (Competitor Watch 67); "How your watch is checked" on watch pages, from /authenticity (Competitor Watch 68).
+- SC-051: /brand/hermes, /brand/tiffany*, /brand/van-cleef* → /jewelry; /brand/aurelium-accessories → /accessories; /shop-2(/page/N) → /watches; other unknown /brand/<x> → /brands.
+- Fact notes: Patek's site now rates the Aquanaut 5167A at 30 m (our 2019 listing says 120 m, as in older papers). Canada's 2026 surtax follows US origin, not shipping route.
