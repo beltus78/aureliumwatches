@@ -1,4 +1,4 @@
-import { BRANDS, BY_SLUG, WATCHES, brandSlug, condLabel, img, imgAlt, onRequest, productTitle, purchasable, watchName, watchTitle, type Watch } from "./catalog";
+import { BRANDS, BY_SLUG, WATCHES, brandSlug, condLabel, img, imgAlt, onRequest, photoCount, productTitle, purchasable, watchName, watchTitle, type Watch } from "./catalog";
 import { FAQ, POLICIES, md } from "./content";
 import { GUIDES, GUIDE_BY_SLUG } from "./guides";
 import { card, crumbLd, crumbs, esc, holdNote, itemCard, type Page } from "./html";
@@ -67,6 +67,8 @@ export function home(cur: Cur): Out {
 <section class="sec"><div class="wrap narrow"><p class="kicker">Questions</p><h2 class="h2" data-split>Before you buy</h2>${faqHtml(FAQ.slice(0, 5))}<p><a class="more" href="/faq">All questions →</a></p></div></section>`,
   };
 }
+/** Thumbnails for photos 2 and up on a product page (empty when there is only one). */
+const morePhotos = (name: string, count: number, src: (n: number) => string) => count > 1 ? `<div class="pdp-more">${Array.from({ length: count - 1 }, (_, k) => `<a href="${src(k + 2)}"><img src="${src(k + 2)}" alt="${esc(`${name}, photo ${k + 2}`)}" width="400" height="560" loading="lazy"></a>`).join("")}</div>` : "";
 const guideCard = (g: (typeof GUIDES)[number]) => `<a class="g-card" href="/guides/${g.slug}"><span class="g-k">Guide</span><h3>${esc(g.title)}</h3><p>${esc(g.description)}</p><span class="g-go">Read →</span></a>`;
 
 // ---------- listings ----------
@@ -210,7 +212,7 @@ export function watch(cur: Cur, slug: string): Out | null {
     jsonLd: productLd ? [crumbLd(crumb), productLd] : [crumbLd(crumb)], // no Product markup without a real price/offer
     scriptData: { product: w.slug },
     body: `<section class="pdp"><div class="wrap">${crumbs(crumb)}<div class="pdp-in">
-<div class="pdp-media" data-reveal="zoom"><div class="pdp-img"><img src="${img(w)}" alt="${esc(imgAlt(w))}" width="400" height="560" fetchpriority="high"></div>${img(w).endsWith(".svg") ? `<p class="small muted">Illustration. Ask for real photos or a live video of this exact watch.</p>` : ""}</div>
+<div class="pdp-media" data-reveal="zoom"><div class="pdp-img${photoCount(w) ? " is-photo" : ""}"><img src="${img(w)}" alt="${esc(imgAlt(w))}" width="400" height="560" fetchpriority="high"></div>${morePhotos(watchTitle(w), photoCount(w), (n) => img(w, n))}<p class="small muted">${photoCount(w) ? "Photos show this model. Ask for photos or a live video of this exact watch before you buy." : "Illustration. Ask for real photos or a live video of this exact watch."}</p></div>
 <div class="pdp-info"><p class="kicker"><a href="/brands/${bs}">${esc(w.brand)}</a> · ${condLabel(w)}</p><h1 class="h1 pdp-h">${esc(`${watchName(w)} ${w.ref}`)}</h1><p class="pdp-ref">Ref. ${esc(w.ref)} · ${onRequest(w) ? "Pre-owned or new — ask for current availability" : `${w.cond === "new" ? "New" : w.year} · ${esc(w.set)}`}</p>
 <p class="pdp-price">${onRequest(w) ? "Price on request" : `${money(w.price)}${cur === "CAD" ? ` <small>${money(w.price, "CAD")}</small>` : ""}`}</p>
 ${onRequest(w) ? `<p class="pdp-ask">Sourced to order. Tell us the condition, year and set you want and we reply with current pieces, photos and a written price.</p><div class="pdp-cta"><a class="btn btn-gold" href="/contact?watch=${w.slug}">Request price &amp; availability</a></div>` : w.sold ? `<p class="sold-note">This watch has been sold. <a href="/contact">Ask us to find another →</a></p>` : `<div class="pdp-cta"><button class="btn btn-gold" type="button" data-add="${w.slug}" data-go="1">Buy now</button><button class="btn btn-line" type="button" data-add="${w.slug}">Add to bag</button></div>`}
@@ -248,7 +250,7 @@ export function item(cur: Cur, slug: string, watchUrl: boolean): Out | null {
     title: name, description: `${name} for ${money(i.price)}, for buyers in the US and Canada. Ask us to confirm ${i.ask} before you order.`,
     jsonLd: [crumbLd(crumb)], // no Product markup until condition and availability are confirmed
     body: `<section class="pdp"><div class="wrap">${crumbs(crumb)}<div class="pdp-in">
-<div class="pdp-media" data-reveal="zoom"><div class="pdp-img${svg ? "" : " is-photo"}"><img src="${itemImg(i)}" alt="${esc(itemAlt(i))}" width="400" height="560" fetchpriority="high"></div>${photos > 1 ? `<div class="pdp-more">${Array.from({ length: photos - 1 }, (_, k) => `<a href="${itemImg(i, k + 2)}"><img src="${itemImg(i, k + 2)}" alt="${esc(`${name}, photo ${k + 2}`)}" width="400" height="560" loading="lazy"></a>`).join("")}</div>` : ""}${svg ? `<p class="small muted">Illustration, not a photo. Ask for real photos of this piece.</p>` : `<p class="small muted">Ask us to confirm exactly what is included before you order.</p>`}</div>
+<div class="pdp-media" data-reveal="zoom"><div class="pdp-img${svg ? "" : " is-photo"}"><img src="${itemImg(i)}" alt="${esc(itemAlt(i))}" width="400" height="560" fetchpriority="high"></div>${morePhotos(name, photos, (n) => itemImg(i, n))}${svg ? `<p class="small muted">Illustration, not a photo. Ask for real photos of this piece.</p>` : `<p class="small muted">Versions differ. Ask us to confirm the exact piece and what is included before you order.</p>`}</div>
 <div class="pdp-info"><p class="kicker"><a href="${up[0]}">${esc(up[1])}</a> · ${esc(i.type)}</p><h1 class="h1 pdp-h">${esc(name)}</h1>
 <p class="pdp-price">${money(i.price)}${cur === "CAD" ? ` <small>${money(i.price, "CAD")}</small>` : ""}</p>
 ${i.sold ? `<p class="sold-note">This piece has been sold. <a href="/contact">Ask us to find another →</a></p>` : `<p class="pdp-ask">Before you order, ask us to confirm ${esc(i.ask)}.</p><div class="pdp-cta"><a class="btn btn-gold" href="/contact?watch=${i.slug}">Ask about this piece</a></div>`}

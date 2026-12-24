@@ -137,3 +137,8 @@ Every SEO change goes here (newest first): date, what changed, why.
 - Search Demand row 97: alternateName "Aurelium" in the Store JSON-LD; "Aurelium Watches" in the /canada intro.
 - Photos (from Beltus, 2026-12-23): PSA Charizard (2), NBA rookie cards (3) and watch winder (2) now show real images in place of the illustration (`PHOTOS` in catalog.ts, files in public/photos).
 - Photos for the NBA rookie cards and the watch winder taken down the same day (Beltus), back to illustrations until the client confirms picture permission.
+
+## 2026-12-24 — Product photos published (Beltus: the client has every listed item and permission to use the photos)
+- Real photos now replace the illustration on 17 of the 34 original products (`PHOTOS` in catalog.ts, files in public/photos). Only photos that fit the listing's model, color and strap were used, one version per product.
+- Catalog watches with photos now get the photo card style and a thumbnail gallery, with a note to ask for photos or a live video of the exact watch.
+- Still illustrated because no supplied photo clearly fits: Submariner, Daytona, Speedmaster, Carrera, Navitimer, Nautilus, Royal Oak, Black Bay Fifty-Eight, Calatrava, Big Pilot, Aquis, Alhambra, Tiffany T, storage box, Mahomes card, Maple Leaf, Blue-Eyes.

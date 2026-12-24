@@ -1,4 +1,4 @@
-import { BRANDS, brandSlug, condLabel, img, imgAlt, onRequest, watchName, watchTitle, type Watch } from "./catalog";
+import { BRANDS, brandSlug, condLabel, img, imgAlt, onRequest, photoCount, watchName, watchTitle, type Watch } from "./catalog";
 import { itemAlt, itemBrandSlug, itemImg, itemName, itemPath, itemPhotos, type Item } from "./items";
 import { PAY, PAY_LABEL, PROMISES, SITE, companyName, money, shown, type Cur } from "./site";
 
@@ -23,7 +23,7 @@ const priceBlock = (w: Watch, cur: Cur) => onRequest(w) ? `<b>Price on request</
 /** Catalog card used in every listing. */
 export function card(w: Watch, cur: Cur, eager = false) {
   return `<article class="card" data-w data-brand="${brandSlug(w.brand)}" data-cond="${w.cond}" data-price="${w.price ?? ""}" data-year="${w.year ?? ""}" data-q="${esc(`${watchTitle(w)} ${w.dial} ${w.material}`.toLowerCase())}">
-<a class="card-img" href="/watch/${w.slug}" tabindex="-1" aria-hidden="true"><img src="${img(w)}" alt="${esc(imgAlt(w))}" width="400" height="560"${eager ? "" : ' loading="lazy"'} decoding="async"><span class="chip c-${w.cond}">${condLabel(w)}</span>${w.sold ? `<span class="chip c-sold">Sold</span>` : ""}</a>
+<a class="card-img${photoCount(w) ? " is-photo" : ""}" href="/watch/${w.slug}" tabindex="-1" aria-hidden="true"><img src="${img(w)}" alt="${esc(imgAlt(w))}" width="400" height="560"${eager ? "" : ' loading="lazy"'} decoding="async"><span class="chip c-${w.cond}">${condLabel(w)}</span>${w.sold ? `<span class="chip c-sold">Sold</span>` : ""}</a>
 <div class="card-b"><p class="card-k">${esc(w.brand)}</p><h3 class="card-h"><a href="/watch/${w.slug}">${esc(w.model)}</a></h3>
 <p class="card-m">Ref. ${esc(w.ref)} · ${onRequest(w) ? "New or pre-owned · Sourced to order" : `${w.cond === "new" ? "New" : w.year} · ${esc(w.set)}`}</p>
 <div class="card-f"><p class="card-p">${priceBlock(w, cur)}</p>${w.sold ? "" : onRequest(w) ? `<a class="add" href="/contact?watch=${w.slug}" aria-label="Ask about the ${esc(watchName(w))}">Ask availability</a>` : `<button class="add" type="button" data-add="${w.slug}" aria-label="Add ${esc(watchName(w))} to bag">Add to bag</button>`}</div></div></article>`;

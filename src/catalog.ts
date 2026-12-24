@@ -211,7 +211,25 @@ export const watchName = (w: Watch) => `${w.brand} ${w.model}`;
 export const watchTitle = (w: Watch) => `${w.brand} ${w.model} ${w.ref}${w.cond === "preowned" ? ` (${w.year})` : ""}`;
 export const condLabel = (w: Watch) => (w.cond === "new" ? "New" : w.cond === "preowned" ? "Pre-owned" : "Available to order");
 /** Image URLs: real photos if present (public/photos/<slug>-1.webp), else the generated illustration. */
-export const PHOTOS: Record<string, number> = { "psa-graded-charizard-card": 2 }; // e.g. { "rolex-submariner-date-126610ln-2023": 4 }
+export const PHOTOS: Record<string, number> = {
+  "american-eagle-silver-coin": 2,
+  "bvlgari-serpenti-bracelet": 1,
+  "cartier-love-bracelet": 2,
+  "cartier-santos-de-cartier-large-wssa0018": 3,
+  "cartier-tank-must-large-new": 2,
+  "grand-seiko-snowflake": 4,
+  "hermes-clic-h-bracelet": 1,
+  "hublot-classic-fusion": 1,
+  "longines-hydroconquest": 2,
+  "luxury-watch-cleaning-kit": 1,
+  "luxury-watch-winder": 2,
+  "nba-rookie-card-collection": 3,
+  "omega-seamaster-diver-300m-blue-new": 3,
+  "pokemon-scarlet-violet-booster-box": 4,
+  "psa-graded-charizard-card": 2,
+  "rolex-datejust-41-silver-dial": 1,
+  "rolex-gmt-master-ii-126710blro-2021": 2,
+};
 export const img = (w: Watch, i = 1) => (PHOTOS[w.slug] ? `/photos/${w.slug}-${i}.webp` : `/img/w/${w.slug}.svg`);
 /** Product page <title>, e.g. "Pre-Owned Rolex Submariner Date 126610LN (2023) for Sale". Brand and reference always stay;
  *  if it's over 65 chars, "for Sale", then the year, then trailing model words are dropped. */
@@ -228,6 +246,7 @@ export const productTitle = (w: Watch) => {
   return `${w.brand} ${words[0]} ${w.ref}`;
 };
 /** Descriptive alt text for watch images (says "illustration" until real photos are added). */
+export const photoCount = (w: Watch) => PHOTOS[w.slug] ?? 0;
 export const imgAlt = (w: Watch) => `${onRequest(w) ? "" : `${condLabel(w)} `}${watchTitle(w)}${PHOTOS[w.slug] ? "" : ", illustration"}`;
 /** Validates checkout items: only purchasable watches with a real price. Price-on-request pieces are refused (they go to an inquiry). */
 export function orderLines(slugs: string[]): { ok: true; items: { slug: string; name: string; price_usd: number }[] } | { ok: false; error: string } {
