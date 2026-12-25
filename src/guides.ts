@@ -3,6 +3,7 @@
 // (/watches, /pre-owned, /new, /brands/<slug>, /watch/<slug>, /wholesale, /authenticity, /how-to-pay, /shipping, /returns, /faq, /canada, /contact).
 // Optional faq: [question, answer][] renders a FAQ block + FAQPage schema under the body.
 // Never: fake reviews, invented statistics, prices in guide text, promises beyond src/site.ts PROMISES.
+import { PROMISES } from "./site";
 export type Guide = { slug: string; title: string; description: string; published: string; updated?: string; keyword: string; body: string; faq?: [string, string][] };
 
 export const GUIDES: Guide[] = [
@@ -2296,6 +2297,72 @@ We supply new and pre-owned watches to registered dealers in the US and Canada, 
       ["Do I need a resale certificate to buy watches wholesale?", "In the US, a supplier normally needs one to sell to you without sales tax, and many require it to open a trade account. Canadian dealers give their business number instead."],
       ["Does a resale certificate expire?", "It depends on the state. Florida's expires every December 31, while others last for years or have no set end date. Check with your state revenue department."],
       ["Can I use my resale certificate to buy a watch for myself?", "No. It is only for goods you intend to resell. If you keep a watch for personal use, you generally owe use tax on it."],
+    ],
+  },
+  {
+    slug: "omega-seamaster-diver-300m-buying-guide",
+    title: "Omega Seamaster Diver 300M Buying Guide: Every Generation",
+    description: "Compare every Omega Seamaster Diver 300M generation, from the 1993 original to the calibre 8800 model, and the checks to make before you buy new or pre-owned.",
+    published: "2026-12-25",
+    keyword: "omega seamaster diver 300m buying guide",
+    body: `The Seamaster Diver 300M is Omega's best-known dive watch: a wave-pattern dial, a helium escape valve at 10 o'clock and a 300 m rating, worn on screen by James Bond since the 1990s. It has gone through four main generations, and the differences between them matter more than the shared name suggests. This guide explains which version is which, how it compares with Omega's other divers, and what to check before you pay.
+
+## How to read a Diver 300M reference
+Since the late 2000s Omega uses a long reference such as **210.30.42.20.03.001**. Read it in blocks:
+
+- **210:** the collection and generation. 210 is the current model, 212 the ceramic generation before it.
+- **30:** the case and bracelet. 30 is steel on a steel bracelet; 32 is usually steel on a rubber strap.
+- **42:** the case size in millimeters.
+- **20:** the movement family, here the automatic Co-Axial with date.
+- **03.001:** the dial color and the version. On the 210 references, 01 is black, 03 blue and 04 white.
+
+Older pieces use short four-digit references with a suffix, such as 2531.80 or 2220.80. When a seller quotes a reference, check it against the dial, bezel and bracelet in the photos. A blue dial on a reference that should be black is a question to ask before anything else.
+
+## The four generations
+### The original (1993 to the mid-2000s)
+The first Seamaster Professional Diver 300M arrived in 1993 with a 41 mm case, the wave-engraved dial, skeleton sword hands, a scalloped bezel and the helium valve crown at 10 o'clock. Pierce Brosnan wore the quartz 2541.80 in GoldenEye in 1995, and the automatic 2531.80 followed in later films. These watches use ETA-based movements and an aluminum bezel insert. They are the most affordable way into the line, but most are now old enough to need a full service, and parts such as hands, inserts and bracelets have often been replaced.
+
+### The first Co-Axial generation (mid-2000s)
+References such as the 2220.80 kept the classic look but moved to Omega's Co-Axial calibre 2500, with applied markers on the wave dial and the same 41 mm case. The bezel insert is still aluminum. This generation is a good middle choice for someone who wants the classic design with a more modern movement.
+
+### The ceramic generation (early 2010s to 2018)
+The 212.30.41.20 references brought a ceramic bezel insert and a glossy black, blue or white dial **without** the waves, still at 41 mm, with the calibre 2500D. Some buyers prefer its cleaner dial; others miss the waves. It is often overlooked, which can make it good value pre-owned.
+
+### The current model (2018 onward)
+For the 25th anniversary in 2018 Omega redesigned the watch at 42 mm. The dial is now ceramic with the waves laser-engraved into it, the bezel is ceramic, the date moved to 6 o'clock and the helium valve became a conical crown. A sapphire caseback shows the **calibre 8800**, a Co-Axial Master Chronometer certified by METAS, with about 55 hours of reserve and resistance to magnetic fields of 15,000 gauss. The bracelet has flatter links and a clasp with a diver's extension, so you can wear it over a wetsuit sleeve. Our [new blue 210.30.42.20.03.001](/watch/omega-seamaster-diver-300m-blue-new) and the [black 210.30.42.20.01.001](/watch/omega-seamaster-diver-300m-black-210-30-42-20-01-001), which we source to order, are both this generation.
+
+## Which one should you buy?
+- **You want the newest movement and the best bracelet:** the 2018-onward 210 reference. It also has the most dial and strap options.
+- **You prefer a smaller, slimmer watch:** a 41 mm 2220.80 or 212 reference wears a little lighter.
+- **You want the Bond look of the 1990s:** the 2531.80, bought with a recent service and its original parts.
+- **You want a cleaner dial:** the 212 ceramic generation.
+
+Blue is the classic color of the line; black is the easiest to wear with everything; white and gray change the character of the watch more than you might expect. See it in person or ask for a video in daylight before you decide.
+
+## Diver 300M, Planet Ocean or Seamaster 300?
+Omega makes three main mechanical dive watches. The **Diver 300M** is the sporty, detailed one with the wave dial. The **Planet Ocean** is larger, rated to 600 m and plainer in design. The **Seamaster 300** takes its look from the vintage Seamaster of the 1950s, with no helium valve and a cleaner case. If you are also looking at Rolex or Tudor, our [Black Bay 58 vs Submariner guide](/guides/tudor-black-bay-58-vs-rolex-submariner) compares two of the other common choices.
+
+## What to check before you buy
+1. **The helium valve.** It should screw down fully and sit closed. A valve left open is a common reason for water getting in.
+2. **The crown.** It should screw down smoothly without forcing. Rough threads mean wear on the tube.
+3. **The bezel.** It should turn one way only, with firm, even clicks. Look for chips on the edge of a ceramic insert and fading on an aluminum one.
+4. **The dial.** On the current model the waves should be crisp and even across the whole dial. On older pieces, check the lume on the hands and markers ages the same way.
+5. **The movement.** A 2018-onward watch shows the calibre 8800 through the caseback. The engraving should be clean and the movement should match the reference.
+6. **Papers.** The serial on the warranty card must match the watch. Master Chronometer watches also come with a METAS card that names the serial. Our guide to [box and papers](/guides/box-and-papers-explained) explains what a full set should contain.
+7. **Water resistance.** Seals age. Ask for a recent pressure test before you swim with a pre-owned Seamaster.
+
+Every watch we sell is checked by a watchmaker before it ships. See [how we authenticate](/authenticity).
+
+## New or pre-owned?
+A new Diver 300M comes with ${PROMISES.warrantyNew}. A pre-owned one costs less and lets you choose from all four generations, and we add our ${PROMISES.warrantyPreowned}. Read our [Speedmaster Moonwatch buying guide](/guides/omega-speedmaster-moonwatch-buying-guide) if you are deciding between Omega's two icons.
+
+## Find your Seamaster
+Browse our [Omega watches](/brands/omega), the [new collection](/new) and [pre-owned watches](/pre-owned). Tell us the generation, dial color, bracelet or strap and whether you need box and papers. Use the form below and we will reply with what we can offer, photos of the exact watch and a written price. Payment is by crypto or bank wire; see [how to pay](/how-to-pay).`,
+    faq: [
+      ["Is the Omega Seamaster Diver 300M a good first luxury watch?", "Yes, for many buyers. It is water-resistant to 300 m, it has a certified automatic movement on the current model and it suits most wrists. Try the 42 mm size on if you have a slim wrist, or look at the older 41 mm generations."],
+      ["What does the helium escape valve do?", "It lets helium out of the case during decompression after long dives in a pressurized chamber. Most owners never use it. Keep it screwed down unless you are a saturation diver."],
+      ["What is the difference between the Diver 300M and the Planet Ocean?", "The Planet Ocean is larger, rated to 600 m and plainer, without the wave dial. The Diver 300M is the sportier, more detailed design."],
+      ["Can I swim with a pre-owned Seamaster Diver 300M?", "Yes, once a watchmaker has pressure-tested it. Screw down the crown and the helium valve before you go in the water, and rinse it in fresh water after salt water."],
     ],
   },
 ];
