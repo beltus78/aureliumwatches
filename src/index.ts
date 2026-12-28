@@ -251,14 +251,15 @@ async function wholesaleReq(req: Request, env: Env) {
     if (d["website"]) return json({ ok: true });
     const c = v();
     const r = {
-      company: c.str(d["company"], 160), name: c.str(d["name"], 120), email: c.email(d["email"]), phone: c.str(d["phone"], 40),
+      // Only name, email and brands are required (company and phone optional; stored as "" because the columns are NOT NULL).
+      company: c.str(d["company"], 160, false), name: c.str(d["name"], 120), email: c.email(d["email"]), phone: c.str(d["phone"], 40, false),
       country: d["country"] === "CA" ? "CA" : "US", biz_type: one(d["bizType"], ["dealer", "jeweler", "pawn", "online", "other"] as const, "other"),
       tax_id: c.str(d["taxId"], 60, false) || null, cond: one(d["cond"], ["both", "new", "preowned"] as const, "both"),
       qty: c.str(d["qty"], 20, false), brands: c.str(d["brands"], 1500), budget: c.str(d["budget"], 40, false), message: c.str(d["message"], 2000, false) || null,
     };
     await env.DB.prepare(`INSERT INTO wholesale_requests (id, company, name, email, phone, country, biz_type, tax_id, cond, qty, brands, budget, message) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`)
       .bind(crypto.randomUUID(), r.company, r.name, r.email, r.phone, r.country, r.biz_type, r.tax_id, r.cond, r.qty, r.brands, r.budget, r.message).run();
-    await sendEmail(env, env.SALES_EMAIL, `Wholesale request — ${r.company} (${r.country}) — ${r.qty} pcs, ${r.budget}`,
+    await sendEmail(env, env.SALES_EMAIL, `Wholesale request — ${r.company || r.name} (${r.country}) — ${r.qty} pcs, ${r.budget}`,
       mail("New wholesale request", fields([["Company", r.company], ["Contact", r.name], ["Email", r.email], ["Phone", r.phone], ["Country", r.country], ["Business type", r.biz_type], ["Resale cert / BN", r.tax_id], ["Condition", r.cond], ["Pieces per order", r.qty], ["Budget", r.budget], ["Brands / references", r.brands], ["Message", r.message]])), r.email);
     return json({ ok: true });
   });

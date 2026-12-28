@@ -215,7 +215,7 @@ export function watch(cur: Cur, slug: string): Out | null {
 <div class="pdp-media" data-reveal="zoom"><div class="pdp-img${photoCount(w) ? " is-photo" : ""}"><img src="${img(w)}" alt="${esc(imgAlt(w))}" width="400" height="560" fetchpriority="high"></div>${morePhotos(watchTitle(w), photoCount(w), (n) => img(w, n))}<p class="small muted">${REF_NOTES[w.slug] ? esc(refCaption(w.slug)) : photoCount(w) ? "Photos show this model. Ask for photos or a live video of this exact watch before you buy." : "Illustration. Ask for real photos or a live video of this exact watch."}</p></div>
 <div class="pdp-info"><p class="kicker"><a href="/brands/${bs}">${esc(w.brand)}</a> · ${condLabel(w)}</p><h1 class="h1 pdp-h">${esc(`${watchName(w)} ${w.ref}`)}</h1><p class="pdp-ref">Ref. ${esc(w.ref)} · ${onRequest(w) ? "Pre-owned or new — ask for current availability" : `${w.cond === "new" ? "New" : w.year} · ${esc(w.set)}`}</p>
 <p class="pdp-price">${onRequest(w) ? "Price on request" : `${money(w.price)}${cur === "CAD" ? ` <small>${money(w.price, "CAD")}</small>` : ""}`}</p>
-${onRequest(w) ? `<p class="pdp-ask">Sourced to order. Tell us the condition, year and set you want and we reply with current pieces, photos and a written price.</p><div class="pdp-cta"><a class="btn btn-gold" href="/contact?watch=${w.slug}">Request price &amp; availability</a></div>` : w.sold ? `<p class="sold-note">This watch has been sold. <a href="/contact">Ask us to find another →</a></p>` : `<div class="pdp-cta"><button class="btn btn-gold" type="button" data-add="${w.slug}" data-go="1">Buy now</button><button class="btn btn-line" type="button" data-add="${w.slug}">Add to bag</button></div>`}
+${onRequest(w) ? `<p class="pdp-ask">Sourced to order. Tell us the condition, year and set you want and we reply with current pieces, photos and a written price.</p><div class="pdp-cta"><a class="btn btn-gold" href="#enquire" data-enquire>Request price &amp; availability</a></div>` : w.sold ? `<p class="sold-note">This watch has been sold. <a href="#enquire" data-enquire>Ask us to find another →</a></p>` : `<div class="pdp-cta"><button class="btn btn-gold" type="button" data-add="${w.slug}" data-go="1">Buy now</button><button class="btn btn-line" type="button" data-add="${w.slug}">Add to bag</button><a class="btn btn-line pdp-enq" href="#enquire" data-enquire>Enquire about this watch</a></div>`}
 <p class="pdp-ask">${wa ? `<a href="https://wa.me/${wa.replace(/\D/g, "")}?text=${encodeURIComponent(ask)}">Ask on WhatsApp</a> · ` : ""}<a href="mailto:${SITE.email}?subject=${encodeURIComponent(watchTitle(w))}&amp;body=${encodeURIComponent(ask)}">Ask by email</a> · <a href="/contact">Request a live video</a></p>
 <ul class="pdp-trust"><li>Authenticity guaranteed — full refund if ever shown not genuine</li><li>${esc(P.shipping[0]!.toUpperCase() + P.shipping.slice(1))}</li><li>${P.returnDays}-day returns · ${esc(w.cond === "new" ? P.warrantyNew : w.cond === "preowned" ? P.warrantyPreowned : `new: ${P.warrantyNew}; pre-owned: ${P.warrantyPreowned}`)}</li><li>Pay by crypto (BTC, ETH, USDT, USDC) or bank wire</li></ul>
 ${w.blurb.split("\n\n").map((t) => `<p class="pdp-blurb">${esc(t)}</p>`).join("")}
@@ -224,9 +224,31 @@ ${w.checks?.length ? `<h2 class="h3 pdp-checks-h">What to check on a ${esc(w.ref
 <h2 class="h3 pdp-checks-h">How your watch is checked</h2><ul class="pdp-checks"><li>Reference and serial compared with the papers, where available.</li><li>Case, dial and hands checked under magnification.</li><li>Movement identified and timed, and the watch pressure-tested before shipping.</li></ul><p class="pdp-checks-more"><a href="/authenticity">Our authentication process</a> · <a href="/returns">Returns and warranty</a></p>
 ${w.guides?.length ? `<p class="pdp-checks-more">Read next: ${w.guides.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join(" · ")}</p>` : ""}
 </div></div></div></section>
-${related.length ? `<section class="sec"><div class="wrap"><div class="sec-h"><h2 class="h2">You may also like</h2></div><div class="grid" data-stagger>${related.map((x) => card(x, cur)).join("")}</div></div></section>` : ""}`,
+${enquiryForm(w.sold ? "Ask us to find another" : por ? "Request price & availability" : "Enquire about this watch", enquiryText(w.slug), por || w.sold ? "Find a reference for me" : "A watch on the site")}
+${related.length ? `<section class="sec"><div class="wrap"><div class="sec-h"><h2 class="h2">You may also like</h2></div><div class="grid" data-stagger>${related.map((x) => card(x, cur)).join("")}</div></div></section>` : ""}
+${mobileBar(w.sold ? `<a class="btn btn-gold" href="#enquire" data-enquire>Ask us to find another</a>` : por ? `<a class="btn btn-gold" href="#enquire" data-enquire>Request price &amp; availability</a>` : `<a class="btn btn-line" href="#enquire" data-enquire>Enquire</a><button class="btn btn-gold" type="button" data-add="${w.slug}">Add to bag</button>`)}`,
   };
 }
+
+/** Prefilled text for an enquiry about a watch or restored item (inline form on product pages and /contact?watch=). */
+function enquiryText(slug: string | null | undefined) {
+  const pw = slug ? BY_SLUG.get(slug) : undefined, pi = slug ? ITEM_BY_SLUG.get(slug) : undefined;
+  if (pw) return pw.sold ? `I saw the ${watchTitle(pw)} (${SITE.url}/watch/${pw.slug}) has been sold. Please let me know if you can find a similar one.` : `I'm interested in the ${watchTitle(pw)} (${SITE.url}/watch/${pw.slug}). Please let me know current availability, condition options and price.`;
+  if (pi) return `I'm interested in the ${itemName(pi)} (${SITE.url}${itemPath(pi)}). Please confirm availability and ${pi.ask}.`;
+  return "";
+}
+/** Inline enquiry form on product pages. Posts to /api/contact like the contact page, so app.js sends the same generate_lead event. */
+const enquiryForm = (h: string, text: string, topic: string) => `<section class="sec sec-tight" id="enquire"><div class="wrap narrow"><form class="co-form card-form" data-form="/api/contact" novalidate><h2 class="h3">${esc(h)}</h2>
+<p class="small muted">Ask for photos, a live video, condition or price. We reply by email within one business day.</p>
+<div class="row2"><label>Name<input name="name" required autocomplete="name" maxlength="120"></label><label>Email<input name="email" type="email" required autocomplete="email" maxlength="200"></label></div>
+<label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+<label>Message<textarea name="message" rows="4" required maxlength="3000">${esc(text)}</textarea></label>
+<input type="hidden" name="topic" value="${esc(topic)}">
+<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="form-err" data-err role="alert" hidden></p><p class="form-ok" data-ok hidden>Thank you. We reply within one business day.</p>
+<button class="btn btn-gold btn-wide" type="submit">Send enquiry</button></form></div></section>`;
+/** Compact sticky CTA bar, phones only (see .mbar in styles.css). */
+const mobileBar = (inner: string) => `<div class="mbar" data-mbar>${inner}</div>`;
 
 // ---------- restored items (src/items.ts): priced, sold by inquiry ----------
 export function itemsPage(cur: Cur, kind: Exclude<ItemKind, "watch">): Out {
@@ -254,10 +276,12 @@ export function item(cur: Cur, slug: string, watchUrl: boolean): Out | null {
 <div class="pdp-media" data-reveal="zoom"><div class="pdp-img${svg ? "" : " is-photo"}"><img src="${itemImg(i)}" alt="${esc(itemAlt(i))}" width="400" height="560" fetchpriority="high"></div>${morePhotos(name, photos, (n) => itemImg(i, n))}${svg ? `<p class="small muted">Illustration, not a photo. Ask for real photos of this piece.</p>` : `<p class="small muted">${REF_NOTES[i.slug] ? esc(refCaption(i.slug)) : "Versions differ. Ask us to confirm the exact piece and what is included before you order."}</p>`}</div>
 <div class="pdp-info"><p class="kicker"><a href="${up[0]}">${esc(up[1])}</a> · ${esc(i.type)}</p><h1 class="h1 pdp-h">${esc(name)}</h1>
 <p class="pdp-price">${money(i.price)}${cur === "CAD" ? ` <small>${money(i.price, "CAD")}</small>` : ""}</p>
-${i.sold ? `<p class="sold-note">This piece has been sold. <a href="/contact">Ask us to find another →</a></p>` : `<p class="pdp-ask">Before you order, ask us to confirm ${esc(i.ask)}.</p><div class="pdp-cta"><a class="btn btn-gold" href="/contact?watch=${i.slug}">Ask about this piece</a></div>`}
+${i.sold ? `<p class="sold-note">This piece has been sold. <a href="/contact">Ask us to find another →</a></p>` : `<p class="pdp-ask">Before you order, ask us to confirm ${esc(i.ask)}.</p><div class="pdp-cta"><a class="btn btn-gold" href="#enquire" data-enquire>Ask about this piece</a></div>`}
 <ul class="pdp-trust">${i.kind === "watch" ? `<li>Authenticity guaranteed — full refund if ever shown not genuine</li>` : ""}<li>For buyers in the US and Canada</li><li>Pay by crypto (BTC, ETH, USDT, USDC) or bank wire</li></ul>
 <p class="pdp-blurb">${esc(i.blurb)}</p>${i.guides?.length ? `<p class="pdp-checks-more">Read next: ${i.guides.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join(" · ")}</p>` : ""}</div></div></div></section>
-${related.length ? `<section class="sec"><div class="wrap"><div class="sec-h"><h2 class="h2">You may also like</h2></div><div class="grid" data-stagger>${related.map((x) => itemCard(x, cur)).join("")}</div></div></section>` : ""}`,
+${i.sold ? "" : enquiryForm("Ask about this piece", enquiryText(i.slug), "A watch on the site")}
+${related.length ? `<section class="sec"><div class="wrap"><div class="sec-h"><h2 class="h2">You may also like</h2></div><div class="grid" data-stagger>${related.map((x) => itemCard(x, cur)).join("")}</div></div></section>` : ""}
+${i.sold ? "" : mobileBar(`<a class="btn btn-gold" href="#enquire" data-enquire>Ask about this piece</a>`)}`,
   };
 }
 
@@ -334,14 +358,16 @@ ${md(TRADE_TERMS)}
 ${faqHtml(items)}
 <p class="pdp-checks-more">New to sourcing wholesale? Read our guide: <a href="/guides/how-to-buy-luxury-watches-wholesale">how to buy luxury watches wholesale</a>. Need the paperwork? See <a href="/guides/resale-certificate-for-watch-dealers">resale certificates for watch dealers</a>. Canadian dealers: see <a href="/guides/canada-watch-import-duty-and-sales-tax-by-province">import duty and sales tax by province</a>.</p></div>
 <form class="co-form card-form" data-form="/api/wholesale" novalidate><h2 class="h3">Request trade stock</h2>
-<div class="row2"><label>Company<input name="company" required maxlength="160"></label><label>Contact name<input name="name" required maxlength="120"></label></div>
-<div class="row2"><label>Email<input name="email" type="email" required maxlength="200"></label><label>Phone / WhatsApp<input name="phone" type="tel" required maxlength="40"></label></div>
+<div class="row2"><label>Contact name<input name="name" required autocomplete="name" maxlength="120"></label><label>Email<input name="email" type="email" required autocomplete="email" maxlength="200"></label></div>
+<label>Brands and references wanted<textarea name="brands" rows="3" required maxlength="1500" placeholder="e.g. Rolex Submariner 126610LN ×3, Omega Speedmaster ×5, Tudor BB58…"></textarea></label>
+<fieldset class="opt"><legend>Optional details</legend>
+<div class="row2"><label>Company<input name="company" autocomplete="organization" maxlength="160"></label><label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label></div>
 <div class="row2"><label>Country<select name="country"><option value="US">United States</option><option value="CA">Canada</option></select></label><label>Business type<select name="bizType"><option value="dealer">Watch dealer</option><option value="jeweler">Jeweler</option><option value="pawn">Pawn / pre-owned store</option><option value="online">Online reseller</option><option value="other">Other</option></select></label></div>
 <label>Resale certificate / business number<input name="taxId" maxlength="60"></label>
 <div class="row2"><label>Condition<select name="cond"><option value="both">New &amp; pre-owned</option><option value="new">New only</option><option value="preowned">Pre-owned only</option></select></label><label>Pieces per order<select name="qty"><option>${P.wholesaleMinUnits}–10</option><option>11–25</option><option>26–50</option><option>50+</option></select></label></div>
-<label>Brands and references wanted<textarea name="brands" rows="3" required maxlength="1500" placeholder="e.g. Rolex Submariner 126610LN ×3, Omega Speedmaster ×5, Tudor BB58…"></textarea></label>
 <label>Budget per order (USD)<select name="budget"><option>Under $25,000</option><option>$25,000–$100,000</option><option>$100,000–$250,000</option><option>Over $250,000</option></select></label>
-<label>Anything else (optional)<textarea name="message" rows="3" maxlength="2000"></textarea></label>
+<label>Anything else<textarea name="message" rows="3" maxlength="2000"></textarea></label>
+</fieldset>
 <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
 <p class="form-err" data-err role="alert" hidden></p><p class="form-ok" data-ok hidden>Thank you — your request is in. We reply with current stock and trade pricing within one business day.</p>
 <button class="btn btn-gold btn-wide" type="submit">Send request</button></form>
@@ -404,19 +430,19 @@ Our ${P.returnDays}-day [returns policy](/returns) applies to Canadian orders.
 }
 export function contact(watchSlug?: string | null): Out {
   const pw = watchSlug ? BY_SLUG.get(watchSlug) : undefined, pi = watchSlug ? ITEM_BY_SLUG.get(watchSlug) : undefined;
-  const pre = pw ? `I'm interested in the ${watchTitle(pw)} (${SITE.url}/watch/${pw.slug}). Please let me know current availability, condition options and price.` : pi ? `I'm interested in the ${itemName(pi)} (${SITE.url}${itemPath(pi)}). Please confirm availability and ${pi.ask}.` : "";
+  const pre = enquiryText(watchSlug);
   const phone = shown(SITE.phone), wa = shown(SITE.whatsapp);
   return {
     path: "/contact", title: "Contact Aurelium Watches", description: "Questions about a watch, a live video request, selling or trading in your watch, or sourcing a reference? Contact Aurelium Watches by email, phone or WhatsApp.",
     jsonLd: [crumbLd([["/contact", "Contact"]])],
     body: `<section class="page-hd"><div class="wrap">${crumbs([["/contact", "Contact"]])}<p class="kicker">Contact</p><h1 class="h1" data-split>Talk to a watch specialist</h1></div></section>
-<section class="sec sec-tight"><div class="wrap split">
+<section class="sec sec-tight"><div class="wrap split${pre ? " form-first" : ""}">
 <div class="prose"><p class="lead">Ask about a watch, request a live video, sell or trade in a watch, or ask us to find a reference.</p>
 <p><b>Email</b><br><a href="mailto:${SITE.email}">${SITE.email}</a></p>${phone ? `<p><b>Phone</b><br><a href="tel:${phone.replace(/[^\d+]/g, "")}">${esc(phone)}</a></p>` : ""}${wa ? `<p><b>WhatsApp</b><br><a href="https://wa.me/${wa.replace(/\D/g, "")}">${esc(wa)}</a></p>` : ""}
 <p><b>Hours</b><br>${esc(SITE.hours)}</p>${[shown(SITE.address1), shown(SITE.address2)].filter(Boolean).length ? `<p><b>Office</b><br>${[shown(SITE.address1), shown(SITE.address2)].filter(Boolean).map(esc).join("<br>")}<br><span class="small muted">Viewing by appointment only.</span></p>` : ""}</div>
 <form class="co-form card-form" data-form="/api/contact" novalidate><h2 class="h3">Send a message</h2>
-<div class="row2"><label>Name<input name="name" required maxlength="120"></label><label>Email<input name="email" type="email" required maxlength="200"></label></div>
-<div class="row2"><label>Phone (optional)<input name="phone" type="tel" maxlength="40"></label><label>Topic<select name="topic"><option${pw && !onRequest(pw) ? " selected" : ""}>A watch on the site</option><option>Live video request</option><option>Sell or trade in my watch</option><option${pw && onRequest(pw) ? " selected" : ""}>Find a reference for me</option><option>Order or payment</option><option>Other</option></select></label></div>
+<div class="row2"><label>Name<input name="name" required autocomplete="name" maxlength="120"></label><label>Email<input name="email" type="email" required autocomplete="email" maxlength="200"></label></div>
+<div class="row2"><label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label><label>Topic<select name="topic"><option${pw && !onRequest(pw) ? " selected" : ""}>A watch on the site</option><option>Live video request</option><option>Sell or trade in my watch</option><option${pw && onRequest(pw) ? " selected" : ""}>Find a reference for me</option><option>Order or payment</option><option>Other</option></select></label></div>
 <label>Message<textarea name="message" rows="5" required maxlength="3000">${esc(pre)}</textarea></label>
 <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
 <p class="form-err" data-err role="alert" hidden></p><p class="form-ok" data-ok hidden>Thank you — we reply within one business day.</p>
@@ -453,7 +479,7 @@ export function guide(slug: string): Out | null {
   return {
     path: `/guides/${g.slug}`, ogType: "article", title: g.title, description: g.description,
     jsonLd: [crumbLd(crumb), { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, datePublished: g.published, dateModified: g.updated ?? g.published, author: { "@type": "Organization", name: SITE.name }, publisher: { "@id": `${SITE.url}/#store` }, mainEntityOfPage: `${SITE.url}/guides/${g.slug}` }, ...(g.faq?.length ? [faqLd(g.faq)] : [])],
-    body: `<article><section class="page-hd"><div class="wrap narrow">${crumbs(crumb)}<p class="kicker">Guide · <time datetime="${g.updated ?? g.published}">${new Date(g.updated ?? g.published).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time></p><h1 class="h1">${esc(g.title)}</h1><p class="lead">${esc(g.description)}</p></div></section>
+    body: `<article><section class="page-hd"><div class="wrap narrow">${crumbs(crumb)}<p class="kicker">Guide · <time datetime="${g.updated ?? g.published}">${new Date(g.updated ?? g.published).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time></p><h1 class="h1">${esc(g.title)}</h1><p class="lead">${esc(g.description)}</p><p><a class="more" href="#ask">${trade ? "Request trade stock" : "Ask us about a watch"} ↓</a></p></div></section>
 <section class="sec sec-tight"><div class="wrap narrow prose">${md(g.body)}${g.faq?.length ? `<h2>Frequently asked questions</h2>${faqHtml(g.faq)}` : ""}</div></section></article>
 ${trade ? tradeAsk : guideAsk(g.slug)}
 <section class="sec sec-ink2"><div class="wrap"><div class="sec-h"><h2 class="h2">From the collection</h2><a class="more" href="/watches">All watches →</a></div><div class="grid" data-stagger>${feat().slice(0, 4).map((w) => card(w, "USD")).join("")}</div></div></section>

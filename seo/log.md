@@ -167,3 +167,9 @@ Every SEO change goes here (newest first): date, what changed, why.
 - SC-051: /brand/hermes, /brand/tiffany*, /brand/van-cleef* → /jewelry; /brand/aurelium-accessories → /accessories; /shop-2(/page/N) → /watches; other unknown /brand/<x> → /brands.
 - Fact notes: Patek's site now rates the Aquanaut 5167A at 30 m (our 2019 listing says 120 m, as in older papers). Canada's 2026 surtax follows US origin, not shipping route.
 - Aquanaut 5167A-001 listing: water resistance corrected from 120 m to 30 m, as on Patek's page for that reference. The Aquanaut vs Nautilus guide explains the older 120 m figure and stays as is.
+
+## 2026-12-28 — Lead conversion (Beltus: why are sites not getting leads)
+- Lead conversion: audit of all forms (checkout, wholesale, contact, guide inquiry) on a local copy — all saved to D1 and fired generate_lead; email failures never lose a lead. GA4 28 days: 353 Direct sessions with ~1.5 s average (bots), 2 Google sessions, 1 form_start, 0 leads; GSC 0 clicks. Main cause is almost no real traffic yet (SEO still new), not broken forms.
+- Watch and item pages: inline "Enquire about this watch" form (prefilled, posts to /api/contact → generate_lead) and a phone-only sticky bar (Enquire + Add to bag, or Request price / Ask about this piece) so the enquiry CTA is on the first mobile screen. Price-on-request and item "Ask" buttons now jump to the inline form instead of /contact.
+- Wholesale form: required fields 5 → 3 (name, email, brands); company, phone and the rest under "Optional details".
+- Forms show a clear inline message for a missing/invalid field; /contact?watch= shows the form first on phones; guides get an "Ask us" link under the intro.

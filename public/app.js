@@ -127,16 +127,40 @@
     });
   }
 
-  // ---------- simple forms (contact, wholesale) ----------
+  // ---------- product enquiry: "Enquire" buttons jump to the inline form (#enquire) and focus the name field ----------
+  var enq = $("#enquire");
+  if (enq) {
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("[data-enquire]");
+      if (!a) return;
+      e.preventDefault();
+      enq.scrollIntoView({ behavior: "smooth", block: "start" });
+      var nm = $("[name=name]", enq); if (nm) setTimeout(function () { try { nm.focus({ preventScroll: true }); } catch (_) {} }, 400);
+    });
+    var bar = $("[data-mbar]");
+    if (bar && "IntersectionObserver" in window) {
+      // Hide the phone CTA bar while the enquiry form or the footer is on screen, so it never covers them.
+      var seen = new Set();
+      var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) seen.add(x.target); else seen.delete(x.target); }); bar.classList.toggle("off", seen.size > 0); });
+      io.observe(enq); var ft = $(".ft"); if (ft) io.observe(ft);
+    }
+  }
+
+  // ---------- simple forms (contact, wholesale, product enquiry) ----------
   $$("form[data-form]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var err = $("[data-err]", form), ok = $("[data-ok]", form), btn = $("button[type=submit]", form);
-      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (!form.checkValidity()) {
+        var bad = form.querySelector(":invalid"), lab = bad && bad.closest("label");
+        var name = lab ? (lab.firstChild && lab.firstChild.nodeType === 3 ? lab.firstChild.textContent : lab.textContent).replace(/\(optional\)/i, "").trim() : "";
+        err.textContent = bad && bad.type === "email" && bad.value ? "Please enter a valid email address." : "Please fill in: " + (name || "the required fields") + ".";
+        err.hidden = false; form.reportValidity(); return;
+      }
       btn.disabled = true; err.hidden = true; var label = btn.textContent; btn.textContent = "Sending…";
       fetch(form.getAttribute("data-form"), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(form).entries())) })
         .then(function (r) { return r.json(); })
-        .then(function (r) { if (!r.ok) throw new Error(r.error || "Error"); form.reset(); ok.hidden = false; btn.textContent = "Sent"; })
+        .then(function (r) { if (!r.ok) throw new Error(r.error || "Error"); form.reset(); ok.hidden = false; btn.textContent = "Sent"; var mb = $("[data-mbar]"); if (mb) mb.hidden = true; })
         .catch(function (x) { err.textContent = x.message || "Something went wrong."; err.hidden = false; btn.disabled = false; btn.textContent = label; });
     });
   });
