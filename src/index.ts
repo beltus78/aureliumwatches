@@ -159,12 +159,14 @@ function route(cur: Cur, path: string, url: URL) {
 const CONTENT_UPDATED = "2026-11-25";
 const CANADA_UPDATED = "2026-12-24"; // /canada became the hub for the province guides
 const ITEMS_ADDED = "2026-12-23"; // restored items and their pages (src/items.ts)
-const BRAND_UPDATED: Record<string, string> = { rolex: ITEMS_ADDED, "patek-philippe": ITEMS_ADDED, iwc: ITEMS_ADDED, "grand-seiko": ITEMS_ADDED, hublot: ITEMS_ADDED, longines: ITEMS_ADDED, oris: ITEMS_ADDED }; // brand hub copy changed (BRAND_HUB in src/pages.ts)
+const LINKS_UPDATED = "2026-12-30"; // SC-056: home brand/guide blocks; brand pages got brand copy (src/brand-text.ts) and a guides section
+const BRAND_UPDATED: Record<string, string> = {}; // per-brand override if one brand page changes later (BRAND_HUB in src/pages.ts, src/brand-text.ts)
 function sitemap() {
   const pages: [string, string][] = [
-    ...["/", "/watches", "/pre-owned", "/new", "/brands", "/wholesale", "/authenticity", "/how-to-pay", "/shipping", "/returns", "/faq", "/about", "/contact"].map((p) => [p, CONTENT_UPDATED] as [string, string]),
+    ["/", LINKS_UPDATED],
+    ...["/watches", "/pre-owned", "/new", "/brands", "/wholesale", "/authenticity", "/how-to-pay", "/shipping", "/returns", "/faq", "/about", "/contact"].map((p) => [p, CONTENT_UPDATED] as [string, string]),
     ["/canada", CANADA_UPDATED],
-    ...BRANDS.map((b) => [`/brands/${b.slug}`, BRAND_UPDATED[b.slug] ?? CONTENT_UPDATED] as [string, string]),
+    ...BRANDS.map((b) => [`/brands/${b.slug}`, BRAND_UPDATED[b.slug] ?? LINKS_UPDATED] as [string, string]),
     ...WATCHES.map((w) => [`/watch/${w.slug}`, CONTENT_UPDATED] as [string, string]),
     ...["/jewelry", "/collectibles", "/accessories", ...ITEMS.map(itemPath)].map((p) => [p, ITEMS_ADDED] as [string, string]),
     ["/guides", GUIDES.map((g) => g.updated ?? g.published).sort().at(-1)!],

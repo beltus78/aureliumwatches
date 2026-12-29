@@ -5,6 +5,8 @@ import { card, crumbLd, crumbs, esc, holdNote, itemCard, type Page } from "./htm
 import { ITEMS, ITEM_BY_SLUG, ITEM_PAGES, itemAlt, itemBrandSlug, itemImg, itemName, itemPath, itemPhotos, watchItems, type Item, type ItemKind } from "./items";
 import { CA_PROV, PAY, PAY_LABEL, PAY_NOTE, PROMISES, SITE, US_STATES, companyName, money, shown, type Cur } from "./site";
 import { watchSvg } from "./watch-svg";
+import { BRAND_TEXT } from "./brand-text";
+import { HOME_GUIDES, HOME_GUIDES_MORE, guideBrands, guidesForBrand, readNext, relatedGuides } from "./links";
 
 type Out = Omit<Page, "cur">;
 const P = PROMISES;
@@ -47,6 +49,8 @@ export function home(cur: Cur): Out {
 <section class="brands-strip" aria-label="Brands we carry"><div class="marquee"><div class="marquee-in">${[...BRANDS, ...BRANDS].map((b) => `<a href="/brands/${b.slug}">${esc(b.name)}</a>`).join("<span>✦</span>")}</div></div></section>
 <section class="sec"><div class="wrap"><div class="sec-h"><p class="kicker">Just in</p><h2 class="h2" data-split>Recently added watches</h2><a class="more" href="/watches">View all ${[...WATCHES, ...watchItems].filter((w) => !w.sold).length} watches →</a></div>
 <div class="grid" data-stagger>${f.slice(0, 8).map((w, i) => card(w, cur, i < 4)).join("")}</div></div></section>
+<section class="sec sec-tight"><div class="wrap"><div class="sec-h"><p class="kicker">Brands</p><h2 class="h2" data-split>Shop by brand</h2><a class="more" href="/brands">All brands →</a></div>
+<div class="brand-grid" data-stagger>${BRANDS.map((b) => `<a class="brand-card" href="/brands/${b.slug}"><h3>${esc(b.name)}</h3><p>${esc(b.line)}</p><span>${esc(b.name)} watches →</span></a>`).join("")}</div></div></section>
 <section class="doors"><div class="wrap doors-in" data-stagger>
 <a class="door" href="/pre-owned"><span class="door-n">01</span><h3>Pre-owned</h3><p>Checked, timed and pressure-tested. Year, condition grade and box &amp; papers stated on every listing.</p><span class="door-go">Shop pre-owned →</span></a>
 <a class="door" href="/new"><span class="door-n">02</span><h3>New</h3><p>Unworn watches with stickers and the brand's warranty card where the brand provides one.</p><span class="door-go">Shop new →</span></a>
@@ -63,7 +67,9 @@ export function home(cur: Cur): Out {
 <div data-reveal="right"><p class="kicker">Delivery</p><h2 class="h2">Overnight. Insured. Signed for.</h2><p class="lead">${esc(P.shipping[0]!.toUpperCase() + P.shipping.slice(1))}, to all 50 states and every Canadian province. Dispatched within ${esc(P.dispatchDays)} of payment.</p><a class="btn btn-line" href="/shipping">Shipping &amp; insurance</a></div>
 </div></section>
 <section class="sec sec-ink2"><div class="wrap"><div class="sec-h"><p class="kicker">Guides</p><h2 class="h2" data-split>Buy with confidence</h2><a class="more" href="/guides">All guides →</a></div>
-<div class="guides" data-stagger>${GUIDES.slice(0, 3).map(guideCard).join("")}</div></div></section>
+<div class="guides" data-stagger>${HOME_GUIDES.map((s) => GUIDE_BY_SLUG.get(s)).filter((g) => !!g).map((g) => guideCard(g!)).join("")}</div>
+<p class="link-row">More buying guides: ${HOME_GUIDES_MORE.map((s) => GUIDE_BY_SLUG.get(s)).filter((g) => !!g).map((g) => `<a href="/guides/${g!.slug}">${esc(g!.title)}</a>`).join(" · ")}</p></div></section>
+<section class="sec sec-tight"><div class="wrap"><p class="kicker">Buy with confidence</p><nav class="link-row" aria-label="Buying information"><a href="/authenticity">Authenticity guarantee</a> · <a href="/how-to-pay">How to pay</a> · <a href="/shipping">Shipping &amp; insurance</a> · <a href="/returns">Returns &amp; warranty</a> · <a href="/faq">FAQ</a> · <a href="/canada">Buying from Canada</a> · <a href="/pre-owned">Pre-owned watches</a> · <a href="/new">New watches</a> · <a href="/about">About us</a></nav></div></section>
 <section class="sec"><div class="wrap narrow"><p class="kicker">Questions</p><h2 class="h2" data-split>Before you buy</h2>${faqHtml(FAQ.slice(0, 5))}<p><a class="more" href="/faq">All questions →</a></p></div></section>`,
   };
 }
@@ -167,20 +173,27 @@ Buying from Canada? Prices are in US dollars with an approximate Canadian-dollar
     ],
   },
 };
+/** Guides block on brand pages: guides about this brand, topped up with general buying guides. */
+const brandGuidesBlock = (slug: string, name: string) => { const gs = guidesForBrand(slug, 3); return gs.length ? `<section class="sec sec-ink2"><div class="wrap"><div class="sec-h"><p class="kicker">Guides</p><h2 class="h2">${esc(name)} buying guides</h2><a class="more" href="/guides">All guides →</a></div><div class="guides">${gs.map(guideCard).join("")}</div><p class="link-row"><a href="/watches">All watches</a> · <a href="/brands">All brands</a> · <a href="/authenticity">How we authenticate</a> · <a href="/how-to-pay">How to pay</a> · <a href="/shipping">Shipping</a></p></div></section>` : ""; };
 export function brand(cur: Cur, slug: string): Out | null {
   const b = BRANDS.find((x) => x.slug === slug);
   if (!b) return null;
+  const text = BRAND_TEXT[slug];
   const ws = WATCHES.filter((w) => brandSlug(w.brand) === slug), items = watchItems.filter((i) => itemBrandSlug(i) === slug);
   const hub = BRAND_HUB[slug];
   if (hub) return listing({ cur, path: `/brands/${slug}`, title: hub.title, rawTitle: true, h1: hub.h1, kicker: hub.kicker, intro: hub.intro, desc: hub.desc,
     ws, items, crumb: [["/brands", "Brands"], [`/brands/${slug}`, b.name]], extraLd: [faqLd(hub.faq)],
     after: `<section class="sec sec-ivory"><div class="wrap narrow prose">${md(hub.body)}</div></section>
-<section class="sec"><div class="wrap narrow"><p class="kicker">Questions</p><h2 class="h2" data-split>${esc(hub.faqTitle)}</h2>${faqHtml(hub.faq)}</div></section>` });
+<section class="sec"><div class="wrap narrow"><p class="kicker">Questions</p><h2 class="h2" data-split>${esc(hub.faqTitle)}</h2>${faqHtml(hub.faq)}</div></section>
+${brandGuidesBlock(slug, b.name)}` });
   return listing({ cur, path: `/brands/${slug}`, title: `${b.name} Watches for Sale — New & Pre-Owned`, h1: `${b.name} watches`, kicker: "Brand",
     intro: `${b.line} Authenticated, with free insured shipping to the US and Canada.`,
     desc: `Shop authenticated ${b.name} watches, new and pre-owned. ${b.line} Pay by crypto or bank wire, free insured overnight shipping.`,
     ws, items, crumb: [["/brands", "Brands"], [`/brands/${slug}`, b.name]],
-    after: ws.length || items.length ? "" : `<section class="sec"><div class="wrap narrow"><p class="lead">New ${esc(b.name)} pieces arrive often. <a href="/contact">Tell us the reference you want →</a></p></div></section>` });
+    after: `${ws.length || items.length ? "" : `<section class="sec"><div class="wrap narrow"><p class="lead">New ${esc(b.name)} pieces arrive often. <a href="/contact">Tell us the reference you want →</a></p></div></section>`}
+${text ? `<section class="sec sec-ivory"><div class="wrap narrow prose">${md(text)}
+<p>Looking for a ${esc(b.name)} reference that is not listed? <a href="/contact">Tell us the reference you want</a> and we reply with what we can find. ${esc(SITE.name)} is an independent dealer and is not affiliated with ${esc(b.name)}.</p></div></section>` : ""}
+${brandGuidesBlock(slug, b.name)}` });
 }
 
 // ---------- product ----------
@@ -222,7 +235,8 @@ ${w.blurb.split("\n\n").map((t) => `<p class="pdp-blurb">${esc(t)}</p>`).join(""
 <table class="specs"><tbody>${rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
 ${w.checks?.length ? `<h2 class="h3 pdp-checks-h">What to check on a ${esc(w.ref)}</h2><ul class="pdp-checks">${w.checks.map((c) => `<li>${esc(c)}</li>`).join("")}</ul><p class="pdp-checks-more">${w.brand === "Rolex" ? `More in our <a href="/guides/how-to-tell-if-a-rolex-is-real">Rolex authentication checklist</a>.` : `How we check every watch: <a href="/authenticity">our authentication process</a>.`}</p>` : ""}
 <h2 class="h3 pdp-checks-h">How your watch is checked</h2><ul class="pdp-checks"><li>Reference and serial compared with the papers, where available.</li><li>Case, dial and hands checked under magnification.</li><li>Movement identified and timed, and the watch pressure-tested before shipping.</li></ul><p class="pdp-checks-more"><a href="/authenticity">Our authentication process</a> · <a href="/returns">Returns and warranty</a></p>
-${w.guides?.length ? `<p class="pdp-checks-more">Read next: ${w.guides.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join(" · ")}</p>` : ""}
+<p class="pdp-checks-more">Read next: ${readNext(w.guides, bs).map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join(" · ")}</p>
+<p class="pdp-checks-more">More ${esc(w.brand)}: <a href="/brands/${bs}">all ${esc(w.brand)} watches</a> · <a href="/watches">all watches</a></p>
 </div></div></div></section>
 ${enquiryForm(w.sold ? "Ask us to find another" : por ? "Request price & availability" : "Enquire about this watch", enquiryText(w.slug), por || w.sold ? "Find a reference for me" : "A watch on the site")}
 ${related.length ? `<section class="sec"><div class="wrap"><div class="sec-h"><h2 class="h2">You may also like</h2></div><div class="grid" data-stagger>${related.map((x) => card(x, cur)).join("")}</div></div></section>` : ""}
@@ -278,7 +292,7 @@ export function item(cur: Cur, slug: string, watchUrl: boolean): Out | null {
 <p class="pdp-price">${money(i.price)}${cur === "CAD" ? ` <small>${money(i.price, "CAD")}</small>` : ""}</p>
 ${i.sold ? `<p class="sold-note">This piece has been sold. <a href="/contact">Ask us to find another →</a></p>` : `<p class="pdp-ask">Before you order, ask us to confirm ${esc(i.ask)}.</p><div class="pdp-cta"><a class="btn btn-gold" href="#enquire" data-enquire>Ask about this piece</a></div>`}
 <ul class="pdp-trust">${i.kind === "watch" ? `<li>Authenticity guaranteed — full refund if ever shown not genuine</li>` : ""}<li>For buyers in the US and Canada</li><li>Pay by crypto (BTC, ETH, USDT, USDC) or bank wire</li></ul>
-<p class="pdp-blurb">${esc(i.blurb)}</p>${i.guides?.length ? `<p class="pdp-checks-more">Read next: ${i.guides.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join(" · ")}</p>` : ""}</div></div></div></section>
+<p class="pdp-blurb">${esc(i.blurb)}</p>${i.kind === "watch" ? `<p class="pdp-checks-more">Read next: ${readNext(i.guides, bs).map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join(" · ")}</p><p class="pdp-checks-more">More ${esc(i.brand!)}: <a href="/brands/${bs}">all ${esc(i.brand!)} watches</a> · <a href="/watches">all watches</a> · <a href="/authenticity">how we authenticate</a></p>` : i.guides?.length ? `<p class="pdp-checks-more">Read next: ${i.guides.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join(" · ")}</p>` : ""}</div></div></div></section>
 ${i.sold ? "" : enquiryForm("Ask about this piece", enquiryText(i.slug), "A watch on the site")}
 ${related.length ? `<section class="sec"><div class="wrap"><div class="sec-h"><h2 class="h2">You may also like</h2></div><div class="grid" data-stagger>${related.map((x) => itemCard(x, cur)).join("")}</div></div></section>` : ""}
 ${i.sold ? "" : mobileBar(`<a class="btn btn-gold" href="#enquire" data-enquire>Ask about this piece</a>`)}`,
@@ -474,7 +488,9 @@ export function guide(slug: string): Out | null {
   const g = GUIDE_BY_SLUG.get(slug);
   if (!g) return null;
   const crumb: [string, string][] = [["/guides", "Guides"], [`/guides/${g.slug}`, g.title]];
-  const others = GUIDES.filter((x) => x.slug !== g.slug).slice(-3);
+  const others = relatedGuides(g, 3), gb = guideBrands(g);
+  const gw = gb.flatMap((b) => WATCHES.filter((w) => brandSlug(w.brand) === b.slug && !w.sold));
+  const shown4 = [...gw, ...feat().filter((w) => !gw.includes(w))].slice(0, 4);
   const trade = TRADE_GUIDES.has(g.slug);
   return {
     path: `/guides/${g.slug}`, ogType: "article", title: g.title, description: g.description,
@@ -482,7 +498,8 @@ export function guide(slug: string): Out | null {
     body: `<article><section class="page-hd"><div class="wrap narrow">${crumbs(crumb)}<p class="kicker">Guide · <time datetime="${g.updated ?? g.published}">${new Date(g.updated ?? g.published).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time></p><h1 class="h1">${esc(g.title)}</h1><p class="lead">${esc(g.description)}</p><p><a class="more" href="#ask">${trade ? "Request trade stock" : "Ask us about a watch"} ↓</a></p></div></section>
 <section class="sec sec-tight"><div class="wrap narrow prose">${md(g.body)}${g.faq?.length ? `<h2>Frequently asked questions</h2>${faqHtml(g.faq)}` : ""}</div></section></article>
 ${trade ? tradeAsk : guideAsk(g.slug)}
-<section class="sec sec-ink2"><div class="wrap"><div class="sec-h"><h2 class="h2">From the collection</h2><a class="more" href="/watches">All watches →</a></div><div class="grid" data-stagger>${feat().slice(0, 4).map((w) => card(w, "USD")).join("")}</div></div></section>
+<section class="sec sec-ink2"><div class="wrap"><div class="sec-h"><h2 class="h2">From the collection</h2><a class="more" href="/watches">All watches →</a></div><div class="grid" data-stagger>${shown4.map((w) => card(w, "USD")).join("")}</div>
+<p class="link-row">Shop: ${gb.map((b) => `<a href="/brands/${b.slug}">${esc(b.name)} watches</a> · `).join("")}<a href="/watches">All watches</a> · <a href="/pre-owned">Pre-owned</a> · <a href="/new">New</a> · <a href="/brands">All brands</a> · <a href="/authenticity">How we authenticate</a></p></div></section>
 <section class="sec"><div class="wrap"><div class="sec-h"><h2 class="h2">More guides</h2></div><div class="guides">${others.map(guideCard).join("")}</div></div></section>`,
   };
 }

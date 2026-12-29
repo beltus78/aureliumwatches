@@ -77,7 +77,7 @@ ${pg.noindex ? `<meta name="robots" content="noindex,follow">` : `<link rel="can
 ${VERIFY.google ? `<meta name="google-site-verification" content="${esc(VERIFY.google)}">` : ""}${VERIFY.bing ? `<meta name="msvalidate.01" content="${esc(VERIFY.bing)}">` : ""}
 <meta name="theme-color" content="#0A0D14"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=5">
+<link rel="stylesheet" href="/styles.css?v=6">
 ${[orgLd, ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("")}
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -95,7 +95,7 @@ ${[orgLd, ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+json">$
 <div class="ft-grid">
 <div>${LOGO}<p class="small">${[companyName(), ...addr].map(esc).join("<br>")}<br><a href="mailto:${SITE.email}">${SITE.email}</a>${phone ? `<br><a href="tel:${tel}">${esc(phone)}</a>` : ""}${wa ? `<br><a href="https://wa.me/${wa.replace(/\D/g, "")}">WhatsApp ${esc(wa)}</a>` : ""}<br>${esc(SITE.hours)}</p></div>
 <div><h4>Shop</h4><a href="/watches">All watches</a><a href="/pre-owned">Pre-owned watches</a><a href="/new">New watches</a><a href="/brands">All brands</a><a href="/jewelry">Jewelry</a><a href="/collectibles">Collectibles</a><a href="/accessories">Watch accessories</a><a href="/wholesale">Wholesale for dealers</a></div>
-<div><h4>Brands</h4>${BRANDS.slice(0, 7).map((b) => `<a href="/brands/${b.slug}">${esc(b.name)}</a>`).join("")}</div>
+<div><h4>Brands</h4>${BRANDS.map((b) => `<a href="/brands/${b.slug}">${esc(b.name)}</a>`).join("")}</div>
 <div><h4>Service</h4><a href="/authenticity">Authenticity guarantee</a><a href="/how-to-pay">How to pay</a><a href="/shipping">Shipping &amp; insurance</a><a href="/returns">Returns &amp; warranty</a><a href="/faq">FAQ</a><a href="/canada">Shipping to Canada</a><a href="/guides">Watch guides</a></div>
 <div><h4>Company</h4><a href="/about">About us</a><a href="/contact">Contact</a><a href="/terms">Terms of sale</a><a href="/privacy">Privacy</a></div>
 </div>
