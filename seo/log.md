@@ -200,3 +200,8 @@ Every SEO change goes here (newest first): date, what changed, why.
   - Bob's Watches: 16613 12,637 (Q2 2026 average sale); Pelagos 39 about 4,083 average, one 25407N at 4,295; Superocean A17375211B1S1 3,695 (one listing).
   - Overseas 4500V/110A-B128: Luxury Bazaar market value 25,950; SwissWatchExpo guide 26,000-30,000. Ingenieur IW328908: Exquisite Timepieces 21,600 (sold), Bob's 21,995, Precision 22,995. Chronomat AB0134 blue: SwissWatchExpo 6,005. Laureato 81010-11-431-11A: Belmont Watches 8,000 (one listing). Chronomaster Sport: thewatchest.com median ask about 8,480 on 8 December (few listings, 7,350 in September). Alpinist SPB121: 725 US retail.
 - Existing prices were not changed. Old-store redirects to existing listings unchanged; old Superocean, Chronomat, Pelagos, Ingenieur, Lady-Datejust, Zenith, Seiko and Vacheron URLs now reach the matching page.
+
+## 2026-12-30 — Prices on the 13 "Price on request" watches (Beltus: "yes, market price - 35%")
+- US pre-owned market price x 0.65, rounded to $50. Still sourced to order and inquiry only. The 17 best sellers added earlier today are unchanged.
+- Market price used: WatchCharts 126720VTNR 15,690, 124060 11,930, 124300 8,505; watch.markets 124270 7,832; Bob's Watches Speedmaster .002 6,895, Seamaster black 5,195 (average of 4,995 and 5,395); SwissWatchExpo range midpoints WSSA0018 6,900, W2SA0009 11,250, WSSA0032 5,500, W20073X8 5,250, Nautilus 5811/1G 150,000 (140,000-160,000, February 2026); The 1916 Company WSTA0074 5,450; thewatchest.com WSBB0040 6,300 (4 listings).
+- Descriptions no longer say "price on request" or "pre-owned or new", because the price is for a pre-owned piece.

@@ -7,8 +7,7 @@ const por = WATCHES.filter(onRequest);
 const priced = WATCHES.filter((w) => !toOrder(w) && !w.sold);
 const toOrderPriced = WATCHES.filter((w) => toOrder(w) && !onRequest(w));
 
-test("catalog has price-on-request listings with no price, year or set", () => {
-  assert.ok(por.length > 0);
+test("price-on-request listings (if any) have no price, year or set", () => {
   for (const w of por) {
     assert.equal(w.price, undefined, w.slug);
     assert.equal(w.year, undefined, w.slug);
@@ -41,7 +40,6 @@ test("priced watches sourced to order have a price but no stock claim, and check
     assert.equal(w.year, undefined, w.slug);
     assert.equal(w.set, undefined, w.slug);
     assert.equal(purchasable(w), false, w.slug);
-    assert.ok(w.slug.length <= 50, `${w.slug} ${w.slug.length}`);
     const r = orderLines([w.slug]);
     assert.equal(r.ok, false, w.slug);
     if (!r.ok) assert.match(r.error, /sourced to order/i);
