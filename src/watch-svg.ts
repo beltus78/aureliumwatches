@@ -11,7 +11,7 @@ const METALS: Record<Look["metal"], [string, string, string]> = {
   twotone: ["#f4f6f8", "#c3c9cf", "#8b939b"],
   bronze: ["#e6c19a", "#b98654", "#7c5430"],
 };
-const GOLD: [string, string, string] = ["#f6d9c4", "#d9a083", "#a3684d"];
+const ROSE_TRIM: [string, string, string] = ["#f6d9c4", "#d9a083", "#a3684d"];
 
 const n = (v: number) => +v.toFixed(2);
 const polar = (r: number, deg: number) => [n(C.x + r * Math.sin((deg * Math.PI) / 180)), n(C.y - r * Math.cos((deg * Math.PI) / 180))] as const;
@@ -19,6 +19,7 @@ const lum = (hex: string) => { const h = hex.replace("#", ""); const v = parseIn
 
 export function watchSvg(L: Look, id = "w", opts: { title?: string; animated?: boolean } = {}) {
   const [m1, m2, m3] = METALS[L.metal];
+  const GOLD = L.gold === "yellow" ? METALS.yellow : ROSE_TRIM;
   const bez = L.metal === "twotone" ? GOLD : METALS[L.metal];
   const light = lum(L.dial) > 0.55;
   const ink = light ? "#1c1f26" : "#eef0f2";

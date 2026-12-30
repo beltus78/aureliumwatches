@@ -193,4 +193,68 @@ Oris was founded in 1904 by Paul Cattin and Georges Christian in Hölstein, Swit
 4. **Papers.** The serial on the caseback should match the warranty card.
 
 See our [buying guides](/guides) and [how we check every watch](/authenticity).`,
+
+  "vacheron-constantin": `## About Vacheron Constantin
+Vacheron Constantin was founded in Geneva in 1755 by Jean-Marc Vacheron and has made watches without interruption since then. François Constantin joined in 1819, which gave the company its present name. The Maltese cross is its emblem, and it belongs to the Richemont group.
+
+## The collections buyers ask about
+- **Overseas:** the sports line, launched in 1996. The bezel and bracelet links echo the Maltese cross, and recent versions swap between bracelet and straps without tools.
+- **Patrimony and Traditionnelle:** the dress watches, one minimalist and one with more classical details.
+- **Historiques:** modern versions of older designs, including the 222 sports watch of 1977.
+
+## What to check when buying a Vacheron Constantin
+1. **The full reference.** On an Overseas, the letters and numbers after the slash give the metal and dial, for example 4500V/110A-B128 for steel with a blue dial.
+2. **Straps and buckles.** Many Overseas models came with extra straps. Ask which are included.
+3. **Finishing.** Brushed and polished surfaces should meet in crisp lines. Heavy polishing softens them.
+4. **Papers and service.** The serial on the caseback should match the certificate. Ask for service records on older pieces.
+
+Read [box and papers explained](/guides/box-and-papers-explained), and see [how we check every watch](/authenticity).`,
+
+  "girard-perregaux": `## About Girard-Perregaux
+Girard-Perregaux is based in La Chaux-de-Fonds, Switzerland, and traces its history to 1791. The name comes from watchmaker Constant Girard and his wife Marie Perregaux. It makes its own movements and is best known for the Laureato and for its three-bridge tourbillons.
+
+## The collections buyers ask about
+- **Laureato:** launched in 1975 with an octagonal bezel and an integrated bracelet, and revived as a full collection in the 2010s. It comes in several sizes, with chronograph and skeleton versions.
+- **Bridges:** watches built around visible bridges, a design that goes back to the 1860s.
+- **1966:** slim, round dress watches.
+
+## What to check when buying a Girard-Perregaux
+1. **Size.** The Laureato comes in several diameters with similar looks. Compare the reference, not just the photo.
+2. **Bracelet links.** An integrated bracelet takes no standard replacement, so ask for every spare link.
+3. **Case edges.** The bezel and lugs have sharp transitions that heavy polishing rounds off.
+4. **Papers.** The reference and serial should match the warranty card.
+
+Read [box and papers explained](/guides/box-and-papers-explained), and see [how we check every watch](/authenticity).`,
+
+  zenith: `## About Zenith
+Zenith was founded in Le Locle, Switzerland, in 1865 by Georges Favre-Jacot. In 1969 it introduced the El Primero, one of the first automatic chronograph movements, which beats at 5 Hz and can time to a tenth of a second. Zenith is part of the LVMH group.
+
+## The collections buyers ask about
+- **Chronomaster:** the El Primero chronographs. The Chronomaster Sport, launched in 2021, has a ceramic bezel and a central hand that circles the dial in ten seconds.
+- **Defy:** angular sports watches with integrated bracelets.
+- **Pilot:** aviation-style watches with large numerals.
+
+## What to check when buying a Zenith
+1. **Chronograph function.** Start, stop and reset it several times. Every hand should return exactly to zero.
+2. **Movement.** Current Chronomasters use the El Primero 3600 family; earlier ones use the El Primero 400 family. The reference tells you which.
+3. **Dial version.** The Chronomaster Sport comes in white, black and special-edition dials with close reference numbers.
+4. **Papers.** The reference and serial should match the warranty card.
+
+Read [box and papers explained](/guides/box-and-papers-explained), and see [how we check every watch](/authenticity).`,
+
+  seiko: `## About Seiko
+Seiko began in Tokyo in 1881, when Kintaro Hattori opened a shop selling and repairing clocks. The company made Japan's first wristwatch in 1913 and launched the first quartz wristwatch, the Astron, in 1969. It makes its own mechanical and quartz movements. Grand Seiko started as its top line and became a separate brand in 2017.
+
+## The collections buyers ask about
+- **Prospex:** sports and outdoor watches, including the dive watches and the Alpinist.
+- **Presage:** dress watches, some with enamel or porcelain dials.
+- **Seiko 5 Sports:** affordable automatic everyday watches.
+
+## What to check when buying a Seiko
+1. **Two references for one watch.** Many models have a Japanese and an international number. The green Alpinist is SBDC091 in Japan and SPB121 elsewhere.
+2. **Movement.** The movement number tells you a lot about the watch. The current Alpinist uses the 6R35 with about 70 hours of reserve.
+3. **Older look-alikes.** The SARB017 is an earlier green Alpinist with a different movement, and its price differs.
+4. **Originality.** Seikos are often modified. Ask whether the dial, hands and bezel are factory parts.
+
+Read [box and papers explained](/guides/box-and-papers-explained), and see [how we check every watch](/authenticity). For Spring Drive watches, see [Grand Seiko](/brands/grand-seiko).`,
 };

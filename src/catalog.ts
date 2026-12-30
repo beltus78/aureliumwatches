@@ -1,11 +1,14 @@
 // SAMPLE LISTINGS — replace with real stock before launch (README → "Replace the sample watches").
 // Images are generated illustrations (/img/w/<slug>.svg) until real photos are added in public/photos/<slug>-1.webp etc.
 
+import { TOP_SELLERS } from "./top-sellers";
+
 export type Shape = "round" | "octagon" | "square" | "rect" | "cushion";
 export type Bezel = "plain" | "fluted" | "dive" | "bicolor" | "tachy" | "octagon";
 export type Strap = "oyster" | "jubilee" | "integrated" | "rubber" | "leather" | "mesh";
 export type Look = {
   shape: Shape; metal: "steel" | "yellow" | "rose" | "white" | "twotone" | "bronze";
+  gold?: "yellow"; // two-tone in yellow gold (default rose)
   dial: string; bezel: Bezel; bezelColor?: string; bezelColor2?: string; strap: Strap; strapColor?: string;
   subdials?: 0 | 2 | 3; date?: boolean; hands?: "sword" | "mercedes" | "dauphine" | "leaf"; accent?: string;
 };
@@ -29,10 +32,17 @@ export type OrderWatch = WatchBase & {
   title?: string; // optional custom <title> (≤ 65 chars)
   meta: string; // meta description (140–160 chars)
 };
-export type Watch = StockWatch | OrderWatch;
+/** A reference we source to order at a stated pre-owned price (src/top-sellers.ts). Sold by inquiry: no year, set or stock claim, never in the bag. */
+export type PricedOrderWatch = WatchBase & {
+  cond: "order"; priceOnRequest?: false; price: number; year?: undefined; grade?: undefined; set?: undefined;
+  title?: string; meta: string; // as on OrderWatch
+};
+export type Watch = StockWatch | OrderWatch | PricedOrderWatch;
 export const onRequest = (w: Watch): w is OrderWatch => w.priceOnRequest === true;
+/** Sourced to order, with or without a stated price: routes to an inquiry. */
+export const toOrder = (w: Watch): w is OrderWatch | PricedOrderWatch => w.cond === "order";
 /** True only for listed, unsold watches with a real price — the only ones checkout accepts. */
-export const purchasable = (w: Watch | undefined): w is StockWatch => !!w && !w.sold && !onRequest(w) && typeof w.price === "number" && Number.isFinite(w.price) && w.price > 0;
+export const purchasable = (w: Watch | undefined): w is StockWatch => !!w && !w.sold && !toOrder(w) && typeof w.price === "number" && Number.isFinite(w.price) && w.price > 0;
 
 export const BRANDS = [
   { slug: "rolex", name: "Rolex", line: "Submariner, Datejust, GMT-Master II, Daytona and Day-Date — pre-owned with box and papers where available." },
@@ -48,6 +58,10 @@ export const BRANDS = [
   { slug: "hublot", name: "Hublot", line: "Classic Fusion sport-dress watches." },
   { slug: "longines", name: "Longines", line: "HydroConquest dive watches." },
   { slug: "oris", name: "Oris", line: "Aquis dive watches." },
+  { slug: "vacheron-constantin", name: "Vacheron Constantin", line: "Overseas sports watches, sourced to order." },
+  { slug: "girard-perregaux", name: "Girard-Perregaux", line: "Laureato integrated-bracelet watches, sourced to order." },
+  { slug: "zenith", name: "Zenith", line: "Chronomaster Sport and El Primero chronographs, sourced to order." },
+  { slug: "seiko", name: "Seiko", line: "The Prospex Alpinist field watch, sourced to order." },
 ] as const;
 export const brandSlug = (name: string) => BRANDS.find((b) => b.name === name)!.slug;
 
@@ -210,8 +224,8 @@ const W: Watch[] = [
     guides: [["/guides/patek-philippe-aquanaut-vs-nautilus", "Aquanaut vs Nautilus"], ["/guides/audemars-piguet-royal-oak-buying-guide", "Royal Oak buying guide"], ["/guides/box-and-papers-explained", "Box and papers explained"]] },
 ];
 
-export const WATCHES = W;
-export const BY_SLUG = new Map(W.map((w) => [w.slug, w]));
+export const WATCHES: Watch[] = [...W, ...TOP_SELLERS];
+export const BY_SLUG = new Map(WATCHES.map((w) => [w.slug, w]));
 export const watchName = (w: Watch) => `${w.brand} ${w.model}`;
 export const watchTitle = (w: Watch) => `${w.brand} ${w.model} ${w.ref}${w.cond === "preowned" ? ` (${w.year})` : ""}`;
 export const condLabel = (w: Watch) => (w.cond === "new" ? "New" : w.cond === "preowned" ? "Pre-owned" : "Available to order");
@@ -280,7 +294,7 @@ export const exactImg = (w: Watch) => (REF_NOTES[w.slug] ? `/img/w/${w.slug}.svg
 /** Product page <title>, e.g. "Pre-Owned Rolex Submariner Date 126610LN (2023) for Sale". Brand and reference always stay;
  *  if it's over 65 chars, "for Sale", then the year, then trailing model words are dropped. */
 export const productTitle = (w: Watch) => {
-  if (onRequest(w) && w.title) return w.title;
+  if (toOrder(w) && w.title) return w.title;
   const c = w.cond === "new" ? "New " : w.cond === "preowned" ? "Pre-Owned " : "", y = w.cond === "preowned" ? ` (${w.year})` : "";
   const words = w.model.replace(/,/g, "").split(/\s+/);
   for (let n = words.length; n >= 1; n--) {
@@ -293,7 +307,7 @@ export const productTitle = (w: Watch) => {
 };
 /** Descriptive alt text for watch images (says "illustration" until real photos are added). */
 export const photoCount = (w: Watch) => PHOTOS[w.slug] ?? 0;
-export const imgAlt = (w: Watch) => `${onRequest(w) ? "" : `${condLabel(w)} `}${watchTitle(w)}${REF_NOTES[w.slug] ? ", reference photo" : PHOTOS[w.slug] ? "" : ", illustration"}`;
+export const imgAlt = (w: Watch) => `${toOrder(w) ? "" : `${condLabel(w)} `}${watchTitle(w)}${REF_NOTES[w.slug] ? ", reference photo" : PHOTOS[w.slug] ? "" : ", illustration"}`;
 /** Validates checkout items: only purchasable watches with a real price. Price-on-request pieces are refused (they go to an inquiry). */
 export function orderLines(slugs: string[]): { ok: true; items: { slug: string; name: string; price_usd: number }[] } | { ok: false; error: string } {
   if (!slugs.length || slugs.length > 20) return { ok: false, error: "Your bag is empty." };
@@ -301,6 +315,7 @@ export function orderLines(slugs: string[]): { ok: true; items: { slug: string; 
   for (const s of slugs) {
     const w = BY_SLUG.get(s);
     if (w && onRequest(w)) return { ok: false, error: `The ${watchTitle(w)} is price on request — please ask us for a quote at /watch/${w.slug}.` };
+    if (w && toOrder(w)) return { ok: false, error: `The ${watchTitle(w)} is sourced to order — please ask us to confirm it at /watch/${w.slug}.` };
     if (!purchasable(w)) return { ok: false, error: "A watch in your bag is no longer available." };
     items.push({ slug: w.slug, name: watchTitle(w), price_usd: w.price });
   }

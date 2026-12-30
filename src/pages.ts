@@ -1,4 +1,4 @@
-import { BRANDS, REF_NOTES, BY_SLUG, WATCHES, brandSlug, condLabel, exactImg, img, imgAlt, onRequest, photoCount, productTitle, purchasable, refCaption, watchName, watchTitle, type Watch } from "./catalog";
+import { BRANDS, REF_NOTES, BY_SLUG, WATCHES, brandSlug, condLabel, exactImg, img, imgAlt, onRequest, toOrder, photoCount, productTitle, purchasable, refCaption, watchName, watchTitle, type Watch } from "./catalog";
 import { FAQ, POLICIES, md } from "./content";
 import { GUIDES, GUIDE_BY_SLUG } from "./guides";
 import { card, crumbLd, crumbs, esc, holdNote, itemCard, type Page } from "./html";
@@ -201,9 +201,9 @@ ${brandGuidesBlock(slug, b.name)}` });
 export function watch(cur: Cur, slug: string): Out | null {
   const w = BY_SLUG.get(slug);
   if (!w) return null;
-  const por = onRequest(w);
-  const rows: [string, string][] = [["Brand", w.brand], ["Model", w.model], ["Reference", w.ref], ...(onRequest(w)
-    ? [["Condition", "Pre-owned or new — ask for current availability"], ["Year, box & papers", "Stated on your quote for the exact piece offered"]] as [string, string][]
+  const por = toOrder(w), priced = por && !onRequest(w); // por: sourced to order (inquiry only); priced: with a stated price
+  const rows: [string, string][] = [["Brand", w.brand], ["Model", w.model], ["Reference", w.ref], ...(toOrder(w)
+    ? [["Condition", priced ? "Pre-owned, sourced to order" : "Pre-owned or new — ask for current availability"], ["Year, box & papers", "Stated on your quote for the exact piece offered"]] as [string, string][]
     : [["Year", w.cond === "new" ? `${w.year} (new)` : String(w.year)], ["Condition", w.cond === "new" ? "New, unworn" : `Pre-owned — ${w.grade}`], ["Box & papers", w.set]] as [string, string][]), ["Case", `${w.caseMm} mm, ${w.material}`], ["Movement", w.movement], ["Dial", w.dial], ["Bracelet / strap", w.bracelet], ["Water resistance", w.water], ...(w.power ? [["Power reserve", w.power] as [string, string]] : [])];
   const related = WATCHES.filter((x) => x.slug !== w.slug && !x.sold && x.brand === w.brand).concat(WATCHES.filter((x) => x.slug !== w.slug && !x.sold && x.brand !== w.brand && x.cond === w.cond)).slice(0, 4);
   const bs = brandSlug(w.brand);
@@ -223,16 +223,16 @@ export function watch(cur: Cur, slug: string): Out | null {
   return {
     path: `/watch/${w.slug}`, ogType: "product", image: exactImg(w).endsWith(".svg") ? undefined : `${SITE.url}${exactImg(w)}`,
     title: productTitle(w),
-    description: onRequest(w) ? w.meta : `${condLabel(w)} ${watchName(w)} ref. ${w.ref}${w.cond === "preowned" ? `, ${w.year}, ${w.grade?.toLowerCase()} condition` : ""}, ${w.set.toLowerCase()}. ${w.caseMm} mm ${w.material}. Authenticated, free insured shipping US & Canada.`,
+    description: toOrder(w) ? w.meta : `${condLabel(w)} ${watchName(w)} ref. ${w.ref}${w.cond === "preowned" ? `, ${w.year}, ${w.grade?.toLowerCase()} condition` : ""}, ${w.set.toLowerCase()}. ${w.caseMm} mm ${w.material}. Authenticated, free insured shipping US & Canada.`,
     jsonLd: productLd ? [crumbLd(crumb), productLd] : [crumbLd(crumb)], // no Product markup without a real price/offer
     scriptData: { product: w.slug },
     body: `<section class="pdp"><div class="wrap">${crumbs(crumb)}<div class="pdp-in">
 <div class="pdp-media" data-reveal="zoom"><div class="pdp-img${photoCount(w) ? " is-photo" : ""}"><img src="${img(w)}" alt="${esc(imgAlt(w))}" width="400" height="560" fetchpriority="high"></div>${morePhotos(watchTitle(w), photoCount(w), (n) => img(w, n))}<p class="small muted">${REF_NOTES[w.slug] ? esc(refCaption(w.slug)) : photoCount(w) ? "Photos show this model. Ask for photos or a live video of this exact watch before you buy." : "Illustration. Ask for real photos or a live video of this exact watch."}</p></div>
-<div class="pdp-info"><p class="kicker"><a href="/brands/${bs}">${esc(w.brand)}</a> · ${condLabel(w)}</p><h1 class="h1 pdp-h">${esc(`${watchName(w)} ${w.ref}`)}</h1><p class="pdp-ref">Ref. ${esc(w.ref)} · ${onRequest(w) ? "Pre-owned or new — ask for current availability" : `${w.cond === "new" ? "New" : w.year} · ${esc(w.set)}`}</p>
+<div class="pdp-info"><p class="kicker"><a href="/brands/${bs}">${esc(w.brand)}</a> · ${condLabel(w)}</p><h1 class="h1 pdp-h">${esc(`${watchName(w)} ${w.ref}`)}</h1><p class="pdp-ref">Ref. ${esc(w.ref)} · ${toOrder(w) ? (priced ? "Pre-owned, sourced to order" : "Pre-owned or new — ask for current availability") : `${w.cond === "new" ? "New" : w.year} · ${esc(w.set)}`}</p>
 <p class="pdp-price">${onRequest(w) ? "Price on request" : `${money(w.price)}${cur === "CAD" ? ` <small>${money(w.price, "CAD")}</small>` : ""}`}</p>
-${onRequest(w) ? `<p class="pdp-ask">Sourced to order. Tell us the condition, year and set you want and we reply with current pieces, photos and a written price.</p><div class="pdp-cta"><a class="btn btn-gold" href="#enquire" data-enquire>Request price &amp; availability</a></div>` : w.sold ? `<p class="sold-note">This watch has been sold. <a href="#enquire" data-enquire>Ask us to find another →</a></p>` : `<div class="pdp-cta"><button class="btn btn-gold" type="button" data-add="${w.slug}" data-go="1">Buy now</button><button class="btn btn-line" type="button" data-add="${w.slug}">Add to bag</button><a class="btn btn-line pdp-enq" href="#enquire" data-enquire>Enquire about this watch</a></div>`}
+${onRequest(w) ? `<p class="pdp-ask">Sourced to order. Tell us the condition, year and set you want and we reply with current pieces, photos and a written price.</p><div class="pdp-cta"><a class="btn btn-gold" href="#enquire" data-enquire>Request price &amp; availability</a></div>` : toOrder(w) ? `<p class="pdp-ask">Sourced to order, not held in stock. The final price depends on the condition, year and set of the piece we find. We confirm it in writing, with photos, before you pay.</p><div class="pdp-cta"><a class="btn btn-gold" href="#enquire" data-enquire>Ask about availability</a></div>` : w.sold ? `<p class="sold-note">This watch has been sold. <a href="#enquire" data-enquire>Ask us to find another →</a></p>` : `<div class="pdp-cta"><button class="btn btn-gold" type="button" data-add="${w.slug}" data-go="1">Buy now</button><button class="btn btn-line" type="button" data-add="${w.slug}">Add to bag</button><a class="btn btn-line pdp-enq" href="#enquire" data-enquire>Enquire about this watch</a></div>`}
 <p class="pdp-ask">${wa ? `<a href="https://wa.me/${wa.replace(/\D/g, "")}?text=${encodeURIComponent(ask)}">Ask on WhatsApp</a> · ` : ""}<a href="mailto:${SITE.email}?subject=${encodeURIComponent(watchTitle(w))}&amp;body=${encodeURIComponent(ask)}">Ask by email</a> · <a href="/contact">Request a live video</a></p>
-<ul class="pdp-trust"><li>Authenticity guaranteed — full refund if ever shown not genuine</li><li>${esc(P.shipping[0]!.toUpperCase() + P.shipping.slice(1))}</li><li>${P.returnDays}-day returns · ${esc(w.cond === "new" ? P.warrantyNew : w.cond === "preowned" ? P.warrantyPreowned : `new: ${P.warrantyNew}; pre-owned: ${P.warrantyPreowned}`)}</li><li>Pay by crypto (BTC, ETH, USDT, USDC) or bank wire</li></ul>
+<ul class="pdp-trust"><li>Authenticity guaranteed — full refund if ever shown not genuine</li><li>${esc(P.shipping[0]!.toUpperCase() + P.shipping.slice(1))}</li><li>${P.returnDays}-day returns · ${esc(w.cond === "new" ? P.warrantyNew : w.cond === "preowned" || priced ? P.warrantyPreowned : `new: ${P.warrantyNew}; pre-owned: ${P.warrantyPreowned}`)}</li><li>Pay by crypto (BTC, ETH, USDT, USDC) or bank wire</li></ul>
 ${w.blurb.split("\n\n").map((t) => `<p class="pdp-blurb">${esc(t)}</p>`).join("")}
 <table class="specs"><tbody>${rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
 ${w.checks?.length ? `<h2 class="h3 pdp-checks-h">What to check on a ${esc(w.ref)}</h2><ul class="pdp-checks">${w.checks.map((c) => `<li>${esc(c)}</li>`).join("")}</ul><p class="pdp-checks-more">${w.brand === "Rolex" ? `More in our <a href="/guides/how-to-tell-if-a-rolex-is-real">Rolex authentication checklist</a>.` : `How we check every watch: <a href="/authenticity">our authentication process</a>.`}</p>` : ""}
@@ -240,9 +240,9 @@ ${w.checks?.length ? `<h2 class="h3 pdp-checks-h">What to check on a ${esc(w.ref
 <p class="pdp-checks-more">Read next: ${readNext(w.guides, bs).map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join(" · ")}</p>
 <p class="pdp-checks-more">More ${esc(w.brand)}: <a href="/brands/${bs}">all ${esc(w.brand)} watches</a> · <a href="/watches">all watches</a></p>
 </div></div></div></section>
-${enquiryForm(w.sold ? "Ask us to find another" : por ? "Request price & availability" : "Enquire about this watch", enquiryText(w.slug), por || w.sold ? "Find a reference for me" : "A watch on the site")}
+${enquiryForm(w.sold ? "Ask us to find another" : priced ? "Ask about availability" : por ? "Request price & availability" : "Enquire about this watch", enquiryText(w.slug), por || w.sold ? "Find a reference for me" : "A watch on the site")}
 ${related.length ? `<section class="sec"><div class="wrap"><div class="sec-h"><h2 class="h2">You may also like</h2></div><div class="grid" data-stagger>${related.map((x) => card(x, cur)).join("")}</div></div></section>` : ""}
-${mobileBar(w.sold ? `<a class="btn btn-gold" href="#enquire" data-enquire>Ask us to find another</a>` : por ? `<a class="btn btn-gold" href="#enquire" data-enquire>Request price &amp; availability</a>` : `<a class="btn btn-line" href="#enquire" data-enquire>Enquire</a><button class="btn btn-gold" type="button" data-add="${w.slug}">Add to bag</button>`)}`,
+${mobileBar(w.sold ? `<a class="btn btn-gold" href="#enquire" data-enquire>Ask us to find another</a>` : por ? `<a class="btn btn-gold" href="#enquire" data-enquire>${priced ? "Ask about availability" : "Request price &amp; availability"}</a>` : `<a class="btn btn-line" href="#enquire" data-enquire>Enquire</a><button class="btn btn-gold" type="button" data-add="${w.slug}">Add to bag</button>`)}`,
   };
 }
 
@@ -459,7 +459,7 @@ export function contact(watchSlug?: string | null): Out {
 <p><b>Hours</b><br>${esc(SITE.hours)}</p>${[shown(SITE.address1), shown(SITE.address2)].filter(Boolean).length ? `<p><b>Office</b><br>${[shown(SITE.address1), shown(SITE.address2)].filter(Boolean).map(esc).join("<br>")}<br><span class="small muted">Viewing by appointment only.</span></p>` : ""}</div>
 <form class="co-form card-form" data-form="/api/contact" novalidate><h2 class="h3">Send a message</h2>
 <div class="row2"><label>Name<input name="name" required autocomplete="name" maxlength="120"></label><label>Email<input name="email" type="email" required autocomplete="email" maxlength="200"></label></div>
-<div class="row2"><label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label><label>Topic<select name="topic"><option${pw && !onRequest(pw) ? " selected" : ""}>A watch on the site</option><option>Live video request</option><option>Sell or trade in my watch</option><option${pw && onRequest(pw) ? " selected" : ""}>Find a reference for me</option><option>Order or payment</option><option>Other</option></select></label></div>
+<div class="row2"><label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label><label>Topic<select name="topic"><option${pw && !toOrder(pw) ? " selected" : ""}>A watch on the site</option><option>Live video request</option><option>Sell or trade in my watch</option><option${pw && toOrder(pw) ? " selected" : ""}>Find a reference for me</option><option>Order or payment</option><option>Other</option></select></label></div>
 <label>Message<textarea name="message" rows="5" required maxlength="3000">${esc(pre)}</textarea></label>
 <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
 <p class="form-err" data-err role="alert" hidden></p><p class="form-ok" data-ok hidden>Thank you — we reply within one business day.</p>

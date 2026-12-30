@@ -1,4 +1,4 @@
-import { BRANDS, BY_SLUG, WATCHES, orderLines, watchTitle } from "./catalog";
+import { BRANDS, BY_SLUG, WATCHES, onRequest, toOrder, orderLines, watchTitle } from "./catalog";
 import { GUIDES } from "./guides";
 import { ITEMS, ITEM_BY_SLUG, itemName, itemPath, type ItemKind } from "./items";
 import { itemSvg } from "./item-svg";
@@ -35,11 +35,11 @@ const cookieOf = (req: Request, k: string) => req.headers.get("cookie")?.match(n
 const BRAND_ALIASES: [RegExp, string][] = [
   [/^rolex/, "rolex"], [/^omega/, "omega"], [/^patek/, "patek-philippe"], [/^(audemars|ap-)/, "audemars-piguet"],
   [/^cartier/, "cartier"], [/^tudor/, "tudor"], [/^tag/, "tag-heuer"], [/^breitling/, "breitling"], [/^iwc/, "iwc"],
-  [/^longines/, "longines"], [/^hublot/, "hublot"], [/^oris(-|$)/, "oris"], [/^grand-seiko/, "grand-seiko"],
+  [/^longines/, "longines"], [/^hublot/, "hublot"], [/^oris(-|$)/, "oris"], [/^grand-seiko/, "grand-seiko"], [/^vacheron/, "vacheron-constantin"], [/^girard/, "girard-perregaux"], [/^zenith/, "zenith"], [/^seiko/, "seiko"],
 ];
 const brandOf = (slug: string) => BRAND_ALIASES.find(([re]) => re.test(slug))?.[1];
 // Watch brands the old site listed that the catalog doesn't carry: send to /watches (closest live page).
-const OTHER_WATCH_BRANDS = /^(panerai|zenith|tissot|hamilton|seiko|breguet|blancpain|chopard|jaeger|vacheron|a-lange|lange|richard-mille|bvlgari|bulgari|girard|ulysse|franck|frederique|bell-ross|rado|montblanc|citizen)(-|$)/;
+const OTHER_WATCH_BRANDS = /^(panerai|tissot|hamilton|breguet|blancpain|chopard|jaeger|a-lange|lange|richard-mille|bvlgari|bulgari|ulysse|franck|frederique|bell-ross|rado|montblanc|citizen)(-|$)/;
 function legacyTarget(path: string): string | undefined {
   // WordPress feed/embed/amp variants of old URLs resolve like the URL itself.
   const p = path.toLowerCase().replace(/\/+$/, "").replace(/\/(feed|embed|amp)$/, "");
@@ -64,7 +64,7 @@ function legacyTarget(path: string): string | undefined {
       if (brandOf(w.slug) !== brand) continue;
       const parts = w.slug.split("-");
       const score = words.filter((t) => parts.includes(t)).length;
-      if (score > top) { top = score; best = w.slug; tie = false; } else if (score === top && score > 0) tie = true;
+      if (score > top) { top = score; best = w.slug; tie = false; } else if (score === top && score > 0 && !(toOrder(w) && !onRequest(w))) tie = true; // priced to-order watches never displace an older listing
     }
     return top > 0 && !tie ? `/watch/${best}` : `/brands/${brand}`;
   }
@@ -161,15 +161,17 @@ function route(cur: Cur, path: string, url: URL) {
 const CONTENT_UPDATED = "2026-11-25";
 const CANADA_UPDATED = "2026-12-24"; // /canada became the hub for the province guides
 const ITEMS_ADDED = "2026-12-23"; // restored items and their pages (src/items.ts)
+const TOP_SELLERS_ADDED = "2026-12-30"; // src/top-sellers.ts
 const LINKS_UPDATED = "2026-12-30"; // SC-056: home brand/guide blocks; brand pages got brand copy (src/brand-text.ts) and a guides section
 const BRAND_UPDATED: Record<string, string> = {}; // per-brand override if one brand page changes later (BRAND_HUB in src/pages.ts, src/brand-text.ts)
 function sitemap() {
   const pages: [string, string][] = [
     ["/", LINKS_UPDATED],
-    ...["/watches", "/pre-owned", "/new", "/brands", "/wholesale", "/authenticity", "/how-to-pay", "/shipping", "/returns", "/faq", "/about", "/contact"].map((p) => [p, CONTENT_UPDATED] as [string, string]),
+    ["/watches", TOP_SELLERS_ADDED], ["/brands", TOP_SELLERS_ADDED],
+    ...["/pre-owned", "/new", "/wholesale", "/authenticity", "/how-to-pay", "/shipping", "/returns", "/faq", "/about", "/contact"].map((p) => [p, CONTENT_UPDATED] as [string, string]),
     ["/canada", CANADA_UPDATED],
     ...BRANDS.map((b) => [`/brands/${b.slug}`, BRAND_UPDATED[b.slug] ?? LINKS_UPDATED] as [string, string]),
-    ...WATCHES.map((w) => [`/watch/${w.slug}`, CONTENT_UPDATED] as [string, string]),
+    ...WATCHES.map((w) => [`/watch/${w.slug}`, toOrder(w) && !onRequest(w) ? TOP_SELLERS_ADDED : CONTENT_UPDATED] as [string, string]),
     ...["/jewelry", "/collectibles", "/accessories", ...ITEMS.map(itemPath)].map((p) => [p, ITEMS_ADDED] as [string, string]),
     ["/guides", GUIDES.map((g) => g.updated ?? g.published).sort().at(-1)!],
     ...GUIDES.map((g) => [`/guides/${g.slug}`, g.updated ?? g.published] as [string, string]),

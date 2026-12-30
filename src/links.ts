@@ -7,6 +7,7 @@ const BRAND_MATCH: Record<string, RegExp> = {
   rolex: /rolex/, omega: /omega/, "patek-philippe": /patek/, "audemars-piguet": /audemars|royal-oak/, cartier: /cartier/,
   tudor: /tudor/, "tag-heuer": /tag-heuer/, breitling: /breitling/, iwc: /(^|-)iwc(-|$)/, "grand-seiko": /grand-seiko/,
   hublot: /hublot/, longines: /longines/, oris: /(^|-)oris(-|$)/,
+  "vacheron-constantin": /vacheron/, "girard-perregaux": /girard|laureato/, zenith: /zenith/, seiko: /(^|[^d]-)seiko/,
 };
 /** Guides that help with any brand (used to fill gaps). */
 const GENERAL = ["box-and-papers-explained", "buying-a-luxury-watch-with-crypto", "how-to-buy-a-pre-owned-watch-in-canada", "sales-tax-on-watches-bought-online-by-state"];

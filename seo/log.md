@@ -191,3 +191,12 @@ Every SEO change goes here (newest first): date, what changed, why.
 - robots.txt: Storebot-Google may read /bag, because Google checks the checkout.
 - Checkout: bank wire / ACH listed first and preselected (Google wants a conventional payment method); same five methods. Order page and email show the delivery estimate. Contact page description no longer mentions a phone while none is published.
 - Not submitted to Google: company address, phone, payment details and the three listings' details still need the client.
+
+## 2026-12-30 — US best sellers added (Beltus: find the top sellers, add the missing ones and set a price)
+- Best-seller sources: Chrono24's best-selling watches in the US (hypebeast.com/2026/2/chrono24-best-selling-watches-us-2025-info), Bob's Watches sales data (most-popular-luxury-watches; top-selling Rolex Q1 2026; market report Q2 2026) and Chrono24's Rolex Report 2026. No Canada-only ranking was found; the US lists were used for both countries.
+- 17 watches added in `src/top-sellers.ts`, "Available to order", with a price, inquiry only. New brand pages: Vacheron Constantin, Girard-Perregaux, Zenith, Seiko.
+- Price basis (US pre-owned market, December 2026 unless noted):
+  - WatchCharts market price (estimated private sale; dealers ask more): 126710BLNR 16,752; 126710GRNR 19,290; 126610LV 14,011; 126613LB 16,595; 16610 9,200; 126234 12,120; 16233 6,497; 69173 5,229.
+  - Bob's Watches: 16613 12,637 (Q2 2026 average sale); Pelagos 39 about 4,083 average, one 25407N at 4,295; Superocean A17375211B1S1 3,695 (one listing).
+  - Overseas 4500V/110A-B128: Luxury Bazaar market value 25,950; SwissWatchExpo guide 26,000-30,000. Ingenieur IW328908: Exquisite Timepieces 21,600 (sold), Bob's 21,995, Precision 22,995. Chronomat AB0134 blue: SwissWatchExpo 6,005. Laureato 81010-11-431-11A: Belmont Watches 8,000 (one listing). Chronomaster Sport: thewatchest.com median ask about 8,480 on 8 December (few listings, 7,350 in September). Alpinist SPB121: 725 US retail.
+- Existing prices were not changed. Old-store redirects to existing listings unchanged; old Superocean, Chronomat, Pelagos, Ingenieur, Lady-Datejust, Zenith, Seiko and Vacheron URLs now reach the matching page.
