@@ -3,7 +3,8 @@ import { FAQ, POLICIES, md } from "./content";
 import { GUIDES, GUIDE_BY_SLUG } from "./guides";
 import { card, crumbLd, crumbs, esc, holdNote, itemCard, type Page } from "./html";
 import { ITEMS, ITEM_BY_SLUG, ITEM_PAGES, itemAlt, itemBrandSlug, itemImg, itemName, itemPath, itemPhotos, watchItems, type Item, type ItemKind } from "./items";
-import { CA_PROV, PAY, PAY_LABEL, PAY_NOTE, PROMISES, SITE, US_STATES, companyName, money, shown, type Cur } from "./site";
+import { CA_PROV, PAY, PAY_LABEL, PAY_NOTE, DELIVERY_ESTIMATE, PROMISES, SITE, US_STATES, companyName, money, shown, type Cur } from "./site";
+import { dialColor, merchantPhotos } from "./merchant";
 import { watchSvg } from "./watch-svg";
 import { BRAND_TEXT } from "./brand-text";
 import { HOME_GUIDES, HOME_GUIDES_MORE, guideBrands, guidesForBrand, readNext, relatedGuides } from "./links";
@@ -209,14 +210,15 @@ export function watch(cur: Cur, slug: string): Out | null {
   const crumb: [string, string][] = [["/brands", "Brands"], [`/brands/${bs}`, w.brand], [`/watch/${w.slug}`, `${w.model} ${w.ref}`]];
   const wa = shown(SITE.whatsapp);
   const ask = `Hello, I'm interested in the ${watchTitle(w)} (${SITE.url}/watch/${w.slug}).`;
+  const ldPhotos = merchantPhotos(w), color = dialColor(w);
   const productLd = por ? null : {
-    "@context": "https://schema.org", "@type": "Product", name: watchTitle(w), sku: w.slug, mpn: w.ref, brand: { "@type": "Brand", name: w.brand }, image: [`${SITE.url}${exactImg(w)}`],
-    description: w.blurb, color: w.dial, material: w.material,
+    "@context": "https://schema.org", "@type": "Product", name: watchTitle(w), sku: w.slug, mpn: w.ref, brand: { "@type": "Brand", name: w.brand }, ...(ldPhotos.length ? { image: ldPhotos.map((p) => SITE.url + p) } : {}), // never an illustration or reference photo
+    description: w.blurb, ...(color ? { color } : {}), material: w.material,
     offers: { "@type": "Offer", url: `${SITE.url}/watch/${w.slug}`, priceCurrency: "USD", price: w.price!, availability: w.sold ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
       itemCondition: w.cond === "new" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition", seller: { "@id": `${SITE.url}/#store` },
-      shippingDetails: { "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "USD" }, shippingDestination: [{ "@type": "DefinedRegion", addressCountry: "US" }, { "@type": "DefinedRegion", addressCountry: "CA" }],
-        deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitCode: "DAY" }, transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitCode: "DAY" } } },
-      hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: ["US", "CA"], returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: P.returnDays, returnMethod: "https://schema.org/ReturnByMail", returnFees: "https://schema.org/ReturnShippingFees" } },
+      shippingDetails: ["US", "CA"].map((addressCountry) => ({ "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "USD" }, shippingDestination: { "@type": "DefinedRegion", addressCountry },
+        deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitCode: "DAY" }, transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitCode: "DAY" } } })),
+      hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: ["US", "CA"], returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: P.returnDays, returnMethod: "https://schema.org/ReturnByMail", returnFees: "https://schema.org/ReturnFeesCustomerResponsibility" } },
   };
   return {
     path: `/watch/${w.slug}`, ogType: "product", image: exactImg(w).endsWith(".svg") ? undefined : `${SITE.url}${exactImg(w)}`,
@@ -333,7 +335,8 @@ export function thanks(n: string): Out {
   return {
     path: "/thanks", noindex: true, title: "Thank you — order received", description: "Your order has been received.",
     body: `<section class="page-hd center"><div class="wrap narrow"><p class="kicker">Order ${esc(n)}</p><h1 class="h1">Thank you. Your watch is reserved.</h1>
-<p class="lead">We've emailed your order confirmation${n ? ` (${esc(n)})` : ""} with the payment details. ${esc(holdNote())} Please put your order number in the payment reference.</p>
+<p class="lead">We've emailed your order confirmation${n ? ` (${esc(n)})` : ""}. Your payment details come by email from ${esc(SITE.email)}, within one business day at the latest. ${esc(holdNote())} Please put your order number in the payment reference.</p>
+<p class="lead"><b>Estimated delivery:</b> ${esc(DELIVERY_ESTIMATE)}</p>
 <p class="lead">Only pay to the details in the email from ${esc(SITE.email)}. We never change payment details by phone or text.</p>
 <p><a class="btn btn-line" href="/watches">Continue browsing</a></p></div></section>`,
   };
@@ -447,7 +450,7 @@ export function contact(watchSlug?: string | null): Out {
   const pre = enquiryText(watchSlug);
   const phone = shown(SITE.phone), wa = shown(SITE.whatsapp);
   return {
-    path: "/contact", title: "Contact Aurelium Watches", description: "Questions about a watch, a live video request, selling or trading in your watch, or sourcing a reference? Contact Aurelium Watches by email, phone or WhatsApp.",
+    path: "/contact", title: "Contact Aurelium Watches", description: `Questions about a watch, a live video request, selling or trading in your watch, or sourcing a reference? Contact Aurelium Watches by email${phone ? " or phone" : ""}${wa ? " or WhatsApp" : ""}.`,
     jsonLd: [crumbLd([["/contact", "Contact"]])],
     body: `<section class="page-hd"><div class="wrap">${crumbs([["/contact", "Contact"]])}<p class="kicker">Contact</p><h1 class="h1" data-split>Talk to a watch specialist</h1></div></section>
 <section class="sec sec-tight"><div class="wrap split${pre ? " form-first" : ""}">

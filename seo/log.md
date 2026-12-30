@@ -184,3 +184,10 @@ Every SEO change goes here (newest first): date, what changed, why.
 - Sitemap lastmod 2026-12-30 only for / and the 13 brand pages (real content changes). Watch and guide pages keep their dates (only navigation links changed).
 - Checks: npm run check + npm test pass; local crawl of all 134 sitemap URLs: 200, one H1, unique titles ≤ 65, descriptions 110–160, canonical, og tags, JSON-LD parses, 160 internal links all 200. Every guide now has ≥ 3 inbound links from other pages; core pages and brand pages are linked from every page.
 - Still for Beltus: request indexing in Search Console for the core pages and top guides (URL Inspection), and earn a few external links (brand/dealer directories, forums, social profiles) — internal links alone may not be enough for a 5-week-old domain.
+
+## 2026-12-30 — Google Merchant Center readiness (Beltus: "fix all issues")
+- New product feed `/feeds/google.xml` (`src/merchant.ts`): only watches that can be bought online and have photos of the exact version. 3 today: GMT-Master II 126710BLRO, Seamaster Diver 300M blue, Tank Must large. Others join when their `REF_NOTES` line is removed or photos are added.
+- Product JSON-LD: images only when they show the exact version (13 pages no longer send an SVG illustration; Search Console may show "missing image" there until real photos arrive), plain dial color, one shippingDetails per country, return fees now "customer responsibility" as on /returns.
+- robots.txt: Storebot-Google may read /bag, because Google checks the checkout.
+- Checkout: bank wire / ACH listed first and preselected (Google wants a conventional payment method); same five methods. Order page and email show the delivery estimate. Contact page description no longer mentions a phone while none is published.
+- Not submitted to Google: company address, phone, payment details and the three listings' details still need the client.

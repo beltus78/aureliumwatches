@@ -4,8 +4,9 @@ import { ITEMS, ITEM_BY_SLUG, itemName, itemPath, type ItemKind } from "./items"
 import { itemSvg } from "./item-svg";
 import { esc, layout, setVerify, type Page } from "./html";
 import { PAY_DETAILS } from "./payments";
-import { CA_PROV, PAY_LABEL, PROMISES, SITE, US_STATES, allowedPay, companyName, money, shown, type Cur, type PayMethod } from "./site";
+import { CA_PROV, DELIVERY_ESTIMATE, PAY_LABEL, PROMISES, SITE, US_STATES, allowedPay, companyName, money, shown, type Cur, type PayMethod } from "./site";
 import { watchSvg } from "./watch-svg";
+import { merchantFeed } from "./merchant";
 import * as P from "./pages";
 
 export interface Env {
@@ -99,8 +100,9 @@ export default {
       if (path === "/api/contact") return contactMsg(req, env);
       return json({ ok: false }, 405);
     }
-    if (path === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /bag\nDisallow: /thanks\nSitemap: ${SITE.url}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
+    if (path === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /bag\nDisallow: /thanks\n\nUser-agent: Storebot-Google\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE.url}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
     if (path === "/sitemap.xml") return sitemap();
+    if (path === "/feeds/google.xml") return new Response(merchantFeed(), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600", "x-robots-tag": "noindex" } });
     let m = path.match(/^\/img\/w\/([a-z0-9-]+)\.svg$/);
     if (m) {
       const w = BY_SLUG.get(m[1]!);
@@ -241,7 +243,7 @@ ${payBody}
       sendEmail(env, env.SALES_EMAIL, `New order ${n} — ${money(subtotal)} — ${o.full_name} (${o.region}, ${country}) — ${PAY_LABEL[o.payment]}`,
         mail("New order", fields([["Order", n], ["Name", o.full_name], ["Email", o.email], ["Phone", o.phone], ["Ship to", `${o.address}, ${o.city}, ${o.region} ${o.postal}, ${country}`], ["Payment", PAY_LABEL[o.payment]], ["Notes", o.notes]]) + table), o.email),
       sendEmail(env, o.email, `Your order ${n} — ${SITE.name}`,
-        mail("Thank you — your watch is reserved", `<p>Hello ${esc(o.full_name.split(" ")[0])},</p><p>Thank you for your order <b>${n}</b>. Your watch is reserved for ${PROMISES.holdHours} hours while your payment arrives.</p>${table}${payBlock}<p>${o.payment === "btc" || o.payment === "eth" ? "We will reply shortly with the exact coin amount at the current rate. Please wait for that email before sending." : "As soon as your payment is received, your watch ships overnight, insured and signed for."}</p><p>Questions? Just reply to this email.</p>`), env.SALES_EMAIL),
+        mail("Thank you — your watch is reserved", `<p>Hello ${esc(o.full_name.split(" ")[0])},</p><p>Thank you for your order <b>${n}</b>. Your watch is reserved for ${PROMISES.holdHours} hours while your payment arrives.</p>${table}${payBlock}<p><b>Estimated delivery:</b> ${esc(DELIVERY_ESTIMATE)}</p><p>${o.payment === "btc" || o.payment === "eth" ? "We will reply shortly with the exact coin amount at the current rate. Please wait for that email before sending." : "As soon as your payment is received, your watch ships overnight, insured and signed for."}</p><p>Questions? Just reply to this email.</p>`), env.SALES_EMAIL),
     ]);
     return json({ ok: true, orderNumber: n });
   });

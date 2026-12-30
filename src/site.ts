@@ -29,6 +29,9 @@ export const PROMISES = {
   wireOnlyOverUsd: 0, // set e.g. 50000 to force bank wire above an amount (0 = off)
 };
 
+/** Shown on the order confirmation page and email (matches /shipping). */
+export const DELIVERY_ESTIMATE = `we ship within ${PROMISES.dispatchDays} after your payment is received, and delivery is overnight to most US and Canadian addresses.`;
+
 /** USD → CAD display rate (Canadian visitors see an approximate CAD figure; charges are in USD). */
 export const CAD_RATE = 1.39;
 export type Cur = "USD" | "CAD";
@@ -40,7 +43,7 @@ export const money = (usd: number, cur: Cur = "USD") =>
 export const US_STATES = "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR".split(" ");
 export const CA_PROV = "AB BC MB NB NL NS NT NU ON PE QC SK YT".split(" ");
 
-export const PAY = ["btc", "eth", "usdt", "usdc", "wire"] as const;
+export const PAY = ["wire", "btc", "eth", "usdt", "usdc"] as const;
 export type PayMethod = (typeof PAY)[number];
 export const PAY_LABEL: Record<PayMethod, string> = {
   btc: "Bitcoin (BTC)",
