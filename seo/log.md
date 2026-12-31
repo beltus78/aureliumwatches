@@ -205,3 +205,7 @@ Every SEO change goes here (newest first): date, what changed, why.
 - US pre-owned market price x 0.65, rounded to $50. Still sourced to order and inquiry only. The 17 best sellers added earlier today are unchanged.
 - Market price used: WatchCharts 126720VTNR 15,690, 124060 11,930, 124300 8,505; watch.markets 124270 7,832; Bob's Watches Speedmaster .002 6,895, Seamaster black 5,195 (average of 4,995 and 5,395); SwissWatchExpo range midpoints WSSA0018 6,900, W2SA0009 11,250, WSSA0032 5,500, W20073X8 5,250, Nautilus 5811/1G 150,000 (140,000-160,000, February 2026); The 1916 Company WSTA0074 5,450; thewatchest.com WSBB0040 6,300 (4 listings).
 - Descriptions no longer say "price on request" or "pre-owned or new", because the price is for a pre-owned piece.
+
+## 2027-01-01 — Site check (Project of the day: Aurelium Watches)
+- /wholesale title now names Rolex ("Wholesale Rolex & Luxury Watches for Dealers — US & Canada", 58 chars): Search Console shows "rolex wholesale dealers" / "rolex vendor" landing at position 1 with almost no impressions; the page is the dealer offer. Copy, prices and URL unchanged.
+- Quick live check: 155 sitemap URLs, sample of 30 + main pages all 200, one H1, canonical, GA4 tag present. Old WordPress URLs still 301/410 as set up Dec 16.

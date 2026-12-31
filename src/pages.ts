@@ -363,7 +363,7 @@ export function wholesale(): Out {
     ["How quickly do you reply?", "We reply to trade requests with current stock and trade pricing within one business day."],
   ];
   return {
-    path: "/wholesale", title: "Wholesale Luxury Watches for Dealers — US & Canada",
+    path: "/wholesale", title: "Wholesale Rolex & Luxury Watches for Dealers — US & Canada",
     description: `Trade supply of authenticated new and pre-owned luxury watches for dealers, jewelers and resellers in the US and Canada. From ${P.wholesaleMinUnits} pieces. Request current stock and trade pricing.`,
     jsonLd: [crumbLd([["/wholesale", "Wholesale"]]), faqLd(items)],
     body: `<section class="page-hd"><div class="wrap">${crumbs([["/wholesale", "Wholesale"]])}<p class="kicker">Trade</p><h1 class="h1" data-split>Wholesale watches for dealers</h1>
