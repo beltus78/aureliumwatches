@@ -2365,5 +2365,79 @@ Browse our [Omega watches](/brands/omega), the [new collection](/new) and [pre-o
       ["Can I swim with a pre-owned Seamaster Diver 300M?", "Yes, once a watchmaker has pressure-tested it. Screw down the crown and the helium valve before you go in the water, and rinse it in fresh water after salt water."],
     ],
   },
+  {
+    slug: "patek-philippe-aquanaut-5167a-buying-guide",
+    title: "Patek Philippe Aquanaut 5167A Buying Guide: What to Check",
+    description: "Buying a pre-owned Aquanaut 5167A? Learn the references, calibre 324 vs 26-330, dial and strap details, papers and the checks that matter before you pay.",
+    published: "2027-01-01",
+    keyword: "patek philippe aquanaut 5167a",
+    body: `The Aquanaut 5167A is the steel Aquanaut most people mean when they say "Aquanaut": 40.8 mm, black embossed dial, composite strap. It has been in Patek Philippe's catalog since 2007, which is good news for buyers, because there are many pre-owned pieces to choose from. It also means watches from different years are not identical. This guide explains what changed, which details belong to which watch, and what to check before you buy one in the US or Canada.
+
+If you are still deciding between the Aquanaut and the Nautilus, read our [Aquanaut vs Nautilus comparison](/guides/patek-philippe-aquanaut-vs-nautilus) first. This page assumes you have chosen the Aquanaut.
+
+## Where the 5167A fits in the Aquanaut family
+The Aquanaut line started in 1997. The first steel model, the 5065A, had a 38 mm case. In 2007 the 5167A replaced it with a larger 40.8 mm case, measured from 10 to 4 o'clock, and a thickness of only 8.1 mm.
+
+The references you will meet next to it:
+
+- **5167A:** steel case on a black composite strap. Still listed by Patek Philippe.
+- **5167/1A:** the same watch on an integrated steel bracelet. It was discontinued in 2025, so it is now a pre-owned-only watch.
+- **5167R:** rose gold with a brown dial and strap.
+- **5168G:** the larger 42 mm white gold model. It is a different watch, not a gold 5167.
+
+The full reference ends with a suffix such as -001, the standard black dial. Market specialists also list limited versions, for example a 5167A-010 from 2011 and a 5167A-012 made for Singapore in 2019. Retailer-signed dials exist as well. For any of these, the suffix and the dial must match the Certificate of Origin exactly, because a correct dial is a large part of what you are paying for.
+
+## The dial: small changes over the years
+Every 5167A dial has the embossed Aquanaut pattern, applied white gold numerals with luminous coating and white gold baton hands. Early watches have a flatter black dial. Patek Philippe now describes the current dial as sunburst charcoal gray fading to black at the edge, so it shows more life in sunlight.
+
+Neither version is "wrong", but the dial should suit the year on the papers. When you compare photos from different sellers, look at the finish in daylight, the evenness of the embossing right up to the date window at 3 o'clock, and the luminous material, which should glow evenly on the hands and numerals.
+
+## Movement: calibre 324 S C or 26-330 S C
+Earlier 5167A watches use the **calibre 324 S C**. The current model uses the **26-330 S C**, a self-winding movement with a 21K gold central rotor, a Gyromax balance, a Spiromax balance spring and a frequency of 4 Hz. Patek Philippe gives its power reserve as 35 to 45 hours.
+
+The difference you notice when wearing it: the 26-330 S C stops the seconds hand when you pull the crown out to set the time, which makes precise setting easier. Both movements are visible through the sapphire caseback.
+
+What matters when buying is that the movement matches the reference and the year on the Certificate of Origin, and that the movement number on the papers matches the watch. Our own [Aquanaut 5167A from 2019](/watch/patek-philippe-aquanaut-5167a-2019) has the calibre 324 S C, as its papers state.
+
+## Strap, clasp and fit
+The 5167A comes on Patek Philippe's composite "Tropical" strap with a patented steel fold-over clasp. The strap is light and comfortable in hot weather, which is why many owners wear it every day. Later straps are softer than early ones, and early straps can look dull or hard after years of use.
+
+Two points matter more on a pre-owned 5167A than on most watches:
+
+1. **Length.** The strap is cut to fit. A strap trimmed for a small wrist cannot be lengthened, so ask for the measured length, or whether an uncut spare strap is included.
+2. **Clasp.** The clasp should be signed and close firmly with no play. A generic clasp on a genuine watch still costs you when you sell.
+
+A replacement strap from Patek Philippe is possible, but ask how long it takes before you count on it.
+
+## Water resistance: 30 m or 120 m?
+Older papers, boxes and listings often say 120 m. Patek Philippe's own page for the 5167A now says 30 m. We use the manufacturer's current figure. In practice, the rating printed anywhere matters less than a recent pressure test, because seals age. Ask for one before the watch goes near a pool.
+
+## What to check before you buy
+1. **Certificate of Origin.** It should show the reference with its suffix, the case number and the movement number, and they must match the watch. See [box and papers explained](/guides/box-and-papers-explained) for what a full set contains.
+2. **Case finishing.** The Aquanaut case alternates brushed and polished surfaces with sharp lines between them. Soft, rounded edges or a mirror shine where there should be brushing point to heavy polishing.
+3. **Bezel and caseback.** Look for dents on the rounded octagonal bezel and scratches on the sapphire caseback.
+4. **Dial and hands.** No marks around the date window, no scratches on the hands, even luminous material.
+5. **Crown.** It should screw down smoothly. Forcing it damages the tube.
+6. **Timekeeping and service.** Ask for a recent timing result and the service history with dates.
+7. **Strap and extras.** Strap length, spare strap, signed clasp, box, and any service papers.
+8. **The seller's terms in writing.** Authenticity guarantee, condition grade, returns and warranty, agreed before you pay.
+
+Every watch we sell is opened and checked by a watchmaker before it ships. You can read the steps in [how we authenticate](/authenticity). A pre-owned Patek Philippe from us comes with our ${PROMISES.warrantyPreowned} and a ${PROMISES.returnDays}-day return window.
+
+## Buying a 5167A from the US or Canada
+We ship ${PROMISES.shipping} to all 50 states and every Canadian province. Canadian buyers pay GST or HST, and any duty that applies, to the carrier at delivery. Payment is by bank wire or crypto, with the details sent by email for your order only.
+
+Dealers and jewelers who need Patek Philippe pieces for their own stock can request them through our [wholesale program](/wholesale), from ${PROMISES.wholesaleMinUnits} pieces per order.
+
+## Ask about an Aquanaut
+See our [Patek Philippe watches](/brands/patek-philippe), or tell us the reference and suffix you want, strap or bracelet, the year range and whether you need full papers. Use the form below and we will reply with what we can offer, photos of the exact watch and a written price.`,
+    faq: [
+      ["When did Patek Philippe launch the Aquanaut 5167A?", "In 2007, when it replaced the 38 mm 5065A. It is still in Patek Philippe's catalog on its composite strap."],
+      ["Is the Aquanaut 5167/1A discontinued?", "Yes. The steel bracelet version, 5167/1A, was discontinued in 2025. The strap version, 5167A, remains in production."],
+      ["Which movement is in the Aquanaut 5167A?", "Earlier watches use the calibre 324 S C. The current model uses the calibre 26-330 S C, which stops the seconds hand while you set the time. The Certificate of Origin shows which one your watch should have."],
+      ["Can you swim with an Aquanaut 5167A?", "Patek Philippe rates the current 5167A at 30 m. Only swim with a pre-owned watch after a recent pressure test, with the crown screwed down."],
+      ["Can an Aquanaut strap be lengthened?", "No. The composite strap is cut to size, so a strap trimmed for a smaller wrist has to be replaced. Ask for the strap length or a spare uncut strap before you buy."],
+    ],
+  },
 ];
 export const GUIDE_BY_SLUG = new Map(GUIDES.map((g) => [g.slug, g]));

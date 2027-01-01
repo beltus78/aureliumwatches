@@ -100,7 +100,7 @@ const W: Watch[] = [
     caseMm: 40.8, material: "Stainless steel", movement: "Automatic, calibre 324 S C", dial: "Black gradient, embossed pattern", bracelet: "Tropical composite strap", water: "30 m", power: "45 hours",
     blurb: "Aquanaut 5167A from 2019 with its black embossed dial and composite strap. Complete with box, Certificate of Origin and spare strap.",
     look: { shape: "cushion", metal: "steel", dial: "#1b1d21", bezel: "plain", strap: "rubber", strapColor: "#1c1e22", date: true, hands: "sword" }, featured: true,
-    guides: [["/guides/patek-philippe-aquanaut-vs-nautilus", "Aquanaut vs Nautilus"]] },
+    guides: [["/guides/patek-philippe-aquanaut-5167a-buying-guide", "Aquanaut 5167A buying guide"], ["/guides/patek-philippe-aquanaut-vs-nautilus", "Aquanaut vs Nautilus"]] },
   { slug: "audemars-piguet-royal-oak-15510st-blue-2023", brand: "Audemars Piguet", model: "Royal Oak Selfwinding 41", ref: "15510ST.OO.1320ST.06", year: 2023, cond: "preowned", grade: "Excellent", set: "Box & papers", price: 31050,
     caseMm: 41, material: "Stainless steel", movement: "Automatic, calibre 4302", dial: "Blue “Grande Tapisserie”", bracelet: "Integrated steel bracelet", water: "50 m", power: "70 hours",
     blurb: "Royal Oak 15510ST with the blue tapisserie dial and integrated bracelet, 2023 warranty card. Lightly worn, never polished.",
